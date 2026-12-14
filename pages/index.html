@@ -54,6 +54,8 @@ a.card:hover{border-color:var(--accent)}
 .t{font-size:16px;font-weight:600;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .t span.n{font-size:12px;font-weight:400;color:var(--muted);flex:0 0 auto}
 .d{font-size:13.5px;color:var(--muted);margin-top:3px}
+a.card.arch{background:var(--soft);border-color:var(--line)}
+a.card.arch .t{font-size:15px;font-weight:500;color:#4A4A45}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 </style>
 </head>
@@ -69,20 +71,12 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <nav class="tabs" id="tabs">
   <button data-g="all" class="on">全部</button>
-  <button data-g="trip">这一趟</button>
   <button data-g="often">常看的</button>
   <button data-g="classics">读经</button>
-  <button data-g="notes">笔记文章</button>
-  <button data-g="tools">工具</button>
+  <button data-g="body">练功</button>
+  <button data-g="articles">文章与作品</button>
+  <button data-g="arch">存档</button>
 </nav>
-
-<section data-group="trip">
-  <h2>这一趟</h2>
-  <a class="card" href="../japan-2026-11/">
-    <div class="t">日本家庭行 · 2026 年 11 月<span class="n">7 页</span></div>
-    <div class="d">11-13 到 11-21 的全部页面收在一个入口里；已结束，留档</div>
-  </a>
-</section>
 
 <section data-group="often">
   <h2>常看的</h2>
@@ -120,12 +114,8 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
   </a>
 </section>
 
-<section data-group="notes">
-  <h2>笔记与文章</h2>
-  <a class="card" href="../burn-notes/">
-    <div class="t">《燃烧吧，能量》读书笔记<span class="n">已读完</span></div>
-    <div class="d">各章要点、哈扎人的五个文化冲突点、两页书的划线</div>
-  </a>
+<section data-group="body">
+  <h2>练功</h2>
   <a class="card" href="../benyuan-7c3d19/">
     <div class="t">本源校身精研 · 杭州十天<span class="n">第一段</span></div>
     <div class="d">十月上旬杭州精研，按天排好的动作与要点</div>
@@ -135,8 +125,16 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div class="d">十月十四日到十一月十一日，十三节课</div>
   </a>
   <a class="card" href="../benyuan-7tian-3b7e21/">
-    <div class="t">本源校身 · 七天课<span class="n">十一月</span></div>
+    <div class="t">本源校身 · 七天课<span class="n">第三段</span></div>
     <div class="d">十一月二十三到二十九，七天的动作清单与当天笔记</div>
+  </a>
+</section>
+
+<section data-group="articles">
+  <h2>文章与作品</h2>
+  <a class="card" href="../burn-notes/">
+    <div class="t">《燃烧吧，能量》读书笔记<span class="n">已读完</span></div>
+    <div class="d">各章要点、哈扎人的五个文化冲突点、两页书的划线</div>
   </a>
   <a class="card" href="../essay-death-anxiety/">
     <div class="t">高效有序，只是对死亡焦虑的防御<span class="n">文章</span></div>
@@ -154,13 +152,17 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div class="t">冀西南林路行<span class="n">专辑档案</span></div>
     <div class="d">万能青年旅店第二张，八首的编制与听点，逐首制作名单</div>
   </a>
-</section>
-
-<section data-group="tools">
-  <h2>工具</h2>
   <a class="card" href="../cola-card-7d3e42/">
     <div class="t">Cola Card · 随身终端 产品文档<span class="n">设计稿</span></div>
     <div class="d">那块小卡片的按键逻辑与交互设计</div>
+  </a>
+</section>
+
+<section data-group="arch">
+  <h2>存档</h2>
+  <a class="card arch" href="../japan-2026-11/">
+    <div class="t">日本家庭行 · 2026 年 11 月<span class="n">7 页</span></div>
+    <div class="d">11-13 到 11-21 的全部页面收在一个入口里，已结束</div>
   </a>
 </section>
 
