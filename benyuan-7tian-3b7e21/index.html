@@ -6,40 +6,44 @@
 <meta name="robots" content="noindex, nofollow">
 <title>本源校身 · 七天课（第二次）</title>
 <style>
-:root{--paper:#FAFAF8;--ink:#1D1D1B;--muted:#6E6E68;--accent:#4A5D52;--line:#E7E5E0;--soft:#F2F1EC;--card:#FFFDF9}
+:root{--paper:#FAFAF8;--ink:#1D1D1B;--muted:#70706A;--accent:#4A5D52;--line:#E7E5E0;--hair:#EFEDE8;--soft:#F3F2ED}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",system-ui,sans-serif;line-height:1.78;padding:0 18px calc(56px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",system-ui,sans-serif;line-height:1.72;padding:0 18px calc(52px + env(safe-area-inset-bottom))}
 .wrap{max-width:740px;margin:0 auto}
-header{padding:42px 0 6px}
-h1{font-size:clamp(20px,5.4vw,27px);font-weight:600;margin:0 0 10px;letter-spacing:.01em}
-.lede{color:var(--muted);font-size:14px;margin:0 0 6px}
+header{padding:38px 0 0}
+h1{font-size:clamp(19px,5vw,25px);font-weight:600;margin:0 0 8px;letter-spacing:.01em}
+.lede{color:var(--muted);font-size:13.5px;margin:0 0 4px}
 .lede b{font-weight:600;color:var(--accent)}
-.day{margin:36px 0 0;padding-top:24px;border-top:1px solid var(--line)}
-.day:first-of-type{border-top:none;padding-top:14px}
-.dhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.dnum{font-size:12px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 8px;letter-spacing:.06em}
-.ddate{font-size:16px;font-weight:600}
-.dwd{font-size:12.5px;color:var(--muted)}
-.sub{font-size:12px;color:var(--muted);letter-spacing:.12em;margin:16px 0 8px}
-ol.moves{margin:0;padding-left:1.55em;font-size:14.5px}
-ol.moves li{margin:0 0 5px;padding-left:2px}
-ol.moves li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
-.free{font-size:14.5px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:#2C2C29}
-.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:0 0 10px}
-.nmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-.time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.chip{font-size:11.5px;color:#38493C;background:#EDF1EC;border:1px solid #CBD6CB;border-radius:999px;padding:1px 8px}
-.note p{margin:0 0 8px;font-size:14.5px;color:#26261F}
-.note p:last-child{margin-bottom:0}
-.note p.quote{color:#4C4C46;font-size:14px}
-.note p b{font-weight:600;color:var(--accent)}
-.recap{font-size:14.5px}
-.recap .h{font-size:13px;color:var(--muted);margin:10px 0 4px}
-.recap ol{margin:0;padding-left:1.5em}
-.recap ol li{margin:0 0 4px}
-footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-footer p{margin:0 0 6px}
-footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(74,93,82,.3)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.toc a{font-size:12.5px;color:#3F5245;text-decoration:none;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.toc a i{font-style:normal;color:var(--muted);margin-right:4px;font-size:11.5px}
+.day{margin:0;padding:24px 0 4px;border-top:1px solid var(--line)}
+.toc + .day{border-top:none;padding-top:8px}
+.dhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.dnum{font-size:11.5px;color:#fff;background:var(--accent);border-radius:5px;padding:1px 7px;letter-spacing:.05em}
+.ddate{font-size:15.5px;font-weight:600}
+.dwd{font-size:12px;color:var(--muted)}
+.moves{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 4px}
+.mv{font-size:13px;line-height:1.5;color:#2E2E29;background:#fff;border:1px solid var(--hair);border-radius:7px;padding:3px 8px}
+.mv i{font-style:normal;font-size:11px;color:var(--accent);margin-right:5px;font-variant-numeric:tabular-nums}
+.mv.free{background:var(--soft);border-color:var(--line);font-size:12.5px;color:#3A3A34}
+.tag{font-size:11px;color:var(--muted);letter-spacing:.06em;margin:10px 0 0}
+.notes{margin:12px 0 0}
+.n{padding:9px 0 8px;border-top:1px solid var(--hair)}
+.n:first-child{border-top:1px solid var(--line)}
+.nmeta{font-size:11.5px;color:var(--muted);margin:0 0 3px;font-variant-numeric:tabular-nums}
+.nmeta span{color:#8A8A83}
+.n p{margin:0 0 7px;font-size:14px;line-height:1.75;color:#26261F}
+.n p:last-child{margin-bottom:0}
+.recap{font-size:13.5px;color:#26261F}
+.recap .h{font-size:11.5px;color:var(--muted);margin:7px 0 2px;letter-spacing:.04em}
+.recap ol{margin:0;padding-left:1.35em}
+.recap ol li{margin:0 0 3px;line-height:1.7}
+.recap ol li::marker{color:var(--accent);font-size:12px}
+.recap .none{color:#8A8A83;font-size:13px;margin:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+footer p{margin:0 0 5px}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(74,93,82,.28)}
 </style>
 </head>
 <body>
@@ -47,225 +51,245 @@ footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(7
 <header>
   <h1>本源校身 · 七天课</h1>
   <p class="lede">11 月 23 日到 29 日，连着七天，这是他第二次上这个课。动作照他每天写的清单原样排，笔记按时间挂在下边。</p>
-  <p class="lede"><b>Day 3 和 Day 7 没留清单</b>，动作是从当天的笔记和第二天补记里摘出来的，标了「照笔记摘的」。</p>
+  <p class="lede"><b>Day 3 和 Day 7 没留清单</b>，动作是从当天的笔记和第二天补记里摘出来的。</p>
+  <nav class="toc">
+    <a href="#d1"><i>Day 1</i>23 一</a>
+    <a href="#d2"><i>Day 2</i>24 二</a>
+    <a href="#d3"><i>Day 3</i>25 三</a>
+    <a href="#d4"><i>Day 4</i>26 四</a>
+    <a href="#d5"><i>Day 5</i>27 五</a>
+    <a href="#d6"><i>Day 6</i>28 六</a>
+    <a href="#d7"><i>Day 7</i>29 日</a>
+  </nav>
 </header>
 
-<section class="day">
+<section class="day" id="d1">
   <div class="dhead"><span class="dnum">Day 1</span><span class="ddate">11 月 23 日</span><span class="dwd">周一</span></div>
-  <div class="sub">今天的动作</div>
-  <ol class="moves">
-    <li>校身跪坐➡️跪坐到侧坐</li>
-    <li>坐姿转换</li>
-    <li>仰卧调息</li>
-    <li>仰卧摇摆</li>
-    <li>俯卧调息</li>
-    <li>婴儿仰卧（开腿➡️并腿➡️摇摆）</li>
-    <li>并腿仰卧</li>
-    <li>校身卧桩</li>
-  </ol>
-  <div class="sub">那天的笔记</div>
-  <div class="note">
-    <div class="nmeta"><span class="time">12:55</span><span class="chip">仰卧调息 · 侧坐转换</span></div>
-    <p class="quote">今天是第二次本源校身 7 天课的第一天。上午在躺平放松的时候，有老师把我的脚拽直、拽窄了一些。这样发现呼吸更容易进入小腹。另外，完全放松起来之后，再做侧坐转换，反而更容易。这种轻松不是刻意练习带来的，而是就是躺着放松快睡着的感觉来的。</p>
+  <div class="moves">
+    <span class="mv"><i>1</i>校身跪坐➡️跪坐到侧坐</span>
+    <span class="mv"><i>2</i>坐姿转换</span>
+    <span class="mv"><i>3</i>仰卧调息</span>
+    <span class="mv"><i>4</i>仰卧摇摆</span>
+    <span class="mv"><i>5</i>俯卧调息</span>
+    <span class="mv"><i>6</i>婴儿仰卧（开腿➡️并腿➡️摇摆）</span>
+    <span class="mv"><i>7</i>并腿仰卧</span>
+    <span class="mv"><i>8</i>校身卧桩</span>
   </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">17:23</span><span class="chip">婴儿仰卧摇摆</span></div>
-    <p class="quote">婴儿仰卧摇摆，腿蹬直的时候，要感受后侧颈被拉开，可以停留在那里，把呼吸调匀，头、脖子放松，不要憋劲。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">21:57</span><span class="chip">第一天学习心得总结</span></div>
-    <div class="recap">
-      <div class="h">一、学习中的收获</div>
-      <ol>
-        <li>平躺的时候，有老师把我的脚扯了一下，发现距离窄一点，呼吸更能到小腹</li>
-        <li>平躺放松之后，发现侧坐转换更容易了，因为身体更放松了，发现好像不是所有的收获都是靠努力得来的</li>
-        <li>婴儿仰卧摇摆，我的骶骨好像翘得有点高。另外，以前脖子会过度用力，今天发现了</li>
-        <li>俯卧调息，知道了背撑开是啥感觉</li>
-      </ol>
-      <div class="h">二、学习中的疑问</div>
-      <ol><li>无</li></ol>
+  <p class="tag">那天的笔记</p>
+  <div class="notes">
+    <div class="n">
+      <p class="nmeta">12:55 <span>·</span> 仰卧调息 · 侧坐转换</p>
+      <p>今天是第二次本源校身 7 天课的第一天。上午在躺平放松的时候，有老师把我的脚拽直、拽窄了一些。这样发现呼吸更容易进入小腹。另外，完全放松起来之后，再做侧坐转换，反而更容易。这种轻松不是刻意练习带来的，而是就是躺着放松快睡着的感觉来的。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">17:23 <span>·</span> 婴儿仰卧摇摆</p>
+      <p>婴儿仰卧摇摆，腿蹬直的时候，要感受后侧颈被拉开，可以停留在那里，把呼吸调匀，头、脖子放松，不要憋劲。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">21:57 <span>·</span> 第一天学习心得总结</p>
+      <div class="recap">
+        <div class="h">一、学习中的收获</div>
+        <ol>
+          <li>平躺的时候，有老师把我的脚扯了一下，发现距离窄一点，呼吸更能到小腹</li>
+          <li>平躺放松之后，发现侧坐转换更容易了，因为身体更放松了，发现好像不是所有的收获都是靠努力得来的</li>
+          <li>婴儿仰卧摇摆，我的骶骨好像翘得有点高。另外，以前脖子会过度用力，今天发现了</li>
+          <li>俯卧调息，知道了背撑开是啥感觉</li>
+        </ol>
+        <div class="h">二、学习中的疑问</div>
+        <p class="none">无</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="day">
+<section class="day" id="d2">
   <div class="dhead"><span class="dnum">Day 2</span><span class="ddate">11 月 24 日</span><span class="dwd">周二</span></div>
-  <div class="sub">今天的动作</div>
-  <ol class="moves">
-    <li>复习校身卧桩➡️卧桩凳 2.0</li>
-    <li>仰卧交替抬手抬脚（单侧手脚➡️对侧手脚）</li>
-    <li>仰卧转踝（展足➡️握足）</li>
-  </ol>
-  <div class="sub">那天的笔记</div>
-  <div class="note">
-    <div class="nmeta"><span class="time">09:26</span><span class="chip">婴儿仰卧摇摆</span></div>
-    <p class="quote">今天做婴儿仰卧摇摆。骶尾骨要靠地，这个优先于蹬腿。虽然蹬腿也很重要，但我现在的骨盆位置还到达不了。另外，蹬腿的时候要找到腹股沟打开和蹬腿，膝盖向外展开的力。</p>
+  <div class="moves">
+    <span class="mv"><i>1</i>复习校身卧桩➡️卧桩凳 2.0</span>
+    <span class="mv"><i>2</i>仰卧交替抬手抬脚（单侧手脚➡️对侧手脚）</span>
+    <span class="mv"><i>3</i>仰卧转踝（展足➡️握足）</span>
   </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">09:34</span><span class="chip">婴儿仰卧摇摆</span></div>
-    <p class="quote">婴儿仰卧摇摆做完之后，屁股后侧打开更多，上胸好像也有打开。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">12:57</span><span class="chip">校身卧桩</span></div>
-    <p class="quote">上午练校身卧桩，以前我有一些膝盖内扣，是因为想要把股骨内旋导致的。实际应该先把膝盖稍微向外一点，把腿先蹬直一些，然后找到脚踝偷偷向外打开，不让人发现，非常暗的力向外展。实际上是骶尾骨和肛门或者会阴附近，有股力可以撑开。把这个力找到之后，可以扯到我之前结肠附近，一直延伸到右下腹和腰背紧张的筋膜，甚至也可以牵连到胸，这个力很关键。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">13:10</span><span class="chip">校身卧桩</span></div>
-    <p class="quote">练习校身卧桩之后，吃午饭的时候发现，由于盆底能打得更开，坐骨的宽度也能打得更宽，坐在凳子上也更稳。这样从耻骨往上到肚脐，甚至到上脘附近的这一块组织也能放松更多，气息极容易沉到底下。饭后散步的时候发现，圆裆是和肩膀、脖子两侧对组织放松是有关的。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">22:43</span><span class="chip">第二天学习心得总结</span></div>
-    <div class="recap">
-      <div class="h">一、学习中的收获</div>
-      <ol>
-        <li>今天被组长纠正了卧桩，感觉整个腿的从屁股后面被扯了出来，腹股沟也被撕开了，足底和屁股忽然好像有了链接，转脚的时候非常痛但是很爽，婴儿仰卧也丝滑了很多，相当感谢～</li>
-        <li>婴儿仰卧摇摆，看到另一个学员「运气」的时候，我发现我也会这样准备铆足劲发力，于是自行纠正了一下，发现这个动作非常的舒服，以前每次做这个动作都龇牙咧嘴的，很难受，现在发现非常舒爽，也谢谢这位同学～</li>
-      </ol>
-      <div class="h">二、学习中的疑问</div>
-      <ol><li>暂无</li></ol>
+  <p class="tag">那天的笔记</p>
+  <div class="notes">
+    <div class="n">
+      <p class="nmeta">09:26 <span>·</span> 婴儿仰卧摇摆</p>
+      <p>今天做婴儿仰卧摇摆。骶尾骨要靠地，这个优先于蹬腿。虽然蹬腿也很重要，但我现在的骨盆位置还到达不了。另外，蹬腿的时候要找到腹股沟打开和蹬腿，膝盖向外展开的力。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">09:34 <span>·</span> 婴儿仰卧摇摆</p>
+      <p>婴儿仰卧摇摆做完之后，屁股后侧打开更多，上胸好像也有打开。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">12:57 <span>·</span> 校身卧桩</p>
+      <p>上午练校身卧桩，以前我有一些膝盖内扣，是因为想要把股骨内旋导致的。实际应该先把膝盖稍微向外一点，把腿先蹬直一些，然后找到脚踝偷偷向外打开，不让人发现，非常暗的力向外展。实际上是骶尾骨和肛门或者会阴附近，有股力可以撑开。把这个力找到之后，可以扯到我之前结肠附近，一直延伸到右下腹和腰背紧张的筋膜，甚至也可以牵连到胸，这个力很关键。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">13:10 <span>·</span> 校身卧桩</p>
+      <p>练习校身卧桩之后，吃午饭的时候发现，由于盆底能打得更开，坐骨的宽度也能打得更宽，坐在凳子上也更稳。这样从耻骨往上到肚脐，甚至到上脘附近的这一块组织也能放松更多，气息极容易沉到底下。饭后散步的时候发现，圆裆是和肩膀、脖子两侧对组织放松是有关的。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">22:43 <span>·</span> 第二天学习心得总结</p>
+      <div class="recap">
+        <div class="h">一、学习中的收获</div>
+        <ol>
+          <li>今天被组长纠正了卧桩，感觉整个腿的从屁股后面被扯了出来，腹股沟也被撕开了，足底和屁股忽然好像有了链接，转脚的时候非常痛但是很爽，婴儿仰卧也丝滑了很多，相当感谢～</li>
+          <li>婴儿仰卧摇摆，看到另一个学员「运气」的时候，我发现我也会这样准备铆足劲发力，于是自行纠正了一下，发现这个动作非常的舒服，以前每次做这个动作都龇牙咧嘴的，很难受，现在发现非常舒爽，也谢谢这位同学～</li>
+        </ol>
+        <div class="h">二、学习中的疑问</div>
+        <p class="none">暂无</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="day">
+<section class="day" id="d3">
   <div class="dhead"><span class="dnum">Day 3</span><span class="ddate">11 月 25 日</span><span class="dwd">周三</span></div>
-  <div class="sub">今天的动作 · 照笔记摘的</div>
-  <p class="free">校身卧桩（卧桩凳）· 婴儿仰卧摇摆 · 十字延展</p>
-  <div class="sub">那天的笔记</div>
-  <div class="note">
-    <div class="nmeta"><span class="time">08:58</span><span class="chip">卧桩 · 婴儿仰卧摇摆</span></div>
-    <p class="quote">今天早训练习卧桩和婴儿仰卧摇摆。卧桩，我会习惯性的把腿伸的太远太直，实际上应该把腿收回来一点，可以弯膝盖、屈髋，让力很放松很顺的沉到骨盆，同时能感到气能非常轻易的吸到小腹。婴儿仰卧摇摆，我可以多屈髋翘屁股。以前因为没有掖胯的能力，所以翘屁股都靠撅腰。现在有了掖胯的能力，应该屈髋撅屁股把腹股沟撕开，让腰贴到地上，不然力量会弯曲的怼到下腰椎。</p>
+  <div class="moves">
+    <span class="mv free"><i>照笔记摘的</i>校身卧桩（卧桩凳）· 婴儿仰卧摇摆 · 十字延展</span>
   </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">12:10</span><span class="chip">卧桩 · 十字延展</span></div>
-    <p class="quote">今天的卧桩又调整了一下，可以先一边把腿靠向胸口，膝盖弯曲一点，同时撅一点屁股。另外，在十字延展的时候，是指尖带动向外向远延展，不是手腕，可以找到和上半脊椎连接的感觉。当然右胸还是稍微紧一些。练完之后，整个脊柱变得敏感了，可以感觉得到卧桩凳和瑜伽垫接触传来的震动。总之，<b>不要求动作的准确性，而是找到相对轻松的感觉</b>。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">13:07</span><span class="chip">十字延展</span></div>
-    <p class="quote">今天吃完午饭，感觉上午做完十字延展后上半胸脊椎又开了很多，跟手部的连接也更加的敏感，前胸灵活度也打开。背部肩胛骨也更松。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">14:45</span><span class="chip">十字延展</span></div>
-    <p class="quote">今天下午午训练习十字延展的时候，发现，念头仍然被动作和感觉追着走，其实还是要回到空。</p>
+  <p class="tag">那天的笔记</p>
+  <div class="notes">
+    <div class="n">
+      <p class="nmeta">08:58 <span>·</span> 卧桩 · 婴儿仰卧摇摆</p>
+      <p>今天早训练习卧桩和婴儿仰卧摇摆。卧桩，我会习惯性的把腿伸的太远太直，实际上应该把腿收回来一点，可以弯膝盖、屈髋，让力很放松很顺的沉到骨盆，同时能感到气能非常轻易的吸到小腹。婴儿仰卧摇摆，我可以多屈髋翘屁股。以前因为没有掖胯的能力，所以翘屁股都靠撅腰。现在有了掖胯的能力，应该屈髋撅屁股把腹股沟撕开，让腰贴到地上，不然力量会弯曲的怼到下腰椎。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">12:10 <span>·</span> 卧桩 · 十字延展</p>
+      <p>今天的卧桩又调整了一下，可以先一边把腿靠向胸口，膝盖弯曲一点，同时撅一点屁股。另外，在十字延展的时候，是指尖带动向外向远延展，不是手腕，可以找到和上半脊椎连接的感觉。当然右胸还是稍微紧一些。练完之后，整个脊柱变得敏感了，可以感觉得到卧桩凳和瑜伽垫接触传来的震动。总之，不要求动作的准确性，而是找到相对轻松的感觉。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">13:07 <span>·</span> 十字延展</p>
+      <p>今天吃完午饭，感觉上午做完十字延展后上半胸脊椎又开了很多，跟手部的连接也更加的敏感，前胸灵活度也打开。背部肩胛骨也更松。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">14:45 <span>·</span> 十字延展</p>
+      <p>今天下午午训练习十字延展的时候，发现，念头仍然被动作和感觉追着走，其实还是要回到空。</p>
+    </div>
   </div>
 </section>
 
-<section class="day">
+<section class="day" id="d4">
   <div class="dhead"><span class="dnum">Day 4</span><span class="ddate">11 月 26 日</span><span class="dwd">周四</span></div>
-  <div class="sub">今天的动作</div>
-  <ol class="moves">
-    <li>跪姿压手➡️手掌➡️掌指➡️指尖➡️（指尖、指根、指掌压地）</li>
-    <li>灵蛇出洞（掌指）</li>
-    <li>八字旋功（身前画 ⭕️）➡️肘向后画「♾️ 字」➡️向前画「♾️ 字」</li>
-    <li>复习 · 十字延展</li>
-    <li>跪姿俯身（动态调节）</li>
-  </ol>
-  <div class="sub">那天的笔记</div>
-  <div class="note">
-    <div class="nmeta"><span class="time">13:08</span><span class="chip">灵蛇出洞</span></div>
-    <p class="quote">今天练习鹰爪抠地的灵蛇出动，手掌要像卧桩一样旋拧出去，胸口要放松，同时找到肘向外向上撑，尾闾向后拉的对争的力。出去的时候要找到一种势能，就好像要把人从腰腹部给拉出去。屁股向后坐到腿上，并不是说腰坐到腿上，而是找到一种势能，蓄住。</p>
+  <div class="moves">
+    <span class="mv"><i>1</i>跪姿压手➡️手掌➡️掌指➡️指尖➡️（指尖、指根、指掌压地）</span>
+    <span class="mv"><i>2</i>灵蛇出洞（掌指）</span>
+    <span class="mv"><i>3</i>八字旋功（身前画 ⭕️）➡️肘向后画「♾️ 字」➡️向前画「♾️ 字」</span>
+    <span class="mv"><i>4</i>复习 · 十字延展</span>
+    <span class="mv"><i>5</i>跪姿俯身（动态调节）</span>
   </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">22:21</span><span class="chip">第四天学习心得总结</span></div>
-    <div class="recap">
-      <div class="h">一、学习中的收获</div>
-      <ol>
-        <li>十字延展。终于找到了从根节发力的感觉，仰天抱环，也可以拉到下腰了。非常激动！</li>
-        <li>灵蛇出洞。get 到了手肘与小尾巴对拉的力。同时感受到动作不需要发力，而是要找到一种势能。动作也非常深度的拉到胸腔和僵硬的背部，活化了大转子，还有坐骨。背部和锁骨附近有很多地方被激活了。</li>
-        <li>跟旁边的同学讨论，发现我的屁股和常年反弓的腰的结构是相关的，还有跟性格的关系。被她一套葵花点穴手之后也突然明白了，在推山功感受到的奇怪的憋闷的感觉，其实是因为胸腔打开了，但我还不适应新的呼吸模式，所以觉得别扭。同学们个个都是宝啊，太感谢了哈哈哈哈。</li>
-      </ol>
-      <div class="h">二、学习中的疑问</div>
-      <ol><li>暂无</li></ol>
+  <p class="tag">那天的笔记</p>
+  <div class="notes">
+    <div class="n">
+      <p class="nmeta">13:08 <span>·</span> 灵蛇出洞</p>
+      <p>今天练习鹰爪抠地的灵蛇出动，手掌要像卧桩一样旋拧出去，胸口要放松，同时找到肘向外向上撑，尾闾向后拉的对争的力。出去的时候要找到一种势能，就好像要把人从腰腹部给拉出去。屁股向后坐到腿上，并不是说腰坐到腿上，而是找到一种势能，蓄住。</p>
     </div>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">23:00</span><span class="chip">觉之诵 · 莲师法</span></div>
-    <p class="quote">刚才练习觉之诵和莲师法，感到同学帮我调教的上胸，气息都可以比较顺利的达到，呼吸能穿透到肩膀，甚至到达原本挤压的右侧肩胛骨。背部又展开了许多，今天练到的地方现在都展开了。</p>
+    <div class="n">
+      <p class="nmeta">22:21 <span>·</span> 第四天学习心得总结</p>
+      <div class="recap">
+        <div class="h">一、学习中的收获</div>
+        <ol>
+          <li>十字延展。终于找到了从根节发力的感觉，仰天抱环，也可以拉到下腰了。非常激动！</li>
+          <li>灵蛇出洞。get 到了手肘与小尾巴对拉的力。同时感受到动作不需要发力，而是要找到一种势能。动作也非常深度的拉到胸腔和僵硬的背部，活化了大转子，还有坐骨。背部和锁骨附近有很多地方被激活了。</li>
+          <li>跟旁边的同学讨论，发现我的屁股和常年反弓的腰的结构是相关的，还有跟性格的关系。被她一套葵花点穴手之后也突然明白了，在推山功感受到的奇怪的憋闷的感觉，其实是因为胸腔打开了，但我还不适应新的呼吸模式，所以觉得别扭。同学们个个都是宝啊，太感谢了哈哈哈哈。</li>
+        </ol>
+        <div class="h">二、学习中的疑问</div>
+        <p class="none">暂无</p>
+      </div>
+    </div>
+    <div class="n">
+      <p class="nmeta">23:00 <span>·</span> 觉之诵 · 莲师法</p>
+      <p>刚才练习觉之诵和莲师法，感到同学帮我调教的上胸，气息都可以比较顺利的达到，呼吸能穿透到肩膀，甚至到达原本挤压的右侧肩胛骨。背部又展开了许多，今天练到的地方现在都展开了。</p>
+    </div>
   </div>
 </section>
 
-<section class="day">
+<section class="day" id="d5">
   <div class="dhead"><span class="dnum">Day 5</span><span class="ddate">11 月 27 日</span><span class="dwd">周五</span></div>
-  <div class="sub">今天的动作</div>
-  <ol class="moves">
-    <li>瞭望延展➡️👀 带着头画圆 ⭕️（👀 以身带体➡️低头➡️仰头➡️画圈 ⭕️）</li>
-    <li>腕延展「活腕」（上下 · 左右 · 内外 · 转腕画圈 ⭕️ 向内➡️向外）</li>
-    <li>复习八字旋功（身前画圆）</li>
-    <li>复习十字延展</li>
-    <li>十字推山</li>
-    <li>十字擎山</li>
-  </ol>
-  <div class="sub">那天的笔记</div>
-  <div class="note">
-    <div class="nmeta"><span class="time">12:04</span><span class="chip">瞭望延展 · 灵蛇探头</span></div>
-    <p class="quote">今天学习了向上和向下看，不管是向上向下，还是向左向右，灵蛇探头的时候，还是站着的时候，<b>脊柱永远是被轻轻拉长的</b>。</p>
+  <div class="moves">
+    <span class="mv"><i>1</i>瞭望延展➡️👀 带着头画圆 ⭕️（👀 以身带体➡️低头➡️仰头➡️画圈 ⭕️）</span>
+    <span class="mv"><i>2</i>腕延展「活腕」（上下 · 左右 · 内外 · 转腕画圈 ⭕️ 向内➡️向外）</span>
+    <span class="mv"><i>3</i>复习八字旋功（身前画圆）</span>
+    <span class="mv"><i>4</i>复习十字延展</span>
+    <span class="mv"><i>5</i>十字推山</span>
+    <span class="mv"><i>6</i>十字擎山</span>
   </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">13:20</span><span class="chip">瞭望延展</span></div>
-    <p class="quote">向前和向后看的时候重心也会随着发生变化。有的人如果脚踝能力不足，会影响他前后摆荡。脚踝和脖子处摆荡的位置是相对应的。如果无法做出这个动作，可以先从脚踝受限开始。今天的盆骨两半又能打开更多了，仰卧摇摆的时候，屁股能分半更多更松。上午跟段老师顶牛的时候，发现自己的用力更巧，劲更大了，很有进步。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">16:53</span><span class="chip">卧桩</span></div>
-    <p class="quote">卧桩的时候，手指也要延伸发力，这样力才可以合到腰腹附近，不然容易断在肩膀或者胸腰结合处。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">22:36</span><span class="chip">第五天学习心得总结</span></div>
-    <p class="quote">今天的胸腔和腹腔联动在昨天的基础上又更近了一步。昨天同学帮我摸到的地方，今天老师又帮我摁了一下，并且保持在那个位置，躺着练习了很长时间的推山功。现在感觉似乎肋骨的粘连还是什么的被拉开了，以至于后面的脊柱又拉开了一些。现在呼吸又更能轻易地从肩膀联动到丹田附近了，未来还有很大发展空间。不过目前来讲，丹田还是在肚脐带脉的位置。按照理论来说，浑身无处不丹田。这句话的意思是，气到了全身充盈的话，哪里都很强。</p>
-    <div class="recap">
-      <div class="h">一、学习中的收获</div>
-      <ol>
-        <li>瞭望延展。原来看星星月亮也可以用来锻炼</li>
-        <li>卧桩，手指的力应该是贯穿全身的。以前手指一直是散的。</li>
-        <li>十字擎山。这次清晰地找到了胸腔如何发力，以及气如何在腔体开合。终于知道以前别人说拉到腋下是什么感觉了。</li>
-      </ol>
-      <div class="h">二、学习中的疑问</div>
-      <ol><li>无</li></ol>
+  <p class="tag">那天的笔记</p>
+  <div class="notes">
+    <div class="n">
+      <p class="nmeta">12:04 <span>·</span> 瞭望延展 · 灵蛇探头</p>
+      <p>今天学习了向上和向下看，不管是向上向下，还是向左向右，灵蛇探头的时候，还是站着的时候，脊柱永远是被轻轻拉长的。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">13:20 <span>·</span> 瞭望延展</p>
+      <p>向前和向后看的时候重心也会随着发生变化。有的人如果脚踝能力不足，会影响他前后摆荡。脚踝和脖子处摆荡的位置是相对应的。如果无法做出这个动作，可以先从脚踝受限开始。今天的盆骨两半又能打开更多了，仰卧摇摆的时候，屁股能分半更多更松。上午跟段老师顶牛的时候，发现自己的用力更巧，劲更大了，很有进步。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">16:53 <span>·</span> 卧桩</p>
+      <p>卧桩的时候，手指也要延伸发力，这样力才可以合到腰腹附近，不然容易断在肩膀或者胸腰结合处。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">22:36 <span>·</span> 第五天学习心得总结</p>
+      <p>今天的胸腔和腹腔联动在昨天的基础上又更近了一步。昨天同学帮我摸到的地方，今天老师又帮我摁了一下，并且保持在那个位置，躺着练习了很长时间的推山功。现在感觉似乎肋骨的粘连还是什么的被拉开了，以至于后面的脊柱又拉开了一些。现在呼吸又更能轻易地从肩膀联动到丹田附近了，未来还有很大发展空间。不过目前来讲，丹田还是在肚脐带脉的位置。按照理论来说，浑身无处不丹田。这句话的意思是，气到了全身充盈的话，哪里都很强。</p>
+      <div class="recap">
+        <div class="h">一、学习中的收获</div>
+        <ol>
+          <li>瞭望延展。原来看星星月亮也可以用来锻炼</li>
+          <li>卧桩，手指的力应该是贯穿全身的。以前手指一直是散的。</li>
+          <li>十字擎山。这次清晰地找到了胸腔如何发力，以及气如何在腔体开合。终于知道以前别人说拉到腋下是什么感觉了。</li>
+        </ol>
+        <div class="h">二、学习中的疑问</div>
+        <p class="none">无</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="day">
+<section class="day" id="d6">
   <div class="dhead"><span class="dnum">Day 6</span><span class="ddate">11 月 28 日</span><span class="dwd">周六</span></div>
-  <div class="sub">今天的动作</div>
-  <ol class="moves">
-    <li>十字延展</li>
-    <li>十字推山</li>
-    <li>仰天抱环</li>
-    <li>俯身盘胯</li>
-    <li>校身蹲</li>
-    <li>校身蹲起</li>
-  </ol>
-  <div class="sub">那天的笔记</div>
-  <div class="note">
-    <div class="nmeta"><span class="time">10:33</span><span class="chip">仰卧交替抬腿</span></div>
-    <p class="quote">今天早训的仰卧交替抬腿增加了把脚背延展和回勾的动作。可以找一找整个身体筋膜网的连接的感觉，还有如何胸部的动作把它们联合起来更整。</p>
+  <div class="moves">
+    <span class="mv"><i>1</i>十字延展</span>
+    <span class="mv"><i>2</i>十字推山</span>
+    <span class="mv"><i>3</i>仰天抱环</span>
+    <span class="mv"><i>4</i>俯身盘胯</span>
+    <span class="mv"><i>5</i>校身蹲</span>
+    <span class="mv"><i>6</i>校身蹲起</span>
   </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">11:04</span><span class="chip">十字擎山</span></div>
-    <p class="quote">擎山功的力不是胸口向下压，不是形状发生改变，而是气向下走，气向下能连到脚。胸还是正常挺着，但是气往下顺。<b>这个非常重要</b>。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">次日 07:22</span><span class="chip">俯身盘胯 · 补记</span></div>
-    <p class="quote">昨天练习了盘胯，以前胯紧，练着好像有点感觉。现在胯开更多之后，再练有一些迷茫了。</p>
+  <p class="tag">那天的笔记</p>
+  <div class="notes">
+    <div class="n">
+      <p class="nmeta">10:33 <span>·</span> 仰卧交替抬腿</p>
+      <p>今天早训的仰卧交替抬腿增加了把脚背延展和回勾的动作。可以找一找整个身体筋膜网的连接的感觉，还有如何胸部的动作把它们联合起来更整。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">11:04 <span>·</span> 十字擎山</p>
+      <p>擎山功的力不是胸口向下压，不是形状发生改变，而是气向下走，气向下能连到脚。胸还是正常挺着，但是气往下顺。这个非常重要。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">次日 07:22 <span>·</span> 俯身盘胯 · 补记</p>
+      <p>昨天练习了盘胯，以前胯紧，练着好像有点感觉。现在胯开更多之后，再练有一些迷茫了。</p>
+    </div>
   </div>
 </section>
 
-<section class="day">
+<section class="day" id="d7">
   <div class="dhead"><span class="dnum">Day 7</span><span class="ddate">11 月 29 日</span><span class="dwd">周日</span></div>
-  <div class="sub">今天的动作 · 照笔记摘的</div>
-  <p class="free">双腿伸直撑住脚踝转坐 ➡️ 手撑大腿、腿骨向后抽进骨盆（不是抬大腿）➡️ 保持并转踝 ➡️ 大趾球触地、屈膝、骨盆坐直 ➡️ 单腿抬离保持 ➡️ 双腿抬起保持 ➡️ 接卧桩</p>
-  <div class="sub">那天的笔记</div>
-  <div class="note">
-    <div class="nmeta"><span class="time">09:03</span><span class="chip">早训新动作</span></div>
-    <p class="quote">今天早上早训的新动作。先双腿伸直，上身拔着，双手握住脚踝。先各种转坐，之后手撑到大腿附近，将腿抬起地面，腿骨向后。抽进骨盆，注意是抽进来，不是机械的抬大腿。然后保持，并且各种转踝。接着脚掌大趾球触地的情况下，屈膝，骨盆坐直。再将一只腿抬离地面，保持。最后两条腿都抬起来保持。这个做完之后，接着卧桩。卧桩的时候又加强了一些，在保持骨盆位置的情况下，把腿又伸直了一些。做完之后感觉到大腿原来胯紧的地方全都松开了一些，对应的肩膀也松开了一些。</p>
+  <div class="moves">
+    <span class="mv free"><i>照笔记摘的</i>双腿伸直撑住脚踝转坐 ➡️ 手撑大腿、腿骨向后抽进骨盆（不是抬大腿）➡️ 保持并转踝 ➡️ 大趾球触地、屈膝、骨盆坐直 ➡️ 单腿抬离保持 ➡️ 双腿抬起保持 ➡️ 接卧桩</span>
   </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">次日 08:07</span><span class="chip">并腿卧桩 · 补记</span></div>
-    <p class="quote">昨天练习了很长时间的绑带下的并腿卧桩，并把手抬离地面很长时间，这让我右边手臂、肩膀到胸口被拉开许多，还挺舒服。</p>
-  </div>
-  <div class="note">
-    <div class="nmeta"><span class="time">12:40</span><span class="chip">那天的想法</span></div>
-    <p class="quote">刚才突然想到，行住坐卧的时候，其实要练习的，也不是能守住什么身形或者哪里发力，而是能不能找到那个舒舒服服的状态。只要在那个状态下，那就是对那个当下最合适的、最理想的方式，跟理念上的标准理想没有关系。</p>
+  <p class="tag">那天的笔记</p>
+  <div class="notes">
+    <div class="n">
+      <p class="nmeta">09:03 <span>·</span> 早训新动作</p>
+      <p>今天早上早训的新动作。先双腿伸直，上身拔着，双手握住脚踝。先各种转坐，之后手撑到大腿附近，将腿抬起地面，腿骨向后。抽进骨盆，注意是抽进来，不是机械的抬大腿。然后保持，并且各种转踝。接着脚掌大趾球触地的情况下，屈膝，骨盆坐直。再将一只腿抬离地面，保持。最后两条腿都抬起来保持。这个做完之后，接着卧桩。卧桩的时候又加强了一些，在保持骨盆位置的情况下，把腿又伸直了一些。做完之后感觉到大腿原来胯紧的地方全都松开了一些，对应的肩膀也松开了一些。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">次日 08:07 <span>·</span> 并腿卧桩 · 补记</p>
+      <p>昨天练习了很长时间的绑带下的并腿卧桩，并把手抬离地面很长时间，这让我右边手臂、肩膀到胸口被拉开许多，还挺舒服。</p>
+    </div>
+    <div class="n">
+      <p class="nmeta">12:40 <span>·</span> 那天的想法</p>
+      <p>刚才突然想到，行住坐卧的时候，其实要练习的，也不是能守住什么身形或者哪里发力，而是能不能找到那个舒舒服服的状态。只要在那个状态下，那就是对那个当下最合适的、最理想的方式，跟理念上的标准理想没有关系。</p>
+    </div>
   </div>
 </section>
 
