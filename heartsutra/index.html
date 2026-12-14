@@ -148,7 +148,7 @@ body.mode-text ul.notes li:not(.ver){display:none}
   <div class="tools">
     <button data-fs="-1" title="小一点">A−</button>
     <button data-fs="1" title="大一点">A+</button>
-    <button data-theme title="纸/夜/墨">纸</button>
+    <button id="themebtn" title="纸/夜/墨">纸</button>
   </div>
 </div></header>
 
@@ -246,9 +246,10 @@ document.addEventListener('click',e=>{
   const fs=e.target.closest('[data-fs]');
   if(fs){let v=Math.min(1.4,Math.max(.8,(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||1)+0.06*fs.dataset.fs));
     document.documentElement.style.setProperty('--fs',v.toFixed(2));localStorage.setItem('xj-fs',v);return}
-  if(e.target.closest('[data-theme]')){const L=['paper','night','ink'],n=L[(L.indexOf(document.documentElement.dataset.theme)+1)%3];
+  const tb=e.target.closest('#themebtn');
+  if(tb){const L=['paper','night','ink'],n=L[(L.indexOf(document.documentElement.dataset.theme)+1)%3];
     document.documentElement.dataset.theme=n;localStorage.setItem('xj-theme',n);
-    e.target.textContent={paper:'纸',night:'夜',ink:'墨'}[n];return}
+    tb.textContent={paper:'纸',night:'夜',ink:'墨'}[n];return}
   if(e.target.id==='close'||e.target.id==='scrim')close();
   if(e.target.id==='hide-stance'){$('.stance').style.display='none';localStorage.setItem('xj-stance','0');}
 });
@@ -264,7 +265,7 @@ if(savedMode){document.body.className='mode-'+savedMode;$$('.seg button').forEac
 const savedFs=localStorage.getItem('xj-fs'); if(savedFs)document.documentElement.style.setProperty('--fs',savedFs);
 const savedTheme=localStorage.getItem('xj-theme');
 if(savedTheme){document.documentElement.dataset.theme=savedTheme;
-  $('[data-theme]').textContent={paper:'纸',night:'夜',ink:'墨'}[savedTheme]}
+  $('#themebtn').textContent={paper:'纸',night:'夜',ink:'墨'}[savedTheme]}
 if(localStorage.getItem('xj-stance')==='0')$('.stance').style.display='none';
 render();
 if(location.hash.startsWith('#w-'))card(decodeURIComponent(location.hash.slice(3)));
