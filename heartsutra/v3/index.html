@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>般若波罗蜜多心经 · 第一幕样板间</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&family=Gentium+Plus:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fs:1;
+  --bg:#f6f2e9;
+  --panel:#fdfbf6;
+  --panel-soft:rgba(253,251,246,.82);
+  --fg:#1f1c18;
+  --dim:#5c5348;
+  --faint:#7d7365;
+  --rule:#e3dcd0;
+  --accent:#9c4b34;
+  --celadon:#4d6b64;
+  --ink-btn:#3b342b;
+  --gold:#b08a52;
+  --sanskrit:#766549;
+  --shadow:0 12px 44px rgba(32,26,18,.12);
+}
+html[data-theme="night"]{
+  --bg:#151412;
+  --panel:#1d1b18;
+  --panel-soft:rgba(29,27,24,.88);
+  --fg:#ebe5d9;
+  --dim:#aba295;
+  --faint:#7c7468;
+  --rule:#302c26;
+  --accent:#d78b70;
+  --celadon:#83a89f;
+  --gold:#cca86d;
+  --sanskrit:#bea982;
+  --shadow:0 12px 44px rgba(0,0,0,.52);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:calc(16px*var(--fs))/1.85 "Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  transition:background .28s ease,color .28s ease;
+}
+
+/* 顶部极简导航 */
+header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid color-mix(in srgb,var(--rule) 75%,transparent);
+}
+.bar{
+  max-width:62rem;margin:0 auto;padding:.55rem 1.25rem;
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+}
+.brand{
+  display:flex;align-items:center;gap:.55rem;margin-right:auto;
+  font-size:.82rem;letter-spacing:.16em;color:var(--dim);
+}
+.brand-badge{
+  font-size:.66rem;letter-spacing:.08em;color:var(--celadon);
+  border:1px solid color-mix(in srgb,var(--celadon) 40%,transparent);
+  border-radius:999px;padding:.05rem .5rem;
+}
+.seg{
+  display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;
+  background:color-mix(in srgb,var(--panel) 65%,transparent);
+}
+.seg button,.tools button{
+  font:inherit;font-size:.75rem;letter-spacing:.06em;background:none;border:0;
+  color:var(--dim);padding:.26rem .68rem;cursor:pointer;border-radius:999px;
+  transition:background .2s,color .2s;
+}
+.seg button[aria-pressed="true"]{background:var(--ink-btn, var(--fg));color:var(--bg)}
+.tools{display:flex;gap:.28rem}
+.tools button{border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.tools button:hover,.seg button:not([aria-pressed="true"]):hover{color:var(--accent)}
+
+/* 序幕 · 灵鹫山法会底图 */
+.hero{
+  max-width:66rem;margin:0 auto;padding:1.25rem 1rem 0;
+}
+.scene-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.scene-stage img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:filter .35s ease,transform 8s ease;
+}
+html[data-theme="night"] .scene-stage img{
+  filter:brightness(.76) contrast(1.04) saturate(.9);
+}
+/* 四周与底部柔和羽化融入纸底 */
+.scene-veil{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to bottom,
+      color-mix(in srgb,var(--bg) 35%,transparent) 0%,
+      transparent 18%,
+      transparent 68%,
+      color-mix(in srgb,var(--bg) 78%,transparent) 92%,
+      var(--bg) 100%),
+    radial-gradient(ellipse at center, transparent 58%, color-mix(in srgb,var(--bg) 42%,transparent) 100%);
+}
+.scene-title{
+  position:absolute;top:7%;left:5.5%;right:5.5%;pointer-events:none;
+  display:flex;flex-direction:column;gap:.18rem;
+}
+.scene-eyebrow{
+  font-size:.72rem;letter-spacing:.26em;color:color-mix(in srgb,var(--fg) 68%,transparent);
+}
+.scene-h1{
+  margin:0;font-weight:400;
+  font-size:clamp(1.25rem,2.7vw,2rem);
+  letter-spacing:.22em;color:var(--fg);
+  text-shadow:0 1px 16px color-mix(in srgb,var(--bg) 92%,transparent);
+}
+html[data-theme="night"] .scene-eyebrow,
+html[data-theme="night"] .scene-h1{
+  color:#f5efe4;text-shadow:0 2px 14px rgba(0,0,0,.65);
+}
+
+/* 场景可点击人物引脚 */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  border:0;background:none;padding:0;cursor:pointer;z-index:5;
+  display:flex;align-items:center;gap:.38rem;
+}
+.pin-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle,#fff9ea 25%,#c89b4b 75%);
+  box-shadow:0 0 0 4px rgba(200,155,75,.28),0 2px 10px rgba(30,22,10,.35);
+  transition:transform .2s ease,box-shadow .2s ease;
+  animation:pulse 3.2s ease-in-out infinite;
+}
+.pin-label{
+  font:inherit;font-size:.72rem;letter-spacing:.08em;
+  color:#2b2419;background:rgba(253,250,243,.86);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(176,138,82,.38);
+  border-radius:999px;padding:.12rem .56rem;white-space:nowrap;
+  box-shadow:0 3px 12px rgba(30,24,14,.12);
+  transition:background .2s,color .2s,border-color .2s;
+}
+html[data-theme="night"] .pin-label{
+  color:#f1e8d8;background:rgba(28,25,21,.84);border-color:rgba(204,168,109,.45);
+}
+.pin:hover .pin-dot,.pin[aria-expanded="true"] .pin-dot{
+  transform:scale(1.22);
+  box-shadow:0 0 0 7px rgba(156,75,52,.28),0 2px 12px rgba(30,22,10,.4);
+}
+.pin.pin-left{flex-direction:row-reverse;transform:translate(-100%,-50%)}
+.pin.pin-right{transform:translate(0,-50%)}
+.pin-mobile-hint{
+  display:none;max-width:42rem;margin:.55rem auto 0;padding:0 1.25rem;
+  font-size:.74rem;letter-spacing:.06em;color:var(--faint);text-align:center;
+}
+.pin[aria-expanded="true"] .pin-label{
+  background:var(--accent);color:#fffdf9;border-color:var(--accent);
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(200,155,75,.28),0 2px 10px rgba(30,22,10,.32)}
+  50%{box-shadow:0 0 0 9px rgba(200,155,75,.08),0 2px 10px rgba(30,22,10,.32)}
+}
+
+/* 引脚浮层卡（放在画幅正下方，不遮挡画中人物） */
+.pin-card{
+  max-width:42rem;margin:-.4rem auto 0;position:relative;z-index:8;
+  background:var(--panel);border:1px solid var(--rule);
+  border-left:3px solid var(--gold);border-radius:10px;
+  padding:.95rem 1.2rem;box-shadow:var(--shadow);
+  display:none;animation:fadeUp .22s ease;
+}
+.pin-card.show{display:block}
+.pin-card-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.pin-card-title{font-size:.92rem;letter-spacing:.1em;color:var(--fg);font-weight:500}
+.pin-card-role{font-size:.72rem;color:var(--gold);letter-spacing:.08em}
+.pin-card-close{
+  margin-left:auto;border:0;background:none;color:var(--faint);
+  font-size:1.1rem;cursor:pointer;line-height:1;padding:.1rem .3rem;
+}
+.pin-card-quote{
+  margin:0 0 .45rem;font-size:calc(.88rem*var(--fs));line-height:1.9;
+  color:var(--fg);
+}
+.pin-card-note{
+  margin:0;font-size:calc(.8rem*var(--fs));line-height:1.75;color:var(--dim);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+
+/* 广本序分折叠条 */
+.preface-wrap{max-width:42rem;margin:.85rem auto 0;padding:0 1.25rem}
+details.preface-box{
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:.55rem 0;
+}
+details.preface-box summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:.45rem;
+  font-size:.78rem;letter-spacing:.12em;color:var(--dim);
+}
+details.preface-box summary::-webkit-details-marker{display:none}
+details.preface-box summary::before{content:"▸";color:var(--gold);font-size:.75rem;transition:transform .2s}
+details.preface-box[open] summary::before{transform:rotate(90deg)}
+.preface-body{
+  margin-top:.75rem;padding:.85rem 1rem;background:var(--panel);
+  border-radius:8px;border:1px solid var(--rule);
+  font-size:calc(.86rem*var(--fs));line-height:2;color:var(--dim);
+}
+.preface-body p{margin:.55rem 0}
+.preface-body p:first-child{margin-top:0}
+.preface-foot{
+  margin-top:.65rem;padding-top:.55rem;border-top:1px dotted var(--rule);
+  font-size:.74rem;color:var(--faint);line-height:1.75;
+}
+
+/* 正文主舞台：极简安静 */
+main.stage{
+  max-width:42rem;margin:0 auto;padding:2.6rem 1.25rem 5rem;
+}
+.act-head{
+  display:flex;align-items:center;gap:.65rem;margin-bottom:1.35rem;
+}
+.act-tag{
+  font-size:.72rem;letter-spacing:.2em;color:var(--celadon);
+}
+.act-line{flex:1;height:1px;background:var(--rule)}
+.sutra-line{
+  margin:0;
+  font-size:calc(1.58rem*var(--fs));
+  line-height:2.45;
+  letter-spacing:.05em;
+  color:var(--fg);
+}
+a.w{
+  text-decoration:none;
+  border-bottom:1.5px dotted var(--gold);
+  padding-bottom:.08em;
+  cursor:pointer;
+  transition:color .18s,border-color .18s,background .18s;
+}
+a.w:hover,a.w.active{
+  color:var(--accent);
+  border-bottom-style:solid;
+  border-bottom-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 7%,transparent);
+  border-radius:3px;
+}
+.sutra-hint{
+  margin:1.1rem 0 0;font-size:.76rem;letter-spacing:.06em;color:var(--faint);
+}
+.sutra-anchor{
+  margin:1.35rem 0 0;padding-top:1rem;border-top:1px dotted var(--rule);
+  font-size:calc(.92rem*var(--fs));line-height:1.95;color:var(--dim);
+}
+
+/* 微交互区（默认折叠，视觉极轻） */
+.toys{margin-top:2.4rem;display:flex;flex-direction:column;gap:.85rem}
+.toys-label{
+  font-size:.72rem;letter-spacing:.22em;color:var(--faint);margin-bottom:.15rem;
+}
+details.toy-card{
+  background:var(--panel);
+  border:1px solid var(--rule);
+  border-radius:12px;
+  overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+details.toy-card[open]{
+  border-color:color-mix(in srgb,var(--gold) 55%,var(--rule));
+  box-shadow:0 6px 26px rgba(32,26,18,.06);
+}
+details.toy-card summary{
+  list-style:none;cursor:pointer;padding:.9rem 1.15rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+details.toy-card summary::-webkit-details-marker{display:none}
+.toy-pill{
+  font-size:.66rem;letter-spacing:.1em;color:var(--celadon);
+  background:color-mix(in srgb,var(--celadon) 10%,transparent);
+  border-radius:999px;padding:.1rem .55rem;white-space:nowrap;
+}
+.toy-title{font-size:.94rem;color:var(--fg);letter-spacing:.04em}
+.toy-sub{font-size:.76rem;color:var(--faint);margin-left:auto;text-align:right}
+.toy-arrow{color:var(--faint);font-size:.78rem;transition:transform .2s;margin-left:.25rem}
+details.toy-card[open] .toy-arrow{transform:rotate(90deg);color:var(--accent)}
+.toy-inner{padding:0 1.15rem 1.15rem;border-top:1px solid color-mix(in srgb,var(--rule) 65%,transparent)}
+
+/* 交互一：观与照（黑屋手电筒 vs 开灯） */
+.gz-room{
+  position:relative;margin-top:1rem;height:210px;border-radius:10px;
+  overflow:hidden;user-select:none;touch-action:none;cursor:crosshair;
+  background:#171512;
+  transition:background .85s ease;
+}
+.gz-room.lit{background:#f7efe0;cursor:default}
+.gz-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:.95;transition:filter .8s ease;
+}
+/* 暗室遮罩层：靠径向渐变切出手电筒光圈 */
+.gz-darkmask{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle 66px at var(--mx,32%) var(--my,54%),
+    rgba(255,235,190,.06) 0%,
+    rgba(20,18,15,.45) 58%,
+    rgba(14,12,10,.96) 100%);
+  transition:opacity .85s ease;
+}
+.gz-room.lit .gz-darkmask{opacity:0}
+.gz-status{
+  position:absolute;left:.75rem;bottom:.65rem;z-index:3;
+  font-size:.73rem;letter-spacing:.06em;padding:.18rem .6rem;border-radius:999px;
+  background:rgba(20,18,15,.72);color:#e6dcc8;
+  transition:background .6s,color .6s;
+}
+.gz-room.lit .gz-status{background:rgba(253,250,243,.86);color:var(--celadon)}
+.gz-ctrl{
+  margin-top:.85rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;
+}
+.btn-action{
+  font:inherit;font-size:.8rem;letter-spacing:.08em;cursor:pointer;
+  border:1px solid var(--accent);background:var(--accent);color:#fffdf9;
+  border-radius:999px;padding:.34rem 1rem;transition:opacity .2s,transform .15s;
+}
+.btn-action:hover{opacity:.9}
+.btn-action.soft{
+  background:none;color:var(--dim);border-color:var(--rule);
+}
+.btn-action.soft:hover{color:var(--accent);border-color:var(--accent)}
+.gz-caption{
+  margin:0;flex:1;min-width:14rem;font-size:calc(.82rem*var(--fs));line-height:1.75;color:var(--dim);
+}
+
+/* 交互二：喝咖啡看五蕴 */
+.wy-steps{
+  margin-top:1rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;
+}
+.wy-step{
+  font:inherit;cursor:pointer;padding:.48rem .25rem;border-radius:8px;
+  border:1px solid var(--rule);background:var(--bg);color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:.12rem;
+  transition:all .24s ease;
+}
+.wy-step b{font-weight:500;font-size:.96rem;color:var(--fg)}
+.wy-step span{font-size:.66rem;color:var(--faint)}
+.wy-step.done{
+  border-color:color-mix(in srgb,var(--gold) 65%,var(--rule));
+  background:color-mix(in srgb,var(--gold) 10%,var(--panel));
+}
+.wy-step.current{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+}
+.wy-step.current b{color:var(--accent)}
+.wy-stage{
+  margin-top:.85rem;padding:.95rem 1.05rem;border-radius:10px;
+  background:var(--bg);border:1px solid var(--rule);
+  min-height:6.4rem;display:flex;flex-direction:column;justify-content:center;
+  transition:all .65s ease;
+}
+.wy-stage.emptied{
+  background:transparent;border-style:dashed;
+  border-color:color-mix(in srgb,var(--celadon) 50%,transparent);
+}
+.wy-chain{
+  display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem;
+  transition:opacity .7s ease,filter .7s ease,transform .7s ease;
+}
+.wy-stage.emptied .wy-chain{opacity:.22;filter:blur(1.5px);transform:translateY(-2px)}
+.wy-chip{
+  font-size:.72rem;padding:.1rem .5rem;border-radius:999px;
+  background:var(--panel);border:1px solid var(--rule);color:var(--dim);
+}
+.wy-text{
+  margin:0;font-size:calc(.88rem*var(--fs));line-height:1.85;color:var(--fg);
+}
+.wy-ctrl{
+  margin-top:.8rem;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;
+}
+
+/* 后续分幕静默目录 */
+.roadmap{
+  margin-top:3.2rem;padding-top:1.5rem;border-top:1px solid var(--rule);
+}
+.roadmap-h{
+  font-size:.72rem;letter-spacing:.2em;color:var(--faint);margin:0 0 .75rem;font-weight:400;
+}
+.roadmap-list{display:flex;flex-wrap:wrap;gap:.42rem}
+.roadmap-item{
+  font-size:.75rem;color:var(--faint);border:1px solid var(--rule);
+  border-radius:999px;padding:.14rem .68rem;
+}
+.roadmap-item.now{
+  color:var(--celadon);border-color:color-mix(in srgb,var(--celadon) 50%,transparent);
+}
+
+/* 读诵模式：一键清空交互与注释，只留画与经文 */
+body.mode-read .pin,
+body.mode-read .pin-card,
+body.mode-read .pin-mobile-hint,
+body.mode-read .preface-wrap,
+body.mode-read .sutra-hint,
+body.mode-read .sutra-anchor,
+body.mode-read .toys,
+body.mode-read .roadmap{display:none!important}
+body.mode-read .sutra-line{
+  font-size:calc(1.82rem*var(--fs));
+  line-height:2.65;
+  text-align:center;
+  padding:1.4rem 0;
+}
+body.mode-read a.w{border-bottom:0;pointer-events:none}
+
+/* 右侧三格词卡抽屉 */
+#scrim{
+  position:fixed;inset:0;background:rgba(20,16,10,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:40;
+}
+body.open #scrim{opacity:1;pointer-events:auto}
+#drawer{
+  position:fixed;top:0;right:0;height:100%;width:min(28.5rem,100%);
+  background:var(--panel);z-index:50;box-shadow:var(--shadow);
+  transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.7,.2,1);
+  display:flex;flex-direction:column;
+}
+body.open #drawer{transform:none}
+.dhead{
+  display:flex;align-items:center;gap:.5rem;padding:.75rem 1.2rem;
+  border-bottom:1px solid var(--rule);
+}
+.dnav{display:flex;gap:.32rem}
+.dnav button{
+  font:inherit;font-size:.72rem;border:1px solid var(--rule);background:none;
+  color:var(--dim);border-radius:999px;padding:.14rem .58rem;cursor:pointer;
+}
+.dnav button:hover{color:var(--accent);border-color:var(--accent)}
+.dclose{
+  margin-left:auto;border:0;background:none;color:var(--faint);
+  font-size:1.3rem;cursor:pointer;line-height:1;padding:.1rem .25rem;
+}
+.dtitle-bar{padding:1.15rem 1.4rem .75rem}
+.dtitle-bar h2{margin:0;font-size:1.48rem;font-weight:400;letter-spacing:.05em}
+.dtabs{
+  display:flex;gap:.35rem;padding:0 1.4rem .85rem;
+  border-bottom:1px solid var(--rule);
+}
+.dtabs button{
+  font:inherit;font-size:.78rem;letter-spacing:.08em;cursor:pointer;
+  border:1px solid var(--rule);background:none;color:var(--dim);
+  border-radius:999px;padding:.24rem .78rem;transition:all .18s;
+}
+.dtabs button[aria-selected="true"]{
+  background:var(--fg);color:var(--bg);border-color:var(--fg);
+}
+.dbody{overflow:auto;padding:1.2rem 1.4rem 3rem;flex:1}
+.dbody p{margin:.75rem 0;font-size:calc(.92rem*var(--fs));line-height:1.95}
+.dbody p:first-child{margin-top:0}
+.dbody ul{margin:.6rem 0;padding-left:1.1rem}
+.dbody li{margin:.45rem 0;font-size:calc(.88rem*var(--fs));line-height:1.88;color:var(--dim)}
+.dbody ul:has(.teacher-item){list-style:none;padding-left:0}
+.teacher-item{
+  margin:.75rem 0!important;padding:.85rem .95rem;border-radius:10px;
+  background:var(--bg);border:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:.38rem;
+}
+.ttag{
+  align-self:flex-start;font-size:.7rem;letter-spacing:.08em;
+  color:var(--celadon);
+  background:color-mix(in srgb,var(--celadon) 11%,transparent);
+  border-radius:999px;padding:.08rem .58rem;
+}
+.tbody{color:var(--fg);font-size:calc(.88rem*var(--fs));line-height:1.9}
+
+.ev{
+  margin:0 0 1rem;padding:.7rem .85rem;border-radius:8px;
+  background:var(--bg);border:1px solid var(--rule);
+  display:grid;grid-template-columns:3.6rem 1fr;gap:.25rem .6rem;
+  font-size:.82rem;line-height:1.7;
+}
+.ev dt{color:var(--faint);letter-spacing:.06em}
+.ev dd{margin:0;color:var(--sanskrit);font-family:"Gentium Plus",Georgia,serif;word-break:break-word}
+.ev dd.dv{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Devanagari MT",sans-serif;font-size:1rem}
+.dvar{
+  margin:0 0 .95rem;padding:.55rem .8rem;border-left:2px solid var(--accent);
+  background:color-mix(in srgb,var(--accent) 6%,transparent);
+  font-size:.8rem;line-height:1.75;color:var(--accent);border-radius:0 6px 6px 0;
+}
+
+@media (max-width:600px){
+  .bar{padding:.48rem .85rem;gap:.45rem}
+  .brand-badge{display:none}
+  .hero{padding:.55rem .55rem 0}
+  .scene-stage{border-radius:10px}
+  .pin{transform:translate(-50%,-50%)!important}
+  .pin-label{display:none}
+  .pin-dot{width:13px;height:13px}
+  .pin-mobile-hint{display:block}
+  .sutra-line{font-size:calc(1.36rem*var(--fs));line-height:2.35}
+  .toy-sub{display:none}
+  .wy-steps{gap:.28rem}
+  .wy-step{padding:.4rem .15rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <span>般若波罗蜜多心经</span>
+      <span class="brand-badge">第一幕 · 样板间</span>
+    </div>
+    <div class="seg" role="group" aria-label="模式切换">
+      <button id="m-study" aria-pressed="true">研读</button>
+      <button id="m-read" aria-pressed="false">读诵</button>
+    </div>
+    <div class="tools">
+      <button id="themebtn" title="切换纸/夜主题">纸</button>
+      <button id="fs-down" title="缩小字号">A-</button>
+      <button id="fs-up" title="放大字号">A+</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" aria-label="序幕：灵鹫山法会">
+  <div class="scene-stage" id="scene-stage">
+    <img src="assets/lingjiushan-bg.jpg" alt="王舍大城灵鹫山法会场景">
+    <div class="scene-veil"></div>
+    <div class="scene-title">
+      <span class="scene-eyebrow">广本缘起 · 王舍大城灵鹫山</span>
+      <h1 class="scene-h1">与佛同席听经</h1>
+    </div>
+
+    <button class="pin pin-left" style="left:46%;top:35%" data-pin="buddha" aria-expanded="false" aria-label="本师释迦牟尼佛">
+      <span class="pin-dot"></span>
+      <span class="pin-label">本师释迦牟尼佛</span>
+    </button>
+    <button class="pin pin-right" style="left:62%;top:49%" data-pin="guanyin" aria-expanded="false" aria-label="观自在菩萨">
+      <span class="pin-dot"></span>
+      <span class="pin-label">观自在菩萨</span>
+    </button>
+    <button class="pin pin-left" style="left:35%;top:60%" data-pin="assembly" aria-expanded="false" aria-label="灵山大会众">
+      <span class="pin-dot"></span>
+      <span class="pin-label">灵山大会众</span>
+    </button>
+  </div>
+
+  <p class="pin-mobile-hint">轻点画中光点：本师释迦牟尼佛 · 观自在菩萨 · 灵山大会众</p>
+
+  <div class="pin-card" id="pin-card" role="region" aria-live="polite">
+    <div class="pin-card-head">
+      <span class="pin-card-title" id="pc-title"></span>
+      <span class="pin-card-role" id="pc-role"></span>
+      <button class="pin-card-close" id="pc-close" aria-label="关闭">×</button>
+    </div>
+    <p class="pin-card-quote" id="pc-quote"></p>
+    <p class="pin-card-note" id="pc-note"></p>
+  </div>
+
+  <div class="preface-wrap">
+    <details class="preface-box">
+      <summary>展看广本序分全文（法月重译《普遍智藏般若波罗蜜多心经》）</summary>
+      <div class="preface-body">
+        <p>如是我闻。一时佛在王舍大城灵鹫山中，与大比丘众满百千人，菩萨摩诃萨七万七千人俱。其名曰观世音菩萨、文殊师利菩萨、弥勒菩萨等，以为上首。皆得三昧总持，住不思议解脱。</p>
+        <p>尔时观自在菩萨摩诃萨，在大会中，密放神通光明，照耀十方刹土。于是世尊告观自在菩萨摩诃萨曰：善男子，若有众生欲得阿耨多罗三藐三菩提者，应修行般若波罗蜜多深妙之行。</p>
+        <p>尔时观自在菩萨摩诃萨，蒙佛听许，即从座起，顶礼佛足，以大悲心行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。</p>
+        <div class="preface-foot">
+          注：此处采经文网所录唐法月重译广本序分。另有唐般若、利言合译广本（CBETA T0253），记世尊于王舍城耆阇崛山入「甚深明了三摩地法之异门」，舍利子承佛威神白观自在菩萨请问修学之法。日常持诵多用玄奘略本（T0251），直接从正宗分起句。
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<main class="stage">
+  <div class="act-head">
+    <span class="act-tag">第一幕 · 总持</span>
+    <span class="act-line"></span>
+  </div>
+
+  <p class="sutra-line">
+    <a class="w" data-term="观自在菩萨">观自在菩萨</a>，<a class="w" data-term="行">行</a><a class="w" data-term="深">深</a><a class="w" data-term="般若波罗蜜多">般若波罗蜜多</a>时，<a class="w" data-term="照见">照见</a><a class="w" data-term="五蕴">五蕴</a>皆<a class="w" data-term="空">空</a>，<a class="w" data-term="度一切苦厄">度一切苦厄</a>。
+  </p>
+
+  <p class="sutra-hint">轻点经文中有虚线的词，右侧滑出「词义 · 修证 · 梵文与版本」三格词卡。</p>
+
+  <p class="sutra-anchor">
+    整部《心经》的总纲：一位菩萨在深修般若的当下，朗然看清五蕴本无自性，于是照破一切苦厄。后文两百多字，都是这一句的层层展开。
+  </p>
+
+  <section class="toys" aria-label="第一幕体感小交互">
+    <div class="toys-label">体感一下</div>
+
+    <!-- 小交互一：观与照 -->
+    <details class="toy-card" id="toy-gz">
+      <summary>
+        <span class="toy-pill">小交互</span>
+        <span class="toy-title">观与照：手电筒找针 vs 打开房间的灯</span>
+        <span class="toy-sub">拖动光束或一键开灯</span>
+        <span class="toy-arrow">▸</span>
+      </summary>
+      <div class="toy-inner">
+        <div class="gz-room" id="gz-room" style="--mx:28%;--my:56%">
+          <svg class="gz-svg" viewBox="0 0 600 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- 静室桌面与物件线描 -->
+            <line x1="40" y1="158" x2="560" y2="158" stroke="#b5a892" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+            <!-- 青瓷茶杯 -->
+            <g transform="translate(115,122)" stroke="#7c9a92" fill="none" stroke-width="1.6">
+              <path d="M0,6 Q0,34 20,34 Q40,34 40,6 Z" fill="rgba(124,154,146,.14)"/>
+              <ellipse cx="20" cy="6" rx="20" ry="5"/>
+              <path d="M12,-4 Q15,-14 11,-22" opacity=".6"/>
+              <path d="M24,-2 Q28,-12 23,-20" opacity=".5"/>
+            </g>
+            <!-- 经卷 -->
+            <g transform="translate(235,134)" stroke="#b8945e" fill="none" stroke-width="1.5">
+              <rect x="0" y="0" width="94" height="22" rx="10" fill="rgba(184,148,94,.12)"/>
+              <ellipse cx="10" cy="11" rx="5" ry="11"/>
+              <line x1="22" y1="7" x2="78" y2="7" opacity=".5"/>
+              <line x1="22" y1="14" x2="66" y2="14" opacity=".5"/>
+            </g>
+            <!-- 银针（目标） -->
+            <g id="gz-needle" transform="translate(425,112) rotate(-24)">
+              <line x1="-22" y1="0" x2="26" y2="0" stroke="#e4c686" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="-18" cy="0" r="2.6" fill="none" stroke="#e4c686" stroke-width="1.4"/>
+            </g>
+            <!-- 菩提叶 -->
+            <g transform="translate(496,86)" stroke="#7f9a87" fill="rgba(127,154,135,.15)" stroke-width="1.4">
+              <path d="M0,44 C-22,26 -18,0 0,-12 C18,0 22,26 0,44 Z"/>
+              <line x1="0" y1="-8" x2="0" y2="54"/>
+            </g>
+            <!-- 窗棂与月影 -->
+            <circle cx="88" cy="54" r="22" fill="rgba(218,186,120,.16)" stroke="#d2b06f" stroke-width="1" opacity=".7"/>
+          </svg>
+          <div class="gz-darkmask"></div>
+          <span class="gz-status" id="gz-status">「观」· 移动手指或鼠标，打着手电找屋里的银针</span>
+        </div>
+        <div class="gz-ctrl">
+          <button class="btn-action" id="gz-toggle">打开房间的灯</button>
+          <p class="gz-caption" id="gz-caption">观是在黑屋子里打着手电找一根针：用心专注，照到哪儿，哪儿才亮。</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 小交互二：喝咖啡看五蕴 -->
+    <details class="toy-card" id="toy-wy">
+      <summary>
+        <span class="toy-pill">小交互</span>
+        <span class="toy-title">喝咖啡看五蕴：五步成习，一照皆空</span>
+        <span class="toy-sub">鹤鹤老师《心经的秘密》日常例子</span>
+        <span class="toy-arrow">▸</span>
+      </summary>
+      <div class="toy-inner">
+        <div class="wy-steps" id="wy-steps">
+          <button class="wy-step current" data-step="0"><b>色</b><span>初见分别</span></button>
+          <button class="wy-step" data-step="1"><b>受</b><span>觉受升起</span></button>
+          <button class="wy-step" data-step="2"><b>想</b><span>念头留恋</span></button>
+          <button class="wy-step" data-step="3"><b>行</b><span>造作重复</span></button>
+          <button class="wy-step" data-step="4"><b>识</b><span>积成身份</span></button>
+        </div>
+        <div class="wy-stage" id="wy-stage">
+          <div class="wy-chain" id="wy-chain"></div>
+          <p class="wy-text" id="wy-text"></p>
+        </div>
+        <div class="wy-ctrl">
+          <button class="btn-action soft" id="wy-next">下一步</button>
+          <button class="btn-action" id="wy-empty">照见五蕴皆空</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="roadmap" aria-label="全经后续分幕规划">
+    <h3 class="roadmap-h">后续六幕（按计划逐幕接入）</h3>
+    <div class="roadmap-list">
+      <span class="roadmap-item now">第一幕 · 观自在的行（当前样板）</span>
+      <span class="roadmap-item">第二幕 · 色即是空（下一步：镜子互动）</span>
+      <span class="roadmap-item">第三幕 · 诸法空相</span>
+      <span class="roadmap-item">第四幕 · 无的大清单</span>
+      <span class="roadmap-item">第五幕 · 心无挂碍</span>
+      <span class="roadmap-item">第六幕 · 三世诸佛与大明咒</span>
+      <span class="roadmap-item">第七幕 · 咒语与流通分</span>
+    </div>
+  </section>
+</main>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-hidden="true">
+  <div class="dhead">
+    <div class="dnav">
+      <button id="d-prev">← 上一词</button>
+      <button id="d-next">下一词 →</button>
+    </div>
+    <button class="dclose" id="d-close" aria-label="关闭抽屉">×</button>
+  </div>
+  <div class="dtitle-bar">
+    <h2 id="d-term"></h2>
+  </div>
+  <div class="dtabs" role="tablist">
+    <button role="tab" data-tab="meaning" aria-selected="true">词义</button>
+    <button role="tab" data-tab="practice" aria-selected="false">修证</button>
+    <button role="tab" data-tab="philology" aria-selected="false">梵文与版本</button>
+  </div>
+  <div class="dbody" id="d-body"></div>
+</aside>
+
+<script>
+window.DATA = {"order": ["观自在菩萨", "行", "深", "般若波罗蜜多", "照见", "五蕴", "空", "度一切苦厄"], "cards": {"观自在菩萨": {"term": "观自在菩萨", "act": "1", "sanskrit": "āryāvalokiteśvaro bodhisattvo", "deva": "आर्यावलोकितेश्वरो बोधिसत्त्वो", "root": "ārya-avalokiteśvara + bodhisattva", "form": "阳性名词，主格单数（句中 -o 为连声）", "variant": "", "meaning": "<p>「观自在菩萨」就是大家熟悉的观世音菩萨。玄奘之前通行「观世音」，他改译成「观自在」，重心从救度世间音声的称号，挪到了<strong>观境自在、观心自在</strong>的修行成就上。</p>\n<p>「菩萨」是菩提萨埵（bodhisattva）的简称，兼有「觉悟的有情」与「勇猛求觉者」两层意思。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">鹤鹤 · 心经的秘密</span><span class=\"tbody\">观世音是因地修行的名字，观自在是证果后的名字。这里的「观」指眼耳鼻舌身五根圆融、收摄为一心，反闻闻自性。打坐是磨刀，下座面对世间万象时定力还在不在、护持住那份「在」，才是观自在的密意。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">全经四句总纲里，「观自在菩萨」是纲中之纲，一句就总赅六百卷《大般若经》。他初修从耳根听海潮音入道，追问「听见声音的是谁、听不见声音的又是谁」，直到没有能观、没有所观，才是大自在的妙观。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">南怀瑾 · 心经修证圆通法门</span><span class=\"tbody\">观自在重在「观」：行住坐卧随时用智慧觉察起心动念，光坐着昏沉懵懂叫呆坐，不叫修行。初下手可以轻轻在心窝上下起观，念头来不迎、去不追，观得明明白白。</span></li>\n</ul>", "philology": "<p>同一个梵文名号 <em>Avalokiteśvara</em>，汉、藏、梵注疏各有读法：</p>\n<ul>\n<li><em>avalokita</em>（√<em>lok</em> 看 + <em>ava-</em> 向下，过去被动分词，「被垂视的、被瞻仰的」）+ <em>īśvara</em>（主、自在者）。</li>\n<li>玄奘一路读成「观而自在」，藏译 <em>spyan ras gzigs</em>（垂眼视者）取另一路；学界对 <em>Avalokiteśvara</em> 与 <em>Avalokitasvara</em>（观世音）的分歧早有专论，三种读法并存，各自有据。</li>\n<li><em>bodhisattva</em> 里的 <em>sattva</em> 同时指「有情」与「勇者」，双关在梵文里本来就在。</li>\n</ul>"}, "行": {"term": "行", "act": "1", "sanskrit": "caramāṇo … caryāṃ", "deva": "चरमाणो … चर्याम्", "root": "√car（行）；caryā", "form": "现在分词 + 阴性名词，业格", "variant": "", "meaning": "<p>这个「行」有两个读法，也照出两层功夫：念 <strong>xíng</strong>，是正在用功、正在实践的进行时；念 <strong>hèng</strong>，指已经修出来的功行、道行（就像「六度万行」）。</p>\n<p>它和后文「受想行识」里的「行」看起来是同一个汉字，意思却截然不同：这里指<strong>修行实践</strong>，五蕴里的「行」指习气推动与迁流造作。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">鹤鹤 · 心经的秘密</span><span class=\"tbody\">念 xíng 是正在用功的进行时，念 hèng 是道行深厚、已成就的境界。两种读法合在一起，既是指当下下功夫，也是指功夫积淀出来的浑厚。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">读作 hèng，作名词「功行、道行」解，指观自在菩萨道行圆满无碍，能启用众生本具的无上般若妙智。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">南怀瑾 · 心经修证圆通法门</span><span class=\"tbody\">「行」就是实修，不限于盘腿打坐，走路、说话、做事时随时照管自己的起心动念，都是行。</span></li>\n</ul>", "philology": "<p>玄奘在本经里用一个「行」字，管住了梵文里完全不同的两个词：</p>\n<ul>\n<li>此处是 <em>caramāṇaḥ</em>（√<em>car</em> 现在分词，正行的）配 <em>caryāṃ</em>（修行之道），同根叠用，原样近乎「正在行……之行」，汉译压成了一个字。</li>\n<li>五蕴里的「行」则是 <em>saṃskāra</em>（造作、意志推动与习气沉积）。</li>\n</ul>"}, "深": {"term": "深", "act": "1", "sanskrit": "gambhīrāṃ", "deva": "गम्भीराम्", "root": "gambhīra", "form": "形容词，阴性业格单数", "variant": "", "meaning": "<p>按中文语序「行深般若波罗蜜多」，很容易把「深」读成修饰「般若」，觉得是在赞叹般若很深奥。但在梵文语法里，「深」修饰的其实是<strong>「行」</strong>，说的是<strong>功夫走得有多深</strong>，从赞叹一部经，转成了回看自己修到了哪一层。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">这里的「深」不是相对「浅」而言的深浅，因为有深浅就有边际和分别。它是甚深广大、连深也不可得的圆满无碍。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">南怀瑾 · 心经修证圆通法门</span><span class=\"tbody\">初起观时还是拿妄心观妄心，属于有寻有伺的用功；观行渐深，火候到了，妄念既不来也不去，才从刻意用力的观，转入自然现前的实相般若。</span></li>\n</ul>", "philology": "<ul>\n<li><em>gambhīrāṃ</em> 为阴性业格单数，与 <em>caryāṃ</em>（行）性数格一致，组成 <em>gambhīrāṃ caryāṃ</em>（幽深之行）。</li>\n<li>现存写本此处亦有 <em>gambhīreṇa</em>（工具格）、<em>gambhīre prajñāpāramitāyāṃ</em>（处格）等异读（对应《心经笔记》异文 #4）。</li>\n</ul>"}, "般若波罗蜜多": {"term": "般若波罗蜜多", "act": "1", "sanskrit": "prajñāpāramitā", "deva": "प्रज्ञापारमिता", "root": "prajñā + pāramitā", "form": "阴性复合名词", "variant": "", "meaning": "<p>六个字全取音译，拆开是两个词：<strong>般若</strong>（prajñā，穿透表象的明辨与洞察）＋<strong>波罗蜜多</strong>（pāramitā，到彼岸、圆满成就）。</p>\n<p>古人不把「般若」直接翻成「智慧」，是怕大家把它当成世间的聪明或知识。它是一种难以言说、能带你度过生死苦海的清明觉照。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">鹤鹤 · 心经的秘密</span><span class=\"tbody\">般若分五层境界：文字般若（读懂经教）、观照般若（打坐、持咒、念佛、善心一处）、实相般若（明心见性，无为法）、方便般若（因材施教）、眷属般若（明心见性后自然萌生的六度万行与妙用）。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">南怀瑾 · 心经修证圆通法门</span><span class=\"tbody\">学佛靠般若，不靠盲从的信仰，要你敢怀疑、观察透彻，以智慧成就。《大般若经》六百卷浓缩成《金刚经》，再浓缩成这二百六十个字的《心经》，都是直指心性法身的精髓。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">小乘圣人也有智慧，但只了分段生死、未了变易生死，般若不圆；唯有用世法出世法圆融无碍的真智消尽我执法执，才称得上般若波罗蜜多。</span></li>\n</ul>", "philology": "<ul>\n<li><em>prajñā</em> = <em>pra-</em>（向前、清晰）+ √<em>jñā</em>（知），义域涵括洞察、明辨与判断力，远超出中文「智慧」一词。</li>\n<li><em>pāramitā</em> 有两条词源：<em>pāra</em>（彼岸）+ √<em>i</em>（去）＝到彼岸；或 <em>parama</em>（最胜）＝最极圆满。汉译「度」与藏译 <em>pha rol tu phyin pa</em> 皆取前者。</li>\n<li>读音小记：「般若」读 bōrě 是唐代长安音译，离梵音 <em>prajñā</em> 已漂得较远；「波罗蜜多」则仍贴近 <em>pāramitā</em>。</li>\n</ul>"}, "照见": {"term": "照见", "act": "1", "sanskrit": "vyavalokayati sma … paśyati sma", "deva": "व्यवलोकयति स्म … पश्यति स्म", "root": "√lok（加 vi-、ava-）；√dṛś", "form": "动词，现在时第三人称单数 + 习惯助词 sma", "variant": "", "meaning": "<p>玄奘用了「照见」两个字，把<strong>光照、镜照</strong>的画面装进了经文：五蕴为空不是靠逻辑一步步推演出来的，而是光一亮，当下明明白白现前。</p>\n<p>「观」还带着一点用心寻找的味道，「照」则是整间屋子的灯打开，一眼全看见。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">鹤鹤 · 心经的秘密</span><span class=\"tbody\">「照见」犹如「一灯照进千年暗」。前文的「时」连读作「时照见」，指时时刻刻、贯穿三世当下都在朗照。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">他特意把「时」字划到这一句，读作「时照见五蕴皆空」：所谓时间本是妄念分别划出来的，心若一念不动，古今尽在当下——正如智者大师入法华三昧时，昔日释迦世尊灵山说法的胜会就在眼前显现。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">南怀瑾 · 心经修证圆通法门</span><span class=\"tbody\">念念都舍，不靠压制去硬造一个空境，只是随起随消；修到真智实相般若现前时，一点都不吃力，连「观」也不必起了，自然进入「照见」。</span></li>\n</ul>", "philology": "<ul>\n<li>梵文原句用了两个并列动词：<em>vi-ava-√lok</em>（逐一向下分辨察看）与 <em>paś-</em>（看见），字面里其实并没有「光」，「照」是玄奘点睛加上去的。</li>\n<li>句尾助词 <em>sma</em> 接在现在时后，表示反复发生的习惯动作——意思是「每当此时，就常在如此观照」，不是偶然一次的灵光乍现。</li>\n</ul>"}, "五蕴": {"term": "五蕴", "act": "1", "sanskrit": "pañca-skandhān", "deva": "पञ्चस्कन्धान्", "root": "pañca + skandha", "form": "阳性名词，业格复数", "variant": "", "meaning": "<p>「五蕴」指色、受、想、行、识，是把一个人全部身心经验拆出来的五个层面。</p>\n<p>「蕴」字面是聚拢、积聚的意思。五蕴不是五个固定不变的零件，而是无数刹那聚拢在一起，打包成了一个看起来像「我」的整块。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">鹤鹤 · 心经的秘密</span><span class=\"tbody\">用喝咖啡一眼看懂五蕴：色（分别黑白苦甜）→ 受（觉得咖啡好喝）→ 想（天天都想喝）→ 行（每天去买、自己冲泡）→ 识（积淀成习惯，变成咖啡师还请人喝）。而且「五蕴皆空」更进一步，连「五蕴」这个概念抓手也一并放下。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">南怀瑾 · 心经修证圆通法门</span><span class=\"tbody\">五蕴皆空就是身也空、心也空，物质世界与精神世界一切觉受都不着痕迹；不是昏死过去，而是连腰酸腿麻、意识里的喜悲妄想都寻觅不可得，五蕴一了，什么都了。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">世间种种习气烦恼都从五蕴生起：受蕴易生知见偏执，想蕴易起贪爱妄想；看清它们本是因缘聚散，才能不被习气牵着走。</span></li>\n</ul>", "philology": "<ul>\n<li><em>skandha</em> 本义是「聚、堆、组块」，中文「蕴」（蕴蓄、积聚）译得非常贴切。</li>\n<li>关键校勘：<em>pañca-skandhān</em> 是<strong>业格复数</strong>，作「照见」的宾语（对应《心经笔记》异文 #3）。早年 Conze 误作主格导致语法不通；按业格读，五蕴是被观照的直接对象，修行的语法就留在句子里。</li>\n</ul>"}, "空": {"term": "空", "act": "1", "sanskrit": "svabhāva-śūnyān", "deva": "स्वभावशून्यान्", "root": "svabhāva + śūnya", "form": "形容词，业格复数", "variant": "", "meaning": "<p>这里的「空」绝不是「什么都没有」的空洞，而是<strong>无自性</strong>——一切事物都是因缘暂时聚起来的，找不出一个独立永恒、自己说了算的固定内核。</p>\n<p>玄奘在「空」前补了一个「皆」字，读作「五蕴皆空」，把层层透空的彻底感一口气托了出来。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">鹤鹤 · 心经的秘密</span><span class=\"tbody\">「空」有五层深浅：顽虚空（啥也没有）、断灭空（以为有个终点可证）、析法真空（镜子喻）、体法真空（镜子和投影皆假）、妙有真空（镜子与投影本质相同、不一不异）。（第二幕将专门用「镜子互动」来体感这几层。）</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">同分五种空，落脚在大乘「妙有真空」：空虽空，妙用不无——有而不有，空而不空，妙有非有，真空非空，绝不落进消极的断灭里。</span></li>\n</ul>", "philology": "<ul>\n<li>本经第一个「空」对应形容词 <em>śūnya</em>（<em>svabhāva-śūnyān</em>，以自性而为空的），后面「是故空中无色」的「空」才是阴性名词 <em>śūnyatā</em>（空性）的处格。</li>\n<li>中文两个「空」字写法相同，很容易把「没有独立自性」误读成「钻进一个叫空的地方」，整个中观史反复辨析的正是这个落差。</li>\n<li>「皆」字为汉译补足的量词，梵文原作 <em>tāṃś ca</em>（并且它们）。</li>\n</ul>"}, "度一切苦厄": {"term": "度一切苦厄", "act": "1", "sanskrit": "（现存梵本无对应文）", "deva": "—", "root": "—", "form": "—", "variant": "现存梵文本与鸠摩罗什系早期汉译皆无此句，学界多判为后补", "meaning": "<p>「度」是渡过、脱离，「苦厄」指身心承受的逼迫与困厄。这五个字把整句经文的落脚点收住了：照见五蕴皆空，最终落回活生生的生命里，是真能走出苦难，让人喘得过气来。</p>", "practice": "<ul>\n<li class=\"teacher-item\"><span class=\"ttag\">南怀瑾 · 心经修证圆通法门</span><span class=\"tbody\">佛法两条路，底子都离不开四谛「苦集灭道」；凡夫常把追逐痛苦当成现实之乐，唯有真修般若、了尽妄想烦恼，才谈得上度一切苦厄。</span></li>\n<li class=\"teacher-item\"><span class=\"ttag\">元音老人 · 心经抉隐</span><span class=\"tbody\">苦乐其实没有统一分界，全看合不合自己的习气与欲望；而一切苦里最根本的是分段生死与变易生死，照破五蕴，生死苦厄自然度脱。</span></li>\n</ul>", "philology": "<ul>\n<li>现存梵文本及鸠摩罗什系早期汉译里都没有这五个字，学术上多判为后补或依别本增入（对应《心经笔记》异文 #16）。</li>\n<li>版本上晚到，义理上却是点睛之笔——两件事可以同时承认，不必互相否定。玄奘汉译在传系上本就早于现存梵文抄本，是独立见证。</li>\n</ul>"}}};
+const DATA = window.DATA;
+
+const PINS = {
+  buddha: {
+    title: "本师释迦牟尼佛",
+    role: "灵山法主",
+    quote: "「世尊告观自在菩萨摩诃萨曰：善男子，若有众生欲得阿耨多罗三藐三菩提者，应修行般若波罗蜜多深妙之行。」",
+    note: "佛在王舍大城灵鹫山中，安住清净，开示大乘修行的总方向，并听许观自在菩萨当众宣说。"
+  },
+  guanyin: {
+    title: "观自在菩萨",
+    role: "密放光明 · 宣说心要",
+    quote: "「在大会中，密放神通光明，照耀十方刹土……蒙佛听许，即从座起，顶礼佛足，以大悲心行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。」",
+    note: "受佛威神加持与印许，以大悲心起座宣说《心经》正文，把六百卷大般若凝成两百六十个字。"
+  },
+  assembly: {
+    title: "灵山大会众",
+    role: "百千比丘 · 七万七千菩萨",
+    quote: "「与大比丘众满百千人，菩萨摩诃萨七万七千人俱。其名曰观世音菩萨、文殊师利菩萨、弥勒菩萨等，以为上首。皆得三昧总持，住不思议解脱。」",
+    note: "会众环绕山间静坐倾听。元音老人讲「心若不动，古今不离当念」，展卷此刻，我们也在席间。"
+  }
+};
+
+const WY_DATA = [
+  { name: "色", chip: "色 · 黑白苦甜", text: "眼前摆着一杯咖啡，眼耳鼻舌生起本能的分别：深褐的色泽、烘焙的香气、微苦带甘的味道。" },
+  { name: "受", chip: "受 · 觉得好喝", text: "喝进嘴里，觉受立刻升起：「这杯咖啡真好喝。」快乐或不舒服的标签贴上去了。" },
+  { name: "想", chip: "想 · 天天都想", text: "念头抓住这份好受不放，开始回味和盘算：「明天上午还要来一杯，以后每天都想喝。」" },
+  { name: "行", chip: "行 · 每天买做", text: "念头变成惯性推动力：买豆子、学手冲、顺路下单，身体被习气推着日复一日造作。" },
+  { name: "识", chip: "识 · 成咖啡师", text: "层层积淀成稳定的身份认同：成了「咖啡师」、离不开的习惯，还热衷请身边每个人喝咖啡。" }
+];
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+// 1. 顶部模式、主题与字号（严格按 id 绑定，避免误触）
+let fs = 1;
+const root = document.documentElement;
+$("#m-study").addEventListener("click", () => {
+  document.body.classList.remove("mode-read");
+  $("#m-study").setAttribute("aria-pressed", "true");
+  $("#m-read").setAttribute("aria-pressed", "false");
+});
+$("#m-read").addEventListener("click", () => {
+  document.body.classList.add("mode-read");
+  $("#m-read").setAttribute("aria-pressed", "true");
+  $("#m-study").setAttribute("aria-pressed", "false");
+  closeDrawer();
+});
+$("#themebtn").addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "night" ? "paper" : "night";
+  root.setAttribute("data-theme", next);
+  $("#themebtn").textContent = next === "night" ? "夜" : "纸";
+});
+$("#fs-down").addEventListener("click", () => {
+  fs = Math.max(0.85, +(fs - 0.08).toFixed(2));
+  root.style.setProperty("--fs", fs);
+});
+$("#fs-up").addEventListener("click", () => {
+  fs = Math.min(1.3, +(fs + 0.08).toFixed(2));
+  root.style.setProperty("--fs", fs);
+});
+
+// 2. 灵鹫山场景引脚互动
+let activePin = null;
+const pinCard = $("#pin-card");
+function showPin(key) {
+  if (activePin === key) {
+    hidePin();
+    return;
+  }
+  activePin = key;
+  const info = PINS[key];
+  $("#pc-title").textContent = info.title;
+  $("#pc-role").textContent = info.role;
+  $("#pc-quote").textContent = info.quote;
+  $("#pc-note").textContent = info.note;
+  pinCard.classList.add("show");
+  $$(".pin").forEach((b) => b.setAttribute("aria-expanded", b.dataset.pin === key ? "true" : "false"));
+}
+function hidePin() {
+  activePin = null;
+  pinCard.classList.remove("show");
+  $$(".pin").forEach((b) => b.setAttribute("aria-expanded", "false"));
+}
+$$(".pin").forEach((btn) => btn.addEventListener("click", () => showPin(btn.dataset.pin)));
+$("#pc-close").addEventListener("click", hidePin);
+
+// 3. 三格词卡抽屉
+let curTerm = null;
+let curTab = "meaning";
+const drawer = $("#drawer");
+
+function renderDrawer() {
+  if (!curTerm || !DATA.cards[curTerm]) return;
+  const card = DATA.cards[curTerm];
+  $("#d-term").textContent = card.term;
+  $$(".w").forEach((el) => el.classList.toggle("active", el.dataset.term === curTerm));
+
+  const tabContent = {
+    meaning: card.meaning,
+    practice: card.practice,
+    philology: card.philology
+  };
+  if (!tabContent[curTab]) curTab = "meaning";
+
+  $$(".dtabs button").forEach((b) => {
+    const t = b.dataset.tab;
+    b.style.display = tabContent[t] ? "" : "none";
+    b.setAttribute("aria-selected", t === curTab ? "true" : "false");
+  });
+
+  let html = "";
+  if (curTab === "philology") {
+    html += '<dl class="ev">';
+    if (card.deva && card.deva !== "—") html += `<dt>天城体</dt><dd class="dv">${card.deva}</dd>`;
+    if (card.sanskrit) html += `<dt>梵文</dt><dd>${card.sanskrit}</dd>`;
+    if (card.root && card.root !== "—") html += `<dt>原形</dt><dd>${card.root}</dd>`;
+    if (card.form && card.form !== "—") html += `<dt>形式</dt><dd>${card.form}</dd>`;
+    html += "</dl>";
+    if (card.variant) html += `<div class="dvar">版本提示：${card.variant}</div>`;
+    html += card.philology;
+  } else {
+    html = tabContent[curTab] || "";
+  }
+  $("#d-body").innerHTML = html;
+  $("#d-body").scrollTop = 0;
+}
+
+function openDrawer(term) {
+  curTerm = term;
+  document.body.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  renderDrawer();
+}
+function closeDrawer() {
+  document.body.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  $$(".w").forEach((el) => el.classList.remove("active"));
+}
+
+$$("a.w").forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  openDrawer(a.dataset.term);
+}));
+$$(".dtabs button").forEach((b) => b.addEventListener("click", () => {
+  curTab = b.dataset.tab;
+  renderDrawer();
+}));
+$("#d-close").addEventListener("click", closeDrawer);
+$("#scrim").addEventListener("click", closeDrawer);
+$("#d-prev").addEventListener("click", () => {
+  const idx = DATA.order.indexOf(curTerm);
+  if (idx >= 0) openDrawer(DATA.order[(idx - 1 + DATA.order.length) % DATA.order.length]);
+});
+$("#d-next").addEventListener("click", () => {
+  const idx = DATA.order.indexOf(curTerm);
+  if (idx >= 0) openDrawer(DATA.order[(idx + 1) % DATA.order.length]);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeDrawer();
+    hidePin();
+  }
+});
+
+// 4. 小交互一：观与照（手电筒 vs 开灯）
+const gzRoom = $("#gz-room");
+const gzToggle = $("#gz-toggle");
+const gzStatus = $("#gz-status");
+const gzCaption = $("#gz-caption");
+let gzLit = false;
+
+function moveBeam(clientX, clientY) {
+  if (gzLit) return;
+  const r = gzRoom.getBoundingClientRect();
+  const x = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+  const y = Math.max(0, Math.min(100, ((clientY - r.top) / r.height) * 100));
+  gzRoom.style.setProperty("--mx", x.toFixed(1) + "%");
+  gzRoom.style.setProperty("--my", y.toFixed(1) + "%");
+  // 银针大致在 (71%, 53%) 附近
+  const dist = Math.hypot(x - 71, y - 53);
+  if (dist < 11) {
+    gzStatus.textContent = "「观」· 照见银针了——但光束一移开，别处又暗下去";
+  } else {
+    gzStatus.textContent = "「观」· 打着手电一点点找屋里的银针";
+  }
+}
+gzRoom.addEventListener("pointermove", (e) => moveBeam(e.clientX, e.clientY));
+gzRoom.addEventListener("pointerdown", (e) => moveBeam(e.clientX, e.clientY));
+gzToggle.addEventListener("click", () => {
+  gzLit = !gzLit;
+  gzRoom.classList.toggle("lit", gzLit);
+  if (gzLit) {
+    gzToggle.textContent = "关灯，回到手电筒";
+    gzStatus.textContent = "「照」· 整间屋子朗然明亮，不必再找";
+    gzCaption.textContent = "照是把房间的灯打开，一眼就看见里面所有的东西，茶杯、经卷、银针与菩提叶同时现前。";
+  } else {
+    gzToggle.textContent = "打开房间的灯";
+    gzStatus.textContent = "「观」· 移动手指或鼠标，打着手电找屋里的银针";
+    gzCaption.textContent = "观是在黑屋子里打着手电找一根针：用心专注，照到哪儿，哪儿才亮。";
+  }
+});
+
+// 5. 小交互二：喝咖啡看五蕴
+let wyIdx = 0;
+let wyEmptied = false;
+const wyStage = $("#wy-stage");
+const wyChain = $("#wy-chain");
+const wyText = $("#wy-text");
+const wyNextBtn = $("#wy-next");
+const wyEmptyBtn = $("#wy-empty");
+
+function renderWy() {
+  $$(".wy-step").forEach((b, i) => {
+    b.classList.toggle("current", !wyEmptied && i === wyIdx);
+    b.classList.toggle("done", !wyEmptied && i < wyIdx);
+  });
+  wyStage.classList.toggle("emptied", wyEmptied);
+  const count = wyEmptied ? 5 : wyIdx + 1;
+  wyChain.innerHTML = WY_DATA.slice(0, count).map((d) => `<span class="wy-chip">${d.chip}</span>`).join("");
+  if (wyEmptied) {
+    wyText.textContent = "五蕴原是刹那聚拢的因缘，不是铁板一块的「我」。连「五蕴」这个抓手一并松开，当下清朗，无所得，亦无所缚。";
+    wyEmptyBtn.textContent = "重新走一遍";
+    wyNextBtn.style.display = "none";
+  } else {
+    wyText.textContent = WY_DATA[wyIdx].text;
+    wyEmptyBtn.textContent = "照见五蕴皆空";
+    wyNextBtn.style.display = wyIdx < 4 ? "" : "none";
+  }
+}
+$$(".wy-step").forEach((b) => b.addEventListener("click", () => {
+  wyEmptied = false;
+  wyIdx = Number(b.dataset.step);
+  renderWy();
+}));
+wyNextBtn.addEventListener("click", () => {
+  if (wyIdx < 4) {
+    wyIdx += 1;
+    wyEmptied = false;
+    renderWy();
+  }
+});
+wyEmptyBtn.addEventListener("click", () => {
+  if (wyEmptied) {
+    wyEmptied = false;
+    wyIdx = 0;
+  } else {
+    wyEmptied = true;
+  }
+  renderWy();
+});
+renderWy();
+</script>
+</body>
+</html>
