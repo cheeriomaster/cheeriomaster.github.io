@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fffdf8">
 <title>许巍《春海》· 跟打</title>
 <style>
-:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#22201d;--snare:#b45309;--hat:#a8a29a;--rest:#cdc5b5;--hi:#f4ead6;}
+:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#22201d;--snare:#b45309;--hat:#a8a29a;--tom:#2f6b64;--rest:#cdc5b5;--hi:#f4ead6;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -32,6 +32,7 @@ header b i{font-style:normal;color:var(--grey);font-weight:400;font-size:12.5px;
 .slot.k{color:var(--kick)}
 .slot.s{color:var(--snare)}
 .slot.h{color:var(--hat)}
+.slot.t{color:var(--tom)}
 .slot.r{color:var(--rest);font-weight:400}
 .slot.done{opacity:.28}
 .slot.on{background:var(--hi);transform:scale(1.05)}
@@ -39,6 +40,8 @@ header b i{font-style:normal;color:var(--grey);font-weight:400;font-size:12.5px;
 .beats i{position:absolute;top:0;font-style:normal;padding-left:2px}
 .beats i.on{color:var(--ink);font-weight:700}
 .nxt{font-size:12.5px;color:var(--grey);margin-top:8px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--rest);margin-top:6px;letter-spacing:.02em}
+.lg a{color:var(--grey);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap}
 .jump{display:none;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;margin-top:4px}
 footer{flex:none;padding-top:10px}
 #seek{width:100%;accent-color:var(--ink);height:20px;margin:0 0 8px}
@@ -69,6 +72,7 @@ footer{flex:none;padding-top:10px}
     <div class="row s8" id="row"></div>
     <div class="beats" id="beats"><i style="left:0">1</i><i style="left:25%">2</i><i style="left:50%">3</i><i style="left:75%">4</i></div>
     <div class="nxt" id="nxt"></div>
+    <div class="lg"><span>动 底鼓　打 军鼓　次 踩镲　通 中通鼓　咚 落地通鼓</span><a href="chart.html">完整鼓谱</a></div>
     <button class="jump" id="jump">跳到 1:17 进鼓</button>
   </section>
 
@@ -96,7 +100,7 @@ footer{flex:none;padding-top:10px}
     "动·次·打·次·动·动·打·次·",
     "动·次·打·次·动·动·打·次·",
     "动·次·打·次·动·动·打·次·",
-    "动·次·打·次·动·动次打打打·",
+    "动·次·打·次·动·动次打打通·",
     "动···············",
     "动···打···动···打···",
     "动···打···动···打···",
@@ -104,7 +108,7 @@ footer{flex:none;padding-top:10px}
     "动···打···动···打···",
     "动···打···动···打···",
     "动···打···动···打···",
-    "动···打···动··打打·动·",
+    "动···打···动··打打·通·",
     "动···打···动·动·打···",
     "动···打···动·动·打···",
     "动···打···动·动·打···",
@@ -112,12 +116,12 @@ footer{flex:none;padding-top:10px}
     "动·次·打·次·动·动·打·次·",
     "动···打···动·动·打·次·",
     "动···打·次·动·动·打···",
-    "动·次·打·次·动·动·打次动·",
+    "动·次·打·次·动·动·打次咚·",
     "动···打···动·动·打···",
     "动···打·次·动·动·打·次·",
-    "动···打·次·动·打·动·动·",
+    "动···打·次·动·通·咚·动·",
     "动···············",
-    "··打·打打·打打·打次·动动·",
+    "··打·通通·打打·通通·咚咚·",
     "动次次·打·次·动·动·打·次·",
     "动·次·打·次·动·动·打·次·",
     "动·次·打·次·动·动·打·次·",
@@ -132,7 +136,7 @@ footer{flex:none;padding-top:10px}
     "动·次·打·次·动·动·打·动·",
     "动·次·打·次·动·动·打·次·",
     "动·次·打·次·动·动·打·次·",
-    "动·次·打·次·动·动·打次动动",
+    "动·次·打·次·动·动·打次咚咚",
     "动次··············",
   ];
   var LYR=[
@@ -155,8 +159,8 @@ footer{flex:none;padding-top:10px}
     {"t":137.1,"e":141.8,"x":"飞 进时光"},
     {"t":142.8,"e":154.6,"x":"飞 进美丽 春海"},
   ];
-  var NOTES={28:"鼓进", 34:"加花", 35:"收，只留动和打", 42:"加花", 43:"第 3 拍后半拍底鼓回来", 46:"镲回来", 54:"收", 55:"军鼓过门", 56:"最满的一段", 71:"最后一锤"};
-  var CLS={"动":"k","打":"s","次":"h","·":"r"};
+  var NOTES={28:"鼓进", 34:"加花", 35:"收，只留动和打", 42:"加花", 43:"第 3 拍后半拍底鼓回来", 46:"镲回来", 54:"收", 55:"过门：军鼓、通鼓", 56:"最满的一段", 71:"最后一锤"};
+  var CLS={"动":"k","打":"s","次":"h","通":"t","咚":"t","·":"r"};
   var META=BARS.map(function(s){
     var t=s.split("");
     var h16=[1,3,5,7,9,11,13,15].some(function(i){return t[i]!=="·";});
