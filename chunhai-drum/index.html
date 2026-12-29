@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<title>许巍《春海》· 跟打</title>
+<style>
+:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#22201d;--snare:#b45309;--hat:#a8a29a;--rest:#cdc5b5;--hi:#f4ead6;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{max-width:720px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:16px 18px calc(14px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;color:var(--grey);font-size:12.5px;flex:none}
+header b{color:var(--ink);font-weight:600;font-size:15px;letter-spacing:.02em}
+header b i{font-style:normal;color:var(--grey);font-weight:400;font-size:12.5px;margin-left:6px}
+.lyr{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:6px 0}
+.prev,.next{color:var(--rest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prev{font-size:14px;margin-bottom:6px}
+.cur{font-size:clamp(25px,7vw,36px);font-weight:600;line-height:1.32;letter-spacing:.01em;margin:2px 0 10px}
+.cur span{color:var(--rest);transition:color .12s linear}
+.cur span.on{color:var(--ink)}
+.cur.dim{font-size:clamp(17px,4.6vw,22px);font-weight:400;color:var(--rest);letter-spacing:.2em}
+.cur.dim span{color:var(--rest)}
+.next{font-size:clamp(16px,4.4vw,20px)}
+.cue{border-top:1px solid var(--line);padding-top:12px;flex:none}
+.cmeta{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--grey);margin-bottom:9px;min-height:18px}
+#sect{color:var(--snare);font-weight:600}
+.row{display:flex;gap:3px}
+.row .slot{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:clamp(50px,13.5vw,64px);border-radius:10px;font-weight:600;font-size:clamp(22px,6.2vw,30px);transition:background .07s linear,transform .07s linear,opacity .07s linear}
+.row.s16 .slot{font-size:clamp(14px,4vw,19px);height:clamp(42px,11vw,54px)}
+.slot.k{color:var(--kick)}
+.slot.s{color:var(--snare)}
+.slot.h{color:var(--hat)}
+.slot.r{color:var(--rest);font-weight:400}
+.slot.done{opacity:.28}
+.slot.on{background:var(--hi);transform:scale(1.05)}
+.beats{position:relative;height:15px;margin-top:5px;font-size:11px;color:var(--rest)}
+.beats i{position:absolute;top:0;font-style:normal;padding-left:2px}
+.beats i.on{color:var(--ink);font-weight:700}
+.nxt{font-size:12.5px;color:var(--grey);margin-top:8px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jump{display:none;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;margin-top:4px}
+footer{flex:none;padding-top:10px}
+#seek{width:100%;accent-color:var(--ink);height:20px;margin:0 0 8px}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#play{appearance:none;border:0;background:var(--ink);color:var(--paper);width:56px;height:56px;border-radius:50%;font-size:19px;line-height:1;cursor:pointer}
+#back{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);width:42px;height:42px;border-radius:50%;font-size:16px;cursor:pointer}
+.spd{display:flex;gap:6px}
+.spd button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.spd button.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+@media (min-width:700px){.app{padding-top:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <b>许巍《春海》<i>跟打</i></b>
+    <span id="clock">0:00 / 3:30</span>
+  </header>
+
+  <section class="lyr">
+    <div class="prev" id="lprev"></div>
+    <div class="cur" id="lcur"></div>
+    <div class="next" id="lnext"></div>
+  </section>
+
+  <section class="cue">
+    <div class="cmeta"><span id="bnum">鼓还没进来</span><span id="sect"></span></div>
+    <div class="row s8" id="row"></div>
+    <div class="beats" id="beats"><i style="left:0">1</i><i style="left:25%">2</i><i style="left:50%">3</i><i style="left:75%">4</i></div>
+    <div class="nxt" id="nxt"></div>
+    <button class="jump" id="jump">跳到 1:17 进鼓</button>
+  </section>
+
+  <footer>
+    <input id="seek" type="range" min="0" max="210.35" step="0.05" value="0" aria-label="进度">
+    <div class="ctrl">
+      <button id="back" aria-label="回到开头">↺</button>
+      <button id="play" aria-label="播放">▶</button>
+      <div class="spd">
+        <button data-r="0.75">0.75×</button>
+        <button data-r="0.9">0.9×</button>
+        <button data-r="1" class="on">1×</button>
+      </div>
+    </div>
+  </footer>
+</div>
+<audio id="au" src="chunhai-nodrums.mp3" preload="metadata"></audio>
+<script>
+(function(){
+  var BEAT=60/84, BARLEN=BEAT*4, T0=77.148, FIRST=28;
+  var BARS=[
+    "动次次·打·次·动·动·打·次·",
+    "动···打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次次",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动次打打打·",
+    "动···············",
+    "动···打···动···打···",
+    "动···打···动···打···",
+    "动···打···动···打···",
+    "动···打···动···打···",
+    "动···打···动···打···",
+    "动···打···动···打···",
+    "动···打···动··打打·动·",
+    "动···打···动·动·打···",
+    "动···打···动·动·打···",
+    "动···打···动·动·打···",
+    "动···打·次·动·动·打·次次",
+    "动·次·打·次·动·动·打·次·",
+    "动···打···动·动·打·次·",
+    "动···打·次·动·动·打···",
+    "动·次·打·次·动·动·打次动·",
+    "动···打···动·动·打···",
+    "动···打·次·动·动·打·次·",
+    "动···打·次·动·打·动·动·",
+    "动···············",
+    "··打·打打·打打·打次·动动·",
+    "动次次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·动打",
+    "动次次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·动·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打·次·",
+    "动·次·打·次·动·动·打次动动",
+    "动次··············",
+  ];
+  var LYR=[
+    {"t":23.2,"e":27.3,"x":"我总会想起 远方的春海"},
+    {"t":28.9,"e":32.3,"x":"在蓝天 起舞的海鸥"},
+    {"t":34.6,"e":38.5,"x":"我和你静静走在阳光里"},
+    {"t":39.7,"e":43.6,"x":"这永恒的一天"},
+    {"t":45.3,"e":50.0,"x":"是眼泪 是眼泪"},
+    {"t":51.0,"e":55.6,"x":"它飞 在远方"},
+    {"t":57.1,"e":61.7,"x":"飞 在南方"},
+    {"t":62.8,"e":67.4,"x":"飞 在海风里"},
+    {"t":68.6,"e":70.4,"x":"（哼唱）"},
+    {"t":97.5,"e":101.6,"x":"我总会想起 远方的春海"},
+    {"t":103.2,"e":106.7,"x":"在蓝天 起舞的海鸥"},
+    {"t":108.9,"e":112.9,"x":"我和你静静走在阳光里"},
+    {"t":113.9,"e":117.4,"x":"这永恒的一天"},
+    {"t":119.6,"e":124.4,"x":"是眼泪 是眼泪"},
+    {"t":125.4,"e":130.3,"x":"它飞 在远方"},
+    {"t":131.4,"e":136.0,"x":"飞 在南方"},
+    {"t":137.1,"e":141.8,"x":"飞 进时光"},
+    {"t":142.8,"e":154.6,"x":"飞 进美丽 春海"},
+  ];
+  var NOTES={28:"鼓进", 34:"加花", 35:"收，只留动和打", 42:"加花", 43:"第 3 拍后半拍底鼓回来", 46:"镲回来", 54:"收", 55:"军鼓过门", 56:"最满的一段", 71:"最后一锤"};
+  var CLS={"动":"k","打":"s","次":"h","·":"r"};
+  var META=BARS.map(function(s){
+    var t=s.split("");
+    var h16=[1,3,5,7,9,11,13,15].some(function(i){return t[i]!=="·";});
+    var p8=[0,2,4,6,8,10,12,14].map(function(i){return t[i];});
+    return {arr:h16?t:p8, h16:h16, p:p8};
+  });
+
+  var $=function(id){return document.getElementById(id);};
+  var au=$("au"), elCur=$("lcur"), elPrev=$("lprev"), elNext=$("lnext"),
+      elRow=$("row"), elBeats=$("beats"), elBnum=$("bnum"), elSect=$("sect"),
+      elNxt=$("nxt"), elClock=$("clock"), elSeek=$("seek"), elPlay=$("play"),
+      elJump=$("jump"), elBack=$("back");
+  var total=210.35, slots=[], curBar=-1, curSlot=-1, curBeat=-1,
+      curText=null, curSpans=[], curK=-1, curMode="", dragging=false, raf=0;
+
+  function fmt(t){ t=Math.max(0,t); var m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+s.toFixed(1); }
+
+  function setCur(text,dim){
+    if(text===curText) return;
+    curText=text; curK=-1;
+    elCur.className=dim?"cur dim":"cur";
+    elCur.innerHTML="";
+    curSpans=[];
+    if(!text) return;
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<text.length;i++){
+      var sp=document.createElement("span");
+      sp.textContent=text[i];
+      frag.appendChild(sp); curSpans.push(sp);
+    }
+    elCur.appendChild(frag);
+  }
+  function paintCur(p){
+    var n=curSpans.length; if(!n) return;
+    var k=Math.floor(p*n+0.0001);
+    if(k===curK) return;
+    for(var i=0;i<n;i++) curSpans[i].className = i<k ? "on" : "";
+    curK=k;
+  }
+
+  function drawBar(bi){
+    var m=META[bi];
+    elRow.className="row "+(m.h16?"s16":"s8");
+    elRow.innerHTML=m.arr.map(function(c){return '<span class="slot '+CLS[c]+'">'+c+'</span>';}).join("");
+    slots=Array.prototype.slice.call(elRow.children);
+    curSlot=-1; curBeat=-1;
+    elRow.style.display=""; elBeats.style.display="";
+    elJump.style.display="none";
+    elBnum.textContent="第 "+(bi+FIRST)+" 小节 · "+fmt(T0+bi*BARLEN);
+    elSect.textContent=NOTES[bi+FIRST]||"";
+    var nb=bi+1;
+    if(nb<META.length){
+      elNxt.textContent="下一小节　"+META[nb].p.join(" ")+(NOTES[nb+FIRST]?"　·　"+NOTES[nb+FIRST]:"");
+    }else{
+      elNxt.textContent="";
+    }
+    curMode="bar";
+  }
+
+  function intro(now){
+    if(curMode!=="intro"){
+      curMode="intro";
+      elRow.style.display="none"; elBeats.style.display="none";
+      elJump.style.display="inline-block";
+      curBar=-1; curSlot=-1; curBeat=-1;
+    }
+    var left=Math.ceil((T0-now)/BARLEN);
+    elBnum.textContent="鼓还没进来";
+    elSect.textContent="";
+    elNxt.textContent=left>1 ? ("还有 "+left+" 小节 · 约 "+Math.round(T0-now)+" 秒") : "下一小节就进鼓";
+  }
+
+  function ending(){
+    if(curMode!=="end"){
+      curMode="end";
+      elRow.style.display="none"; elBeats.style.display="none";
+      elJump.style.display="none";
+      elBnum.textContent="打完了";
+      elSect.textContent="";
+      elNxt.textContent="";
+      curBar=-1;
+    }
+  }
+
+  function update(){
+    var now=au.currentTime||0;
+    elClock.textContent=fmt(now)+" / "+fmt(total);
+    if(!dragging) elSeek.value=now;
+
+    // 歌词
+    var li=-1;
+    for(var i=0;i<LYR.length;i++){ if(now>=LYR[i].t) li=i; }
+    var instr=false, before=false;
+    if(li<0){ instr=true; before=true; }
+    else if(now>LYR[li].e+2){ instr=true; }
+    if(instr){
+      elPrev.textContent = li>=0? LYR[li].x : "";
+      setCur(before?"前奏":"间奏", true);
+      elNext.textContent = (li+1<LYR.length)? LYR[li+1].x : "";
+    }else{
+      elPrev.textContent = li>0? LYR[li-1].x : "";
+      setCur(LYR[li].x, false);
+      elNext.textContent = (li+1<LYR.length)? LYR[li+1].x : "";
+      paintCur(Math.min(1,Math.max(0,(now-LYR[li].t)/(LYR[li].e-LYR[li].t))));
+    }
+
+    // 鼓
+    if(now<T0){ intro(now); return; }
+    var bi=Math.floor((now-T0)/BARLEN);
+    if(bi>=META.length){ ending(); return; }
+    if(bi!==curBar){ drawBar(bi); curBar=bi; }
+    var bt=now-(T0+bi*BARLEN), m=META[bi], n=m.arr.length;
+    var idx=Math.min(n-1,Math.floor(bt/(BARLEN/n)));
+    if(idx!==curSlot){
+      for(var j=0;j<slots.length;j++){
+        slots[j].className="slot "+CLS[m.arr[j]]+(j<idx?" done":"")+(j===idx?" on":"");
+      }
+      curSlot=idx;
+    }
+    var beat=Math.min(3,Math.floor(bt/BEAT));
+    if(beat!==curBeat){
+      var bs=elBeats.children;
+      for(var b2=0;b2<bs.length;b2++) bs[b2].className = b2===beat?"on":"";
+      curBeat=beat;
+    }
+  }
+
+  function loop(){
+    update();
+    if(!au.paused) raf=requestAnimationFrame(loop);
+  }
+
+  elPlay.onclick=function(){
+    if(au.paused){ au.play(); } else { au.pause(); }
+  };
+  au.onplay=function(){ elPlay.textContent="❚❚"; cancelAnimationFrame(raf); loop(); };
+  au.onpause=function(){ elPlay.textContent="▶"; update(); };
+  au.onended=function(){ elPlay.textContent="▶"; update(); };
+  au.onloadedmetadata=function(){
+    if(isFinite(au.duration)&&au.duration>0){ total=au.duration; elSeek.max=total; }
+    var mm=location.hash.match(/t=([\d.]+)/);
+    if(mm){ au.currentTime=parseFloat(mm[1]); }
+    update();
+    if(/play=1/.test(location.hash)){ au.play(); }
+  };
+
+  elSeek.addEventListener("input",function(){ au.currentTime=+elSeek.value; update(); });
+  elSeek.addEventListener("pointerdown",function(){ dragging=true; });
+  window.addEventListener("pointerup",function(){ dragging=false; });
+  elSeek.addEventListener("change",function(){ dragging=false; });
+
+  elBack.onclick=function(){ au.currentTime=0; update(); };
+  elJump.onclick=function(){ au.currentTime=T0-0.4; if(au.paused){ au.play(); } update(); };
+
+  var spd=document.querySelectorAll(".spd button");
+  Array.prototype.forEach.call(spd,function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(spd,function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      var r=parseFloat(b.dataset.r);
+      au.playbackRate=r;
+      au.preservesPitch=true; au.webkitPreservesPitch=true;
+    };
+  });
+
+  window.addEventListener("keydown",function(e){
+    if(e.code==="Space"){ e.preventDefault(); elPlay.click(); }
+    if(e.code==="ArrowRight"){ au.currentTime=Math.min(total,au.currentTime+2); update(); }
+    if(e.code==="ArrowLeft"){ au.currentTime=Math.max(0,au.currentTime-2); update(); }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
