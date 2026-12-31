@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fffdf8">
 <title>许巍《春海》· 跟打</title>
 <style>
-:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#22201d;--snare:#b45309;--hat:#a8a29a;--tom:#2f6b64;--rest:#c9c1b2;--hi:#f4ead6;}
+:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#22201d;--snare:#b45309;--hat:#a8a29a;--tom:#2f6b64;--tom2:#5b6b2f;--rest:#c9c1b2;--hi:#f4ead6;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -35,6 +35,7 @@ svg.staff .bt{font:500 10.5px -apple-system,"PingFang SC",sans-serif;fill:var(--
 svg.staff .bt.on{fill:var(--ink);font-weight:700}
 svg.staff .sly{font:400 10px -apple-system,"PingFang SC",sans-serif;fill:var(--grey)}
 svg.staff .lbt{fill:var(--rest)}
+svg.staff .ttag{font:600 8px -apple-system,"PingFang SC",sans-serif;text-anchor:middle}
 svg.staff .stem{stroke:#8f897e;stroke-width:1.3;stroke-linecap:round}
 svg.staff .beam{fill:#6f6a61}
 svg.staff .rst{fill:#c9c1b2;stroke:#c9c1b2}
@@ -52,7 +53,7 @@ svg.staff .band{fill:var(--hi);opacity:.85}
 .lg .lk{margin-left:auto;color:var(--grey);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap}
 .lg .btn{appearance:none;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;padding:0;cursor:pointer}
 .lg .btn+.lk{margin-left:0}
-.lg .k{color:var(--kick)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)}
+.lg .k{color:var(--kick)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)} .lg .f{color:var(--tom2)}
 footer{flex:none;padding-top:10px}
 #seek{width:100%;accent-color:var(--ink);height:20px;margin:0 0 8px}
 .ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -92,7 +93,8 @@ footer{flex:none;padding-top:10px}
     <div class="lg">
       <span><i class="h">✕</i>踩镲</span>
       <span><i class="s">●</i>军鼓</span>
-      <span><i class="t">●</i>通鼓</span>
+      <span><i class="t">●</i>中通鼓</span>
+      <span><i class="f">●</i>落地通鼓</span>
       <span><i class="k">●</i>底鼓</span>
       <button id="lookBtn" class="lk btn">提前 半小节</button>
       <a class="lk" href="chart.html">完整鼓谱</a>
@@ -194,7 +196,7 @@ footer{flex:none;padding-top:10px}
   var SP=8, TOP=32, XR=332, NX0=52, DX=18;
   var VY={H:TOP, T:TOP+SP*0.5, S:TOP+SP*1.5, F:TOP+SP*2.5, K:TOP+SP*3.5};
   var VO={K:"H", S:"S", H:"H", T:"T", F:"F"};
-  var COL={K:"#22201d", S:"#b45309", H:"#a8a29a", T:"#2f6b64", F:"#2f6b64"};
+  var COL={K:"#22201d", S:"#b45309", H:"#a8a29a", T:"#2f6b64", F:"#5b6b2f"};
   var VNUM={K:60, S:44, H:32, T:36, F:52};
 
   function xs(slot){ return NX0 + slot*DX; }
@@ -313,10 +315,13 @@ footer{flex:none;padding-top:10px}
     }
 
     // 符头
+    var seenT=false, seenF=false;
     notes.forEach(function(n){
       var v=f[n.slot], x=xs(n.slot);
       v.split("").forEach(function(c){
         var cy=VNUM[c];
+        if(c==="T" && !seenT){ seenT=true; svg.push('<text class="ttag" x="'+(x-6.5).toFixed(1)+'" y="'+(cy-3).toFixed(1)+'" fill="'+COL.T+'">中</text>'); }
+        if(c==="F" && !seenF){ seenF=true; svg.push('<text class="ttag" x="'+(x-6.5).toFixed(1)+'" y="'+(cy+9).toFixed(1)+'" fill="'+COL.F+'">落</text>'); }
         if(c==="H"){
           svg.push('<g stroke="'+COL.H+'" stroke-width="1.7" stroke-linecap="round"><line x1="'+(x-3.4).toFixed(1)+'" y1="'+(cy-3.4).toFixed(1)+'" x2="'+(x+3.4).toFixed(1)+'" y2="'+(cy+3.4).toFixed(1)+'"/><line x1="'+(x-3.4).toFixed(1)+'" y1="'+(cy+3.4).toFixed(1)+'" x2="'+(x+3.4).toFixed(1)+'" y2="'+(cy-3.4).toFixed(1)+'"/></g>');
         }else{
