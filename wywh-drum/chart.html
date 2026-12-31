@@ -33,7 +33,7 @@ svg.staff .beam{fill:#6f6a61}
 svg.staff .rst{fill:#c9c1b2;stroke:#c9c1b2}
 .lg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:11.5px;color:var(--grey);padding:10px 4px 0;letter-spacing:.02em}
 .lg i{font-style:normal;margin-right:3px}
-.lg .k{color:var(--ink)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)}
+.lg .k{color:var(--ink)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)}
 @media(min-width:700px){#sheet{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -41,21 +41,22 @@ svg.staff .rst{fill:#c9c1b2;stroke:#c9c1b2}
 <div class="app">
   <header>
     <b>Wish You Were Here<i>鼓谱</i></b>
-    <span>约 60 BPM · 4/4 · 44 小节</span>
+    <span>约 62 BPM · 4/4 · 47 小节</span>
   </header>
-  <div class="lead">鼓从 2:05 进来，前面只有吉他。速度约 60 BPM（一拍 1.0 秒），越往后稍快，到末尾大约 63。谱面只读出来看难度，没有播放器。</div>
+  <div class="lead">鼓从 2:02 进来（第 1 小节后半），前面只有吉他。一拍约 0.95 秒（62 BPM 上下），不是死的，越往后稍快。谱面只读出来看难度，没有播放器。</div>
   <div id="sheet"></div>
   <div class="lg">
     <span><i class="h">✕</i>踩镲</span>
     <span><i class="s">●</i>军鼓</span>
     <span><i class="k">●</i>底鼓</span>
+    <span><i class="t">●</i>通鼓</span>
   </div>
 </div>
 <script>
 (function(){
-  var BARS=["K|·|·|·|S|·|·|K|K|·|·|K|S|S|·|S", "K|·|·|K|S|·|·|K|K|·|·|·|S|·|·|K", "KH|·|H|K|SH|·|H|·|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|K", "KH|·|H|·|SH|·|H|K|KH|·|SH|·|H|S|SH|K", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|H|K", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|H|K", "KH|·|H|·|SH|·|SH|·|KH|·|H|·|H|·|H|·", "K|·|·|·|S|·|·|·|K|·|K|·|S|·|·|K", "K|·|K|·|S|·|·|·|K|·|K|·|S|·|·|·", "K|·|K|·|S|·|·|K|·|K|K|·|S|·|·|·", "K|·|K|·|S|·|·|K|·|K|K|·|S|·|·|·", "K|·|K|·|S|·|·|K|·|K|K|·|S|·|·|·", "K|·|K|·|·|·|·|K|·|K|K|·|S|·|·|·", "K|·|K|·|S|·|·|K|·|K|K|·|S|·|·|·", "K|·|K|·|S|·|·|K|·|K|K|·|S|·|·|·", "KH|·|KH|·|SH|·|H|K|KH|·|KH|·|SH|S|SH|K", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|K", "K|·|·|·|S|·|·|K|K|·|S|·|·|S|K|K", "K|·|·|·|S|·|·|K|K|·|K|·|·|S|·|·", "KH|·|H|·|SH|·|H|K|KH|·|SH|K|KH|·|SH|·", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|SH|·", "KH|·|H|·|SH|·|H|K|KH|·|SH|K|KH|S|KH|K", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|H|K", "K|·|·|·|S|·|·|K|K|·|·|·|·|·|·|·", "K|·|·|·|·|·|·|K|K|·|·|·|S|·|·|K", "K|·|·|·|S|·|·|K|K|·|K|·|S|·|·|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "K|·|K|·|S|·|·|K|·|·|K|·|S|·|·|·", "K|·|K|·|S|·|·|K|·|K|K|·|S|·|·|·", "K|·|K|·|S|·|·|K|·|K|K|·|S|·|·|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|K", "KH|·|H|K|SH|·|H|K|KH|S|KH|·|H|S|KH|K", "KH|·|SH|S|H|S|SH|·|SH|K|KH|K|KH|K|KH|K", "KH|·|H|·|SH|·|H|·|KH|·|KH|·|SH|·|H|K", "KH|·|KH|·|SH|·|H|·|KH|·|KH|·|SH|K|H|K", "KH|·|H|·|SH|·|H|·|KH|·|KH|·|SH|·|H|K", "H|K|KH|·|SH|·|H|·|KH|·|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "K|·|K|·|S|·|·|K|·|K|K|·|·|·|·|·", "K|·|·|·|·|·|·|K|K|·|K|·|·|·|·|·"];
-  var TIMES=[123.83, 127.86, 131.91, 135.93, 139.95, 144.02, 148.06, 152.08, 156.11, 160.21, 164.2, 168.12, 172.04, 176.0, 179.93, 183.84, 187.77, 191.67, 195.63, 199.58, 203.52, 207.46, 211.4, 215.37, 219.32, 223.29, 227.31, 231.22, 235.15, 239.03, 242.89, 246.72, 250.58, 254.43, 258.25, 262.13, 265.96, 269.78, 273.61, 277.45, 281.29, 285.1, 288.9, 292.74];
-  var BN={"1": "鼓进来（2:04.9），结尾一串军鼓", "2": "进主律动前的小节", "3": "主律动开始", "10": "这一段轻下来（2:40）", "18": "小节末尾：军鼓三连 + 底鼓", "19": "副歌「How I wish…」进来（3:17）", "35": "加花（4:18），军鼓还是通鼓你听一下", "44": "渐弱收尾"};
+  var BARS=["·|·|·|·|·|·|·|·|T|·|·|·|T|T|T|·", "KH|·|H|·|SH|·|KH|K|KH|·|H|K|SH|S|H|S", "KH|·|H|K|SH|·|H|K|KH|·|H|·|SH|·|H|K", "KH|·|H|K|SH|·|H|·|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|K", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|S|KH|K", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|H|K", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|H|K", "KH|·|H|·|SH|·|SH|·|KH|·|H|·|H|·|H|·", "KH|·|H|·|SH|·|H|·|KH|·|KH|·|SH|·|H|K", "KH|·|KH|·|SH|·|H|·|KH|·|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|H|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|·|KH|·|H|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|KH|·|KH|·|SH|S|SH|K", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|K", "KH|·|H|·|SH|·|H|K|KH|·|SH|·|H|S|KH|K", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|H|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|H|S|KH|K|H|·", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|SH|·", "KH|·|H|·|SH|·|H|K|KH|·|H|S|KH|K|KH|K", "KH|·|H|·|SH|·|H|K|KH|·|H|·|SH|·|H|K", "KH|·|H|·|SH|·|H|K|KH|·|H|·|H|·|H|·", "KH|·|H|·|H|·|H|K|KH|·|H|·|SH|·|H|K", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|·|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|K", "KH|·|H|K|SH|·|H|·|SH|K|H|·|SH|·|KH|K", "KH|·|SH|S|H|S|SH|·|SH|K|KH|K|KH|K|KH|K", "KH|·|H|·|SH|·|H|·|KH|·|KH|·|SH|·|H|K", "KH|·|KH|·|SH|·|H|·|KH|·|KH|·|SH|K|H|K", "KH|·|H|·|SH|·|H|·|KH|·|KH|·|SH|·|H|K", "H|K|KH|·|SH|·|H|·|KH|·|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|H|K|KH|·|H|·|H|·", "KH|·|H|·|H|·|H|K|KH|·|KH|·|H|·|H|·", "K|·|·|·|·|·|·|·|K|·|K|·|·|·|·|·", "·|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·"];
+  var TIMES=[120.27, 123.83, 127.86, 131.91, 135.93, 139.95, 144.03, 148.06, 152.08, 156.11, 160.21, 164.2, 168.12, 172.04, 176.0, 179.93, 183.84, 187.77, 191.67, 195.63, 199.58, 203.52, 207.46, 211.39, 215.37, 219.32, 223.29, 227.31, 231.22, 235.15, 239.03, 242.89, 246.72, 250.58, 254.43, 258.25, 262.14, 265.96, 269.78, 273.61, 277.45, 281.29, 285.1, 288.9, 292.74, 296.54, 300.4];
+  var BN={"1": "鼓从这一小节后半进来（2:02），一通鼓滚进来", "2": "主律动开始", "11": "轻下来（2:40），踩镲轻了很多", "20": "副歌「How I wish…」进来（3:15）", "28": "第二次轻下来（3:47）", "36": "加花（4:18）", "38": "尾声（4:26），之后一路渐弱", "46": "已经淡到几乎听不见"};
     // ---- 谱面几何 ----
   var SP=8, TOP=32, XR=332, NX0=52, DX=18;
   var VY={H:TOP, T:TOP+SP*0.5, S:TOP+SP*1.5, F:TOP+SP*2.5, K:TOP+SP*3.5};
