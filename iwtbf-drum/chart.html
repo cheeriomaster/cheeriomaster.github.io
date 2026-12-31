@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<title>I Want to Break Free · 鼓谱</title>
+<style>
+:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--snare:#b45309;--hat:#a8a29a;--tom:#2f6b64;--tom2:#5b6b2f;--rest:#c9c1b2;--hi:#f4ead6;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;color:var(--grey);font-size:12.5px;padding-bottom:6px}
+header b{color:var(--ink);font-weight:600;font-size:15px;letter-spacing:.02em}
+header b i{font-style:normal;color:var(--grey);font-weight:400;font-size:12.5px;margin-left:6px}
+.lead{color:var(--grey);font-size:12.5px;line-height:1.7;padding:8px 2px 6px}
+#sheet{display:grid;grid-template-columns:1fr;gap:8px}
+.bar{border:1px solid transparent;border-radius:14px;padding:8px 6px 2px}
+.bh{display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--grey);padding:0 4px 1px}
+.bh .bn{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bh .btime{margin-left:auto;font-variant-numeric:tabular-nums}
+.bh .bsong{margin-left:8px;color:var(--ink);opacity:.5;font-size:11px}
+.bnote{font-size:11.5px;color:var(--grey);padding:0 4px 2px}
+svg.staff{display:block;width:100%;height:auto;overflow:visible}
+svg.staff .stl{stroke:#ddd6c8;stroke-width:1}
+svg.staff .inkf{fill:var(--ink)}
+svg.staff .bl{stroke:#bdb5a6;stroke-width:1.2}
+svg.staff .ts{font:700 15px Georgia,"Times New Roman",serif;fill:var(--ink);text-anchor:middle}
+svg.staff .bt{font:500 10.5px -apple-system,"PingFang SC",sans-serif;fill:var(--rest);text-anchor:middle}
+svg.staff .ttag{font:600 8px -apple-system,"PingFang SC",sans-serif;text-anchor:middle}
+svg.staff .stem{stroke:#8f897e;stroke-width:1.3;stroke-linecap:round}
+svg.staff .beam{fill:#6f6a61}
+svg.staff .rst{fill:#c9c1b2;stroke:#c9c1b2}
+.lg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:11.5px;color:var(--grey);padding:10px 4px 0;letter-spacing:.02em}
+.lg i{font-style:normal;margin-right:3px}
+.lg .k{color:var(--ink)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)}
+.lg .foot{flex-basis:100%;margin-top:4px;line-height:1.7}
+@media(min-width:700px){#sheet{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <b>I Want to Break Free<i>鼓谱</i></b>
+    <span>♩= 109 · 4/4 · 109 小节</span>
+  </header>
+  <div class="lead">照 Ultimate Guitar 那份鼓 TAB 逐小节排的，另外两份 PDF 鼓谱对过主律动：109，踩镲八分打底再挤进一下十六分，军鼓 2、4 拍，底鼓 1 拍、2 拍后半、3 拍。时间是按 TAB 上那几个时间点摊出来的。谱面只读出来看难度，没有播放器。<br><a href="index.html" style="color:#22201d">带音频的跟打页（按音源实测，短版 93 小节）→</a></div>
+  <div id="sheet"></div>
+  <div class="lg">
+    <span><i class="h">✕</i>踩镲 / 吊镲 / 叮叮镲</span>
+    <span><i class="s">●</i>军鼓</span>
+    <span><i class="k">●</i>底鼓</span>
+    <span><i class="t">●</i>通鼓</span>
+    <div class="foot">—</div>
+  </div>
+</div>
+<script>
+(function(){
+  var BARS=["H|H|·|·|·|·|·|·|·|·|·|·|H|H|H|H", "H|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·", "·|·|·|·|S|·|·|·|·|·|·|·|S|·|·|·", "·|·|H|H|SH|·|H|·|H|·|H|·|SH|·|H|·", "H|·|H|H|SH|·|H|·|H|·|H|·|SH|·|H|·", "H|·|H|H|SH|·|H|·|H|·|H|·|SH|·|H|·", "H|·|H|H|SH|·|H|·|H|·|H|·|SH|·|H|·", "H|·|H|H|SH|·|H|·|H|·|H|·|SH|·|H|H", "H|·|H|H|SH|·|H|·|H|·|H|·|SH|·|H|·", "H|·|H|H|SH|·|H|·|H|·|H|·|SH|·|H|·", "H|·|H|H|SH|·|H|·|H|H|H|H|S|·|H|H", "H|·|·|·|·|·|·|·|·|·|·|·|H|·|·|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|·|·|·|·|·|·|·|·|·|·|H|·|·|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|S|·|S|S|·|S", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|H", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|H", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|H", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·", "KH|·|H|·|SH|·|H|·|KH|·|·|·|SH|·|K|·", "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|H", "KH|·|H|·|SH|·|H|·|KH|·|H|H|S|·|H|H", "KH|·|·|·|·|·|·|·|·|·|·|·|H|·|·|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|H", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|H", "KH|·|·|·|·|·|·|·|·|·|·|·|H|·|·|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|S|·|H|H", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|·|·|·|·|·|·|·|·|·|·|H|·|·|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|H", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|·|·|·|·|·|·|·|·|·|·|H|·|·|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|H", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·", "KH|·|H|H|SH|·|KH|·|KH|·|H|·|SH|·|H|·"];
+  var TIMES=[12.0, 14.6, 17.2, 19.8, 22.4, 25.0, 27.12, 29.25, 31.38, 33.5, 35.62, 37.75, 39.88, 42.0, 44.25, 46.5, 48.75, 51.0, 53.25, 55.5, 57.75, 60.0, 62.25, 64.5, 66.75, 69.0, 71.25, 73.5, 75.75, 78.0, 80.12, 82.25, 84.38, 86.5, 88.62, 90.75, 92.88, 95.0, 97.25, 99.5, 101.75, 104.0, 106.25, 108.5, 110.75, 113.0, 115.25, 117.5, 119.75, 122.0, 124.25, 126.5, 128.75, 131.0, 133.25, 135.5, 137.75, 140.0, 142.25, 144.5, 146.75, 149.0, 151.12, 153.25, 155.38, 157.5, 159.62, 161.75, 163.88, 166.0, 168.25, 170.5, 172.75, 175.0, 177.25, 179.5, 181.75, 184.0, 186.25, 188.5, 190.75, 193.0, 195.25, 197.5, 199.75, 202.0, 204.25, 206.5, 208.75, 211.0, 213.25, 215.5, 217.75, 220.0, 222.12, 224.25, 226.38, 228.5, 230.62, 232.75, 234.88, 237.0, 239.2, 241.4, 243.61, 245.81, 248.01, 250.21, 252.41];
+  var BN={"1": "0:12 吊镲滚奏起，这份 TAB 从这儿算第 1 小节", "2": "一记吊镲", "3": "军鼓 2、4 拍先来", "4": "踩镲进来（TAB 从这开始写踩镲）", "10": "底鼓到这儿才写出来。前面第 3–9 小节 TAB 只写了踩镲和军鼓，底鼓多半是抄漏了", "12": "一记吊镲，这一小节空着", "13": "主律动：踩镲八分打底、第 1 拍到第 2 拍之间再挤一下十六分；底鼓在 1 拍、2 拍后半、3 拍；军鼓 2、4 拍。「I want to break free」开口（0:39）", "22": "「God knows, God knows I want to break free」（1:02）", "27": "「I've fallen in love」（1:10）", "39": "「It's strange but it's true」（1:38）。这一段踩镲改回规规矩矩的八分，小节末尾补一下", "43": "「But I have to be sure」（1:46）", "48": "加花：底鼓在 4 拍后半再补一下", "51": "一记吊镲，这一小节空着", "53": "吉他 solo 起（2:08）", "63": "这一小节后半空一下，只留 4 拍那一下", "79": "「But life still goes on」（3:07）", "95": "「I've got to break free」（3:42）", "102": "「I want, I want, I want, I want to break free」（3:57）", "109": "最后一小节"};
+    // ---- 谱面几何 ----
+  var SP=8, TOP=32, XR=332, NX0=52, DX=18;
+  var VY={H:TOP, T:TOP+SP*0.5, S:TOP+SP*1.5, F:TOP+SP*2.5, K:TOP+SP*3.5};
+  var VO={K:"H", S:"S", H:"H", T:"T", F:"F"};
+  var COL={K:"#22201d", S:"#b45309", H:"#a8a29a", T:"#2f6b64", F:"#5b6b2f"};
+  var VNUM={K:60, S:44, H:32, T:36, F:52};
+
+  function xs(slot){ return NX0 + slot*DX; }
+
+  // 画一个小节。o: {ts:是否印拍号, lyric:[slot,text], live:是否画游标}
+  function barSVG(bi, o){
+    o=o||{};
+    var f=(BARS[bi]||"").split("|");
+    var has=function(i){ return f[i] && f[i]!=="·"; };
+    var s=[];
+    for(var L=0;L<5;L++){
+      s.push('<line class="stl" x1="10" y1="'+(TOP+L*SP)+'" x2="'+XR+'" y2="'+(TOP+L*SP)+'"/>');
+    }
+    s.push('<rect class="inkf" x="13" y="'+TOP+'" width="2.6" height="'+(4*SP)+'" rx="1.3"/>');
+    s.push('<rect class="inkf" x="18.6" y="'+TOP+'" width="2.6" height="'+(4*SP)+'" rx="1.3"/>');
+    if(o.ts){
+      s.push('<text class="ts" x="30" y="'+(TOP+2*SP-3.5)+'">4</text>');
+      s.push('<text class="ts" x="30" y="'+(TOP+4*SP-2)+'">4</text>');
+    }
+    s.push('<line class="bl" x1="'+XR+'" y1="'+TOP+'" x2="'+XR+'" y2="'+(TOP+4*SP)+'"/>');
+
+    var notes=[], rests=[];
+    for(var b=0;b<4;b++){
+      var hs=[];
+      for(var k=0;k<4;k++){ if(has(b*4+k)) hs.push(k); }
+      if(!hs.length){ rests.push({slot:b*4, len:4}); continue; }
+      var g0=hs[0];
+      if(g0===1){ rests.push({slot:b*4, len:1}); }
+      else if(g0===2){ rests.push({slot:b*4, len:2}); }
+      else if(g0===3){ rests.push({slot:b*4, len:2}); rests.push({slot:b*4+2, len:1}); }
+      for(var n=0;n<hs.length;n++){
+        var pos=hs[n], nxt=(n+1<hs.length)?hs[n+1]:4, dur=nxt-pos;
+        notes.push({slot:b*4+pos, beat:b, dur:dur, level:(dur===1?2:(dur<=3?1:0))});
+      }
+    }
+
+    var svg=[];
+    // 当前格子的底色 + 游标（放在最底下一层）
+    if(o.live){
+      svg.push('<rect class="band" x="0" y="'+(TOP-9)+'" width="'+(DX-2)+'" height="'+(4*SP+18)+'" rx="6"/>');
+      svg.push('<line class="ph" x1="'+(NX0-DX/2)+'" y1="'+(TOP-8)+'" x2="'+(NX0-DX/2)+'" y2="'+(TOP+4*SP+8)+'"/>');
+    }
+
+    // 休止符
+    var RY=TOP+2*SP+3;
+    rests.forEach(function(r){
+      var x=xs(r.slot)+DX*0.5;
+      if(r.len===4){
+        svg.push('<g class="rst" transform="translate('+(x-78).toFixed(1)+','+(RY-21.5).toFixed(1)+')"><path fill="none" stroke-width="2" stroke-linecap="round" d="M78,11 c2.6,1.6 2.6,3.4 0,4.6 c-3.4,1.5 -3.6,4.4 0.6,6 c3,1.2 2.8,3.6 -0.6,5.6 c-1.4,0.9 -1.2,2 0.6,2.6"/></g>');
+      }else if(r.len===2){
+        svg.push('<g class="rst"><circle cx="'+(x-3)+'" cy="'+(RY-5)+'" r="1.9"/><path fill="none" stroke-width="2" d="M'+(x+3)+','+(RY-9)+' L'+(x-3)+','+(RY+3)+'"/></g>');
+      }else{
+        svg.push('<g class="rst"><circle cx="'+(x-3)+'" cy="'+(RY-8)+'" r="1.9"/><circle cx="'+(x-3)+'" cy="'+(RY-3)+'" r="1.9"/><path fill="none" stroke-width="2" d="M'+(x+3)+','+(RY-11)+' L'+(x-3)+','+(RY+2)+'"/></g>');
+      }
+    });
+
+    // 音符
+    var st=[];   // 每个音的杆信息
+    notes.forEach(function(n){
+      var v=f[n.slot], x=xs(n.slot);
+      var ys=v.split("").map(function(c){ return VNUM[c]; });
+      var yTop=Math.min.apply(null,ys), yBot=Math.max.apply(null,ys);
+      var sx=x+4.6;
+      st.push({slot:n.slot, beat:n.beat, level:n.level, sx:sx, yTop:yTop, yBot:yBot, x:x});
+    });
+
+    // 杆的高度：同一拍里连桁的，取最高的那根为准
+    for(var b2=0;b2<4;b2++){
+      var grp=st.filter(function(q){ return q.beat===b2 && q.level>0; });
+      var beamY=null;
+      if(grp.length>=2){
+        beamY=Math.min.apply(null, grp.map(function(q){ return q.yTop-3.1*SP; }));
+        grp.forEach(function(q){ q.stemTop=beamY; });
+      }
+      grp.forEach(function(q){
+        if(q.stemTop===undefined){ q.stemTop=q.yTop-3.1*SP; }
+      });
+      st.filter(function(q){ return q.beat===b2 && q.level===0; }).forEach(function(q){
+        q.stemTop=q.yTop-3.1*SP;
+      });
+    }
+
+    // 杆、桁、符尾
+    st.forEach(function(q){
+      svg.push('<line class="stem" x1="'+q.sx.toFixed(1)+'" y1="'+q.stemTop.toFixed(1)+'" x2="'+q.sx.toFixed(1)+'" y2="'+(q.yBot-0.5)+'"/>');
+    });
+    var BT=3.1, BGAP=4.9;
+    for(var b3=0;b3<4;b3++){
+      var grp2=st.filter(function(q){ return q.beat===b3 && q.level>0; });
+      if(grp2.length===1 && grp2[0].level===1){
+        var q1=grp2[0];
+        svg.push('<path d="M'+q1.sx.toFixed(1)+','+q1.stemTop.toFixed(1)+' q6.5,3.4 4.6,10.5" fill="none" stroke="#6f6a61" stroke-width="1.8"/>');
+      }
+      if(grp2.length>=2){
+        var y=grp2[0].stemTop;
+        svg.push('<rect class="beam" x="'+(grp2[0].sx-0.8).toFixed(1)+'" y="'+(y-0.4).toFixed(1)+'" width="'+(grp2[grp2.length-1].sx-grp2[0].sx+1.6).toFixed(1)+'" height="'+BT+'"/>');
+        // 第二道桁（十六分）
+        var run=[];
+        grp2.forEach(function(q,i){
+          if(q.level===2){ run.push(q); }
+          else { flushRun(run); run=[]; }
+          if(i===grp2.length-1){ flushRun(run); }
+        });
+        function flushRun(r){
+          if(!r.length) return;
+          if(r.length>=2){
+            svg.push('<rect class="beam" x="'+(r[0].sx-0.8).toFixed(1)+'" y="'+(y+BGAP-0.4).toFixed(1)+'" width="'+(r[r.length-1].sx-r[0].sx+1.6).toFixed(1)+'" height="'+BT+'"/>');
+          }else{
+            var isFirst = (r[0]===grp2[0]);
+            var w=7.5;
+            var rx= isFirst ? r[0].sx-0.8 : r[0].sx-w+0.8;
+            svg.push('<rect class="beam" x="'+rx.toFixed(1)+'" y="'+(y+BGAP-0.4).toFixed(1)+'" width="'+w+'" height="'+BT+'"/>');
+          }
+        }
+      }
+    }
+
+    // 符头
+    var seenT=false, seenF=false;
+    notes.forEach(function(n){
+      var v=f[n.slot], x=xs(n.slot);
+      v.split("").forEach(function(c){
+        var cy=VNUM[c];
+        if(c==="T" && !seenT){ seenT=true; svg.push('<text class="ttag" x="'+(x-6.5).toFixed(1)+'" y="'+(cy-3).toFixed(1)+'" fill="'+COL.T+'">中</text>'); }
+        if(c==="F" && !seenF){ seenF=true; svg.push('<text class="ttag" x="'+(x-6.5).toFixed(1)+'" y="'+(cy+9).toFixed(1)+'" fill="'+COL.F+'">落</text>'); }
+        if(c==="H"){
+          svg.push('<g stroke="'+COL.H+'" stroke-width="1.7" stroke-linecap="round"><line x1="'+(x-3.4).toFixed(1)+'" y1="'+(cy-3.4).toFixed(1)+'" x2="'+(x+3.4).toFixed(1)+'" y2="'+(cy+3.4).toFixed(1)+'"/><line x1="'+(x-3.4).toFixed(1)+'" y1="'+(cy+3.4).toFixed(1)+'" x2="'+(x+3.4).toFixed(1)+'" y2="'+(cy-3.4).toFixed(1)+'"/></g>');
+        }else{
+          svg.push('<ellipse cx="'+x.toFixed(1)+'" cy="'+cy+'" rx="4.3" ry="3" fill="'+COL[c]+'" transform="rotate(-18 '+x.toFixed(1)+' '+cy+')"/>');
+        }
+      });
+    });
+
+    // 拍号数字 1 2 3 4
+    for(var bb=0;bb<4;bb++){
+      svg.push('<text class="bt" data-bt="'+bb+'" x="'+(xs(bb*4)+1).toFixed(1)+'" y="'+(TOP+4*SP+14)+'">'+(bb+1)+'</text>');
+    }
+    var vbH=TOP+4*SP+20;
+    // 歌词（写在拍子下面，注明从第几拍起）
+    if(o.lyric){
+      var slot=o.lyric[0], txt=o.lyric[1], ty=TOP+4*SP+30;
+      var pre="第 "+(Math.floor(slot/4)+1)+" 拍起";
+      var wpre=0;
+      for(var pi=0;pi<pre.length;pi++){ wpre += pre.charCodeAt(pi)>0x2000 ? 10.2 : 5.6; }
+      svg.push('<text class="sly lbt" x="10" y="'+ty+'">'+pre+'</text>');
+      svg.push('<text class="sly" x="'+(10+wpre+7).toFixed(1)+'" y="'+ty+'">'+txt.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>');
+      vbH=TOP+4*SP+38;
+    }
+    return '<svg class="staff" viewBox="0 0 '+(XR+10)+' '+vbH+'" preserveAspectRatio="xMidYMid meet">'+svg.join("")+s.join("")+'</svg>';
+  }
+
+
+  var LYR=[];
+  var NOTES={};
+  var LYRIN={};
+
+
+  function fmt(t){ var m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+Math.floor(s)+"."+Math.floor((s-Math.floor(s))*10); }
+  var sheet=document.getElementById("sheet"); var html="";
+  for(var i=0;i<BARS.length;i++){
+    var num=i+1, note=BN[num]||"";
+    html+='<div class="bar"><div class="bh"><span class="bn">第 '+num+' 小节</span><span class="btime">'+fmt(TIMES[i])+'</span></div>'
+      +(note?'<div class="bnote">'+note+'</div>':'')
+      +barSVG(i,{ts:i===0})+'</div>';
+  }
+  sheet.innerHTML=html;
+})();
+</script>
+</body>
+</html>
