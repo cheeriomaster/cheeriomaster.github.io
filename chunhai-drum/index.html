@@ -113,6 +113,7 @@ footer{flex:none;padding-top:10px}
       </div>
     </div>
     <div class="chips">
+      <button id="rw2">↺ 回退两小节</button>
       <button id="metro" aria-pressed="false">节拍器</button>
       <button id="orig" aria-pressed="false">原唱</button>
     </div>
@@ -544,6 +545,11 @@ footer{flex:none;padding-top:10px}
   elSeek.addEventListener("change",function(){ dragging=false; });
 
   elBack.onclick=function(){ au.currentTime=0; nextBeat=-1; curMode=""; update(); };
+
+  $("rw2").onclick=function(){
+    au.currentTime=Math.max(0,(au.currentTime||0)-2*BARLEN);
+    nextBeat=-1; curMode=""; update();
+  };
 
   var elOrig=$("orig");
   elOrig.onclick=function(){
