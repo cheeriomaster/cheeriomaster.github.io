@@ -408,8 +408,8 @@ footer{flex:none;padding-top:10px}
     if(curMode!=="intro"){
       curMode="intro";
       curBar=-1; curIdx=-1; curBeat=-1; band=null; ph=null; btEls=[];
-      elCurS.innerHTML='<div class="empty">前面 27 小节没有鼓。<button id="jump">跳到 1:17 进鼓</button></div>';
-      var j=$("jump"); if(j) j.onclick=function(){ au.currentTime=T0-0.6; nextBeat=-1; if(au.paused){ au.play(); } update(); };
+      elCurS.innerHTML='<div class="empty">前面 27 小节没有鼓。<button id="jump">从进鼓前两小节开始（1:11）</button></div>';
+      var j=$("jump"); if(j) j.onclick=function(){ au.currentTime=Math.max(0,T0-2*BARLEN); nextBeat=-1; if(au.paused){ au.play(); } update(); };
       drawNxt(0);
       elNnum.textContent="进鼓的小节 · 第 "+(FIRST)+" 小节";
       elNxt.classList.add("show");
