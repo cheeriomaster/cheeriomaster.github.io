@@ -43,6 +43,9 @@ svg.staff .ph{stroke:var(--snare);stroke-width:1.6;opacity:.55}
 .lg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:11.5px;color:var(--grey);padding:4px 4px 0;letter-spacing:.02em}
 .lg i{font-style:normal;margin-right:3px}
 .lg .k{color:var(--kick)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)} .lg .f{color:var(--tom2)}
+.bar.seg{border-color:#e0d1a8;background:#fffdf5}
+.bar.seg .bn::after{content:"　循环段";font-weight:400;font-size:11px;color:#a08a5c}
+#loop.on{background:#8a6d1f;border-color:#8a6d1f;color:#fff;font-weight:600}
 #follow{position:absolute;top:42px;left:50%;transform:translateX(-50%);z-index:6;appearance:none;border:1px solid #e6dcc6;background:#fffdf6;color:var(--ink);font:inherit;font-size:12.5px;padding:6px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(60,50,30,.10);display:none}
 footer{flex:none;padding-top:8px}
 #seek{width:100%;accent-color:var(--ink);height:20px;margin:0 0 6px}
@@ -72,7 +75,7 @@ footer{flex:none;padding-top:8px}
 
   <main id="scroller">
     <div class="lead">
-      <span>前面 27 小节没鼓，谱从第 28 小节开始。点任意一小节，就从那儿放。</span>
+      <span id="leadtext">前面 27 小节没鼓，谱从第 28 小节开始。点任意一小节，就从那儿放。</span>
       <button id="jump">从 1:11 起（进鼓前两小节）</button>
       <a href="index.html" style="color:var(--grey);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap">一屏一小节版</a>
     </div>
@@ -102,6 +105,7 @@ footer{flex:none;padding-top:8px}
       <button id="rw2">↺ 回退两小节</button>
       <button id="metro" aria-pressed="false">节拍器</button>
       <button id="orig" aria-pressed="false">原唱</button>
+      <button id="loop">循环选段</button>
     </div>
   </footer>
 </div>
@@ -407,6 +411,10 @@ footer{flex:none;padding-top:8px}
     var now=au.currentTime||0;
     elClock.textContent=fmt(now)+" / "+fmt(total);
     if(!dragging) elSeek.value=now;
+    if(loopA>=0 && loopB>=0 && !au.paused){
+      var ls=T0+loopA*BARLEN, le=T0+(loopB+1)*BARLEN;
+      if(now>=le-0.02 || now<ls-0.02){ au.currentTime=ls+0.005; now=ls+0.005; nextBeat=-1; }
+    }
 
     var bi=Math.floor((now-T0)/BARLEN);
     if(now<T0 || bi>=BARS.length){ setBar(-1); return; }
@@ -434,8 +442,45 @@ footer{flex:none;padding-top:8px}
     var el=e.target;
     while(el && el!==sheet && !(el.classList && el.classList.contains("bar"))) el=el.parentNode;
     if(!el || el===sheet) return;
-    seekBar(+el.id.slice(1), true);
+    var i=+el.id.slice(1);
+    if(picking){ pick(i); return; }
+    if(loopB>=0){ picking=true; loopA=i; loopB=-1; paintLoop(); return; }
+    seekBar(i,true);
   });
+
+  // ---- 循环选段 ----
+  var loopA=-1, loopB=-1, picking=false,
+      elLoop=$("loop"), leadEl=$("leadtext"), leadOrig=leadEl.textContent;
+  function hint(t){ leadEl.textContent = (t===null||t===undefined) ? leadOrig : t; }
+  function paintLoop(){
+    for(var i=0;i<refs.length;i++){
+      refs[i].el.classList.toggle("seg", loopB>=0 && i>=loopA && i<=loopB);
+    }
+    if(picking){
+      elLoop.classList.add("on");
+      if(loopA<0){ elLoop.textContent="选起点…"; hint("点一个小节，当循环的起点。"); }
+      else{ elLoop.textContent="选终点…"; hint("起点是第 "+(loopA+FIRST)+" 小节，再点一个小节当终点。"); }
+    }else if(loopB>=0){
+      elLoop.classList.add("on");
+      elLoop.textContent="循环 第"+ (loopA+FIRST) +"–"+(loopB+FIRST)+" 小节";
+      hint("现在只在第 "+(loopA+FIRST)+"–"+(loopB+FIRST)+" 小节里循环。点「循环」按钮取消，或点别的小节重新选。");
+    }else{
+      elLoop.classList.remove("on");
+      elLoop.textContent="循环选段";
+      hint(null);
+    }
+  }
+  function pick(i){
+    if(loopA<0){ loopA=i; paintLoop(); return; }
+    if(i<loopA){ loopB=loopA; loopA=i; } else { loopB=i; }
+    picking=false;
+    paintLoop();
+    seekBar(loopA,true);
+  }
+  elLoop.onclick=function(){
+    if(picking || loopB>=0){ picking=false; loopA=-1; loopB=-1; paintLoop(); return; }
+    picking=true; loopA=-1; loopB=-1; paintLoop();
+  };
 
   $("jump").onclick=function(){
     au.currentTime=T0-2*BARLEN;
