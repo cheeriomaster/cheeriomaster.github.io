@@ -61,8 +61,10 @@ footer{flex:none;padding-top:10px}
 .spd{display:flex;gap:6px}
 .spd button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer}
 .spd button.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
-#metro{margin-left:4px}
+.chips{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
+.chips button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
 #metro.on{background:var(--tom);border-color:var(--tom);color:#fff;font-weight:600}
+#orig.on{background:var(--snare);border-color:var(--snare);color:#fff;font-weight:600}
 @media (max-width:400px){.spd{gap:4px}.spd button{padding:6px 8px;font-size:12px}}
 @media (min-width:700px){.app{padding-top:24px}}
 </style>
@@ -106,12 +108,16 @@ footer{flex:none;padding-top:10px}
         <button data-r="0.75">0.75×</button>
         <button data-r="0.9">0.9×</button>
         <button data-r="1" class="on">1×</button>
-        <button id="metro" aria-pressed="false">节拍器</button>
       </div>
+    </div>
+    <div class="chips">
+      <button id="metro" aria-pressed="false">节拍器</button>
+      <button id="orig" aria-pressed="false">原唱</button>
     </div>
   </footer>
 </div>
 <audio id="au" src="chunhai-nodrums.mp3" preload="metadata"></audio>
+<audio id="au2" src="chunhai-original.mp3" preload="metadata"></audio>
 <script>
 (function(){
   var BEAT=60/84, BARLEN=BEAT*4, T0=77.148, FIRST=28;
@@ -338,10 +344,12 @@ footer{flex:none;padding-top:10px}
   }
 
   var $=function(id){return document.getElementById(id);};
-  var au=$("au"), elCur=$("lcur"), elPrev=$("lprev"), elNext=$("lnext"),
+  var AUD={drum:$("au"), orig:$("au2")};
+  var au=AUD.drum, elCur=$("lcur"), elPrev=$("lprev"), elNext=$("lnext"),
       elCurS=$("curStaff"), elNxtS=$("nxtStaff"), elNxt=$("nxt"),
       elBnum=$("bnum"), elSect=$("sect"), elNnum=$("nnum"), elNnote=$("nnote"),
       elClock=$("clock"), elSeek=$("seek"), elPlay=$("play"), elBack=$("back");
+  var origOn=false, pendingSeek=-1, pendingPlay=false, curRate=1;
   var total=210.35, curBar=-1, curNxt=-1, curBeat=-1, curIdx=-1,
       curText=null, curSpans=[], curK=-1, curMode="", dragging=false, raf=0;
   var band=null, ph=null, btEls=[];
@@ -502,16 +510,28 @@ footer{flex:none;padding-top:10px}
   elPlay.onclick=function(){
     if(au.paused){ au.play(); } else { au.pause(); }
   };
-  au.onplay=function(){ elPlay.textContent="❚❚"; cancelAnimationFrame(raf); loop(); };
-  au.onpause=function(){ elPlay.textContent="▶"; nextBeat=-1; update(); };
-  au.onended=function(){ elPlay.textContent="▶"; update(); };
-  au.onloadedmetadata=function(){
-    if(isFinite(au.duration)&&au.duration>0){ total=au.duration; elSeek.max=total; }
-    var mm=location.hash.match(/t=([\d.]+)/);
-    if(mm){ au.currentTime=parseFloat(mm[1]); }
-    update();
-    if(/play=1/.test(location.hash)){ au.play(); }
-  };
+  function wire(el){
+    el.onplay=function(){ if(el!==au) return; elPlay.textContent="❚❚"; cancelAnimationFrame(raf); loop(); };
+    el.onpause=function(){ if(el!==au) return; elPlay.textContent="▶"; nextBeat=-1; update(); };
+    el.onended=function(){ if(el!==au) return; elPlay.textContent="▶"; update(); };
+    el.onloadedmetadata=function(){
+      if(el!==au) return;
+      if(isFinite(el.duration)&&el.duration>0){ total=el.duration; elSeek.max=total; }
+      if(pendingSeek>=0){
+        var ps=pendingSeek; pendingSeek=-1;
+        el.currentTime=ps;
+        el.playbackRate=curRate; el.preservesPitch=true; el.webkitPreservesPitch=true;
+        update();
+        if(pendingPlay){ pendingPlay=false; if(el.paused){ el.play(); } }
+        return;
+      }
+      var mm=location.hash.match(/t=([\d.]+)/);
+      if(mm){ el.currentTime=parseFloat(mm[1]); }
+      update();
+      if(/play=1/.test(location.hash)){ el.play(); }
+    };
+  }
+  wire(AUD.drum); wire(AUD.orig);
 
   elSeek.addEventListener("input",function(){ au.currentTime=+elSeek.value; nextBeat=-1; curMode=""; update(); });
   elSeek.addEventListener("pointerdown",function(){ dragging=true; });
@@ -519,6 +539,27 @@ footer{flex:none;padding-top:10px}
   elSeek.addEventListener("change",function(){ dragging=false; });
 
   elBack.onclick=function(){ au.currentTime=0; nextBeat=-1; curMode=""; update(); };
+
+  var elOrig=$("orig");
+  elOrig.onclick=function(){
+    var cur=au, t=cur.currentTime||0, was=!cur.paused;
+    origOn=!origOn;
+    elOrig.classList.toggle("on", origOn);
+    elOrig.setAttribute("aria-pressed", origOn?"true":"false");
+    nextBeat=-1;
+    cur.pause();
+    au=origOn?AUD.orig:AUD.drum;
+    au.playbackRate=curRate; au.preservesPitch=true; au.webkitPreservesPitch=true;
+    if(au.readyState>=1){
+      if(isFinite(au.duration)&&au.duration>0){ total=au.duration; elSeek.max=total; }
+      au.currentTime=t; update();
+      if(was){ au.play(); }
+    }else{
+      pendingSeek=t; pendingPlay=was;
+      au.load();
+      if(was){ try{ au.play(); }catch(e){} }
+    }
+  };
 
   var elLook=$("lookBtn");
   function paintLook(){ elLook.textContent="提前 "+LOOKS[lookI][1]; try{ localStorage.setItem("chunhai-look", LOOKS[lookI][0]); }catch(e){} }
@@ -540,6 +581,7 @@ footer{flex:none;padding-top:10px}
       Array.prototype.forEach.call(spd,function(x){x.classList.remove("on");});
       b.classList.add("on");
       var r=parseFloat(b.dataset.r);
+      curRate=r;
       au.playbackRate=r;
       au.preservesPitch=true; au.webkitPreservesPitch=true;
     };
