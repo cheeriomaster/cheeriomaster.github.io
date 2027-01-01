@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<title>手脚协调练习 · 滚动鼓谱</title>
+<style>
+:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#b45309;--low:#a9a29a;--hi:#f4ead6;--soft:#f7f2e7;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{position:relative;max-width:760px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:14px 16px calc(10px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;color:var(--grey);font-size:12.5px;flex:none;padding-bottom:6px;gap:10px}
+header b{color:var(--ink);font-weight:600;font-size:15px;letter-spacing:.02em}
+header b i{font-style:normal;color:var(--grey);font-weight:400;font-size:12.5px;margin-left:6px}
+.lead{color:var(--grey);font-size:12.5px;padding:6px 2px 2px;line-height:1.55;flex:none}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 6px;flex:none}
+.ctrl button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:6px 13px;border-radius:999px}
+.ctrl button:active{background:var(--hi)}
+#play{min-width:52px;font-weight:600}
+#metro.on,#loop.on{background:#8a6d1f;border-color:#8a6d1f;color:#fff;font-weight:600}
+.bpm{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:2px 4px}
+.bpm button{border:none;background:none;padding:4px 9px;font-size:15px;line-height:1}
+.bpm b{font-variant-numeric:tabular-nums;font-size:13px;min-width:44px;text-align:center;font-weight:600}
+#follow{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(56px + env(safe-area-inset-bottom));z-index:5;background:#22201d;color:#fff;border:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#follow.on{display:block}
+#scroller{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 14px}
+#scroller::-webkit-scrollbar{display:none}
+#sheet{display:grid;grid-template-columns:1fr;gap:6px}
+.bar{border:1px solid transparent;border-radius:14px;padding:7px 6px 8px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.bar.on{background:var(--hi);border-color:#efe1c4}
+.bh{display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--grey);padding:0 4px 3px;min-width:0;white-space:nowrap;overflow:hidden}
+.bh .bex{text-overflow:ellipsis;overflow:hidden}
+.bh .bn{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bh .bex{margin-left:auto;font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(var(--beats),1fr);min-width:0}
+.beat{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line);padding:2px 0;min-width:0}
+.beat:first-child{border-left:none}
+.c{text-align:center;padding:5px 0;border-radius:7px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden}
+.bar[data-beats="4"] .c{font-size:16px}
+.bar[data-beats="5"] .c{font-size:13.5px}
+.bar[data-beats="6"] .c{font-size:11.5px}
+.c.acc{font-weight:700;color:var(--ink)}
+.c.low{font-weight:500;color:var(--low)}
+.c.kick{font-weight:700;color:var(--kick)}
+.c.cur{background:#fff;box-shadow:inset 0 0 0 1.5px #d9b96a}
+.tailpad{height:40vh}
+.lg{display:flex;flex-wrap:wrap;gap:12px;color:var(--grey);font-size:11.5px;padding:6px 4px 0;flex:none}
+.lg i{font-style:normal;font-weight:700;margin-right:3px}
+.lg .a{color:var(--ink)} .lg .b{color:var(--low)} .lg .c{color:var(--kick)}
+.credit{color:var(--grey);font-size:11px;padding:2px 4px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><b>手脚协调练习<i>滚动鼓谱</i></b><span id="pos">练习 1 / 18</span></header>
+  <div class="lead">十六分音符一直走。R 右手、L 左手；深色重击，浅色轻打；K 是底鼓。点任意一小节，就从那儿开始。</div>
+  <div class="ctrl">
+    <button id="play">▶</button>
+    <button id="metro" aria-pressed="false">节拍器</button>
+    <span class="bpm"><button id="bminus">−</button><b id="bpmv">80</b><button id="bplus">+</button></span>
+    <button id="loop" aria-pressed="false">循环这组</button>
+  </div>
+  <main id="scroller">
+    <div id="sheet"></div>
+    <div class="tailpad"></div>
+    <div class="lg"><span><i class="a">R L</i>重击</span><span><i class="b">R L</i>轻打</span><span><i class="c">K</i>底鼓</span></div>
+    <div class="credit">谱面来自 B 站视频《手脚协调——绝佳的架子鼓基本功练习【动态鼓谱】》（Just1n_111）。原视频速度 80。</div>
+  </main>
+  <button id="follow">回到当前小节</button>
+</div>
+<script>
+var BARS=[{"ex": 1, "beats": 4, "cells": ["R","l","l","K","R","l","l","K","R","l","l","K","R","l","l","K"], "start": 0, "cyc": "RllK"}, {"ex": 1, "beats": 4, "cells": ["R","l","l","K","R","l","l","K","R","l","l","K","R","l","l","K"], "start": 16, "cyc": "RllK"}, {"ex": 3, "beats": 5, "cells": ["R","l","l","K","K","R","l","l","K","K","R","l","l","K","K","R","l","l","K","K"], "start": 32, "cyc": "RllKK"}, {"ex": 3, "beats": 5, "cells": ["R","l","l","K","K","R","l","l","K","K","R","l","l","K","K","R","l","l","K","K"], "start": 52, "cyc": "RllKK"}, {"ex": 5, "beats": 6, "cells": ["R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K"], "start": 72, "cyc": "RlrllK"}, {"ex": 5, "beats": 6, "cells": ["R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K"], "start": 96, "cyc": "RlrllK"}, {"ex": 7, "beats": 4, "cells": ["R","l","r","l","r","l","l","K","R","l","r","l","r","l","l","K"], "start": 120, "cyc": "RlrlrllK"}, {"ex": 7, "beats": 4, "cells": ["R","l","r","l","r","l","l","K","R","l","r","l","r","l","l","K"], "start": 136, "cyc": "RlrlrllK"}, {"ex": 9, "beats": 4, "cells": ["R","l","r","l","r","l","l","K","R","l","r","l","r","l","l","K"], "start": 152, "cyc": "RlrlrllK"}, {"ex": 9, "beats": 4, "cells": ["R","l","r","l","r","l","l","K","R","l","r","l","r","l","l","K"], "start": 168, "cyc": "RlrlrllK"}, {"ex": 11, "beats": 6, "cells": ["R","L","K","L","R","K","R","L","K","L","R","K","R","L","K","L","R","K","R","L","K","L","R","K"], "start": 184, "cyc": "RLKLRK"}, {"ex": 11, "beats": 6, "cells": ["R","L","K","L","R","K","R","L","K","L","R","K","R","L","K","L","R","K","R","L","K","L","R","K"], "start": 208, "cyc": "RLKLRK"}, {"ex": 13, "beats": 4, "cells": ["R","L","R","K","R","L","R","K","R","L","R","K","R","L","R","K"], "start": 232, "cyc": "RLRK"}, {"ex": 13, "beats": 4, "cells": ["R","L","R","K","R","L","R","K","R","L","R","K","R","L","R","K"], "start": 248, "cyc": "RLRK"}, {"ex": 15, "beats": 5, "cells": ["R","K","R","L","K","R","K","R","L","K","R","K","R","L","K","R","K","R","L","K"], "start": 264, "cyc": "RKRLK"}, {"ex": 15, "beats": 5, "cells": ["R","K","R","L","K","R","K","R","L","K","R","K","R","L","K","R","K","R","L","K"], "start": 284, "cyc": "RKRLK"}, {"ex": 17, "beats": 6, "cells": ["R","K","R","L","K","K","R","K","R","L","K","K","R","K","R","L","K","K","R","K","R","L","K","K"], "start": 304, "cyc": "RKRLKK"}, {"ex": 17, "beats": 6, "cells": ["R","K","R","L","K","K","R","K","R","L","K","K","R","K","R","L","K","K","R","K","R","L","K","K"], "start": 328, "cyc": "RKRLKK"}, {"ex": 19, "beats": 4, "cells": ["r","r","L","K","r","r","L","K","r","r","L","K","r","r","L","K"], "start": 352, "cyc": "rrLK"}, {"ex": 19, "beats": 4, "cells": ["r","r","L","K","r","r","L","K","r","r","L","K","r","r","L","K"], "start": 368, "cyc": "rrLK"}, {"ex": 21, "beats": 5, "cells": ["r","r","L","K","K","r","r","L","K","K","r","r","L","K","K","r","r","L","K","K"], "start": 384, "cyc": "rrLKK"}, {"ex": 21, "beats": 5, "cells": ["r","r","L","K","K","r","r","L","K","K","r","r","L","K","K","r","r","L","K","K"], "start": 404, "cyc": "rrLKK"}, {"ex": 23, "beats": 6, "cells": ["R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K"], "start": 424, "cyc": "RlrllK"}, {"ex": 23, "beats": 6, "cells": ["R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K","R","l","r","l","l","K"], "start": 448, "cyc": "RlrllK"}, {"ex": 25, "beats": 4, "cells": ["R","l","l","R","L","r","r","K","R","l","l","R","L","r","r","K"], "start": 472, "cyc": "RllRLrrK"}, {"ex": 25, "beats": 4, "cells": ["R","l","l","R","L","r","r","K","R","l","l","R","L","r","r","K"], "start": 488, "cyc": "RllRLrrK"}, {"ex": 27, "beats": 4, "cells": ["R","l","l","R","L","r","r","K","R","l","l","R","L","r","r","K"], "start": 504, "cyc": "RllRLrrK"}, {"ex": 27, "beats": 4, "cells": ["R","l","l","R","L","r","r","K","R","l","l","R","L","r","r","K"], "start": 520, "cyc": "RllRLrrK"}, {"ex": 29, "beats": 4, "cells": ["R","l","l","r","R","l","l","r","R","l","l","r","R","l","l","r"], "start": 536, "cyc": "RllrRllr"}, {"ex": 29, "beats": 4, "cells": ["R","l","l","r","R","l","l","r","R","l","l","r","R","l","l","r"], "start": 552, "cyc": "RllrRllr"}, {"ex": 31, "beats": 5, "cells": ["R","l","l","r","r","L","r","r","l","l","R","l","l","r","r","L","r","r","l","l"], "start": 568, "cyc": "RllrrLrrll"}, {"ex": 31, "beats": 5, "cells": ["R","l","l","r","r","L","r","r","l","l","R","l","l","r","r","L","r","r","l","l"], "start": 588, "cyc": "RllrrLrrll"}, {"ex": 33, "beats": 6, "cells": ["R","l","l","r","r","L","R","l","l","r","r","L","R","l","l","r","r","L","R","l","l","r","r","L"], "start": 608, "cyc": "RllrrL"}, {"ex": 33, "beats": 6, "cells": ["R","l","l","r","r","L","R","l","l","r","r","L","R","l","l","r","r","L","R","l","l","r","r","L"], "start": 632, "cyc": "RllrrL"}, {"ex": 35, "beats": 4, "cells": ["R","l","l","R","L","r","r","L","R","l","l","R","L","r","r","L"], "start": 656, "cyc": "RllRLrrL"}, {"ex": 35, "beats": 4, "cells": ["R","l","l","R","L","r","r","L","R","l","l","R","L","r","r","L"], "start": 672, "cyc": "RllRLrrL"}], TOTAL=688;
+var bpm=80, playing=false, actx=null, stCtx=0, stSlot=0, curSlot=0, timer=0, nextClick=-1, following=true, loopOn=false;
+var elPlay=document.getElementById("play"), elMetro=document.getElementById("metro"), elLoop=document.getElementById("loop"),
+    elBpmv=document.getElementById("bpmv"), scroller=document.getElementById("scroller"), sheet=document.getElementById("sheet"),
+    elFollow=document.getElementById("follow"), elPos=document.getElementById("pos");
+var slotBar=[], slotIdx=[];
+BARS.forEach(function(b,i){ b.cells.forEach(function(c,j){ slotBar[b.start+j]=i; slotIdx[b.start+j]=j; }); });
+var barEls=[], curBar=-1, curCell=-1;
+
+function build(){
+  BARS.forEach(function(b,i){
+    var d=document.createElement("div"); d.className="bar"; d.dataset.beats=b.beats;
+    var h='<div class="bh"><span class="bn">第 '+(i+1)+' 小节</span><span class="bex">练习 '+b.ex+' · '+b.beats+'/4 · '+b.cyc+'</span></div>';
+    h+='<div class="cells" style="--beats:'+b.beats+'">';
+    for(var bt=0;bt<b.beats;bt++){
+      h+='<div class="beat">';
+      for(var k=0;k<4;k++){
+        var v=b.cells[bt*4+k], cls="c", txt=v;
+        if(v==="K"){ cls+=" kick"; }
+        else if(v===v.toUpperCase()){ cls+=" acc"; }
+        else { cls+=" low"; txt=v.toUpperCase(); }
+        h+='<span class="'+cls+'" data-s="'+(b.start+bt*4+k)+'">'+txt+'</span>';
+      }
+      h+='</div>';
+    }
+    h+='</div>';
+    d.innerHTML=h;
+    (function(idx){ d.onclick=function(e){ startFrom(BARS[idx].start); }; })(i);
+    sheet.appendChild(d); barEls.push(d);
+  });
+}
+
+function sd(){ return 60/bpm/4; }
+function ensureCtx(){ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); } if(actx.state==="suspended") actx.resume(); }
+function clickAt(t,acc){
+  var o=actx.createOscillator(), g=actx.createGain();
+  o.type="square"; o.frequency.setValueAtTime(acc?1760:1175,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(acc?0.26:0.16,t+0.002); g.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
+  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.06);
+}
+function slotTime(s){ return stCtx+(s-stSlot)*sd(); }
+
+function startFrom(slot){
+  ensureCtx();
+  stSlot=slot; stCtx=actx.currentTime+0.12; curSlot=slot; nextClick=-1; playing=true;
+  elPlay.textContent="❚❚"; following=true; elFollow.classList.remove("on");
+  if(timer) clearInterval(timer); timer=setInterval(tick,25); tick();
+}
+function pause(){ playing=false; elPlay.textContent="▶"; if(timer){ clearInterval(timer); timer=0; } }
+function rebase(){
+  if(!playing) return;
+  var now=actx.currentTime, s=Math.floor(stSlot+(now-stCtx)/sd());
+  if(s<stSlot) s=stSlot;
+  stSlot=s; stCtx=now; nextClick=-1;
+}
+
+function clicks(now){
+  if(!elMetro.classList.contains("on")) return;
+  if(nextClick<0) nextClick=Math.ceil(stSlot/4)*4;
+  while(slotTime(nextClick)<=now+0.12){
+    var s=nextClick, t=slotTime(s);
+    if(t>=stCtx-0.01) clickAt(t, s===BARS[slotBar[s]].start);
+    nextClick+=4;
+  }
+}
+
+function tick(){
+  if(!playing) return;
+  var now=actx.currentTime;
+  clicks(now);
+  var s=Math.floor(stSlot+(now-stCtx)/sd());
+  if(s<stSlot) s=stSlot;
+  if(s>=TOTAL){ pause(); curSlot=TOTAL-1; paint(); return; }
+  if(loopOn){
+    var tb=BARS[slotBar[stSlot]];
+    var exEnd=tb.start+tb.cells.length;
+    while(exEnd < TOTAL-1 && BARS[slotBar[exEnd]].ex===tb.ex) exEnd+=BARS[slotBar[exEnd]].cells.length;
+    if(s>=exEnd){ stSlot=tb.start; stCtx=now+0.02; nextClick=-1; s=tb.start; }
+  }
+  curSlot=s; paint();
+}
+
+function paint(){
+  var bi=slotBar[curSlot], ci=slotIdx[curSlot];
+  if(bi!==curBar||ci!==curCell){
+    if(curBar>=0&&barEls[curBar]){
+      if(curBar!==bi) barEls[curBar].classList.remove("on");
+      if(curCell>=0){ var old=barEls[curBar].querySelector('.c[data-s="'+(BARS[curBar].start+curCell)+'"]'); if(old) old.classList.remove("cur"); }
+    }
+    if(curBar!==bi) barEls[bi].classList.add("on");
+    var el=barEls[bi].querySelector('.c[data-s="'+curSlot+'"]'); if(el) el.classList.add("cur");
+    curBar=bi; curCell=ci;
+    elPos.textContent="练习 "+BARS[bi].ex+" / 18　第 "+(bi+1)+" 小节";
+    if(following) scrollTo(barEls[bi], true);
+  }
+}
+function scrollTo(el,soft){
+  var top=el.offsetTop-scroller.getBoundingClientRect().top+scroller.scrollTop-scroller.clientHeight*0.36;
+  if(top<0) top=0;
+  scroller.scrollTo({top:top,behavior:soft?"smooth":"auto"});
+}
+
+scroller.addEventListener("scroll",function(){
+  if(!playing) return;
+  if(scroller.dataset.auto==="1"){ scroller.dataset.auto=""; return; }
+  if(following){ following=false; elFollow.classList.add("on"); }
+});
+
+elPlay.onclick=function(){
+  if(playing){ pause(); }
+  else{
+    ensureCtx();
+    if(curSlot>=TOTAL) curSlot=0;
+    startFrom(curSlot);
+  }
+};
+elMetro.onclick=function(){ this.classList.toggle("on"); this.setAttribute("aria-pressed",this.classList.contains("on")?"true":"false"); };
+elLoop.onclick=function(){ loopOn=!loopOn; this.classList.toggle("on",loopOn); this.setAttribute("aria-pressed",loopOn?"true":"false"); };
+function setBpm(v){ bpm=Math.max(40,Math.min(200,v)); elBpmv.textContent=bpm; rebase(); try{localStorage.setItem("coord-bpm",bpm);}catch(e){} }
+document.getElementById("bminus").onclick=function(){ setBpm(bpm-5); };
+document.getElementById("bplus").onclick=function(){ setBpm(bpm+5); };
+elFollow.onclick=function(){ following=true; elFollow.classList.remove("on"); scrollTo(barEls[curBar]||barEls[0],true); };
+
+try{ var sv=localStorage.getItem("coord-bpm"); if(sv) bpm=+sv; }catch(e){}
+elBpmv.textContent=bpm;
+build();
+curSlot=0; curBar=-1; curCell=-1; paint();
+</script>
+</body>
+</html>
