@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<title>Billie Jean · 滑动鼓谱</title>
+<style>
+:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#22201d;--snare:#b45309;--hat:#a8a29a;--tom:#2f6b64;--tom2:#5b6b2f;--rest:#c9c1b2;--hi:#f4ead6;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{position:relative;max-width:760px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:14px 16px calc(10px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;color:var(--grey);font-size:12.5px;flex:none;padding-bottom:6px;gap:10px}
+header b{color:var(--ink);font-weight:600;font-size:15px;letter-spacing:.02em}
+header b i{font-style:normal;color:var(--grey);font-weight:400;font-size:12.5px;margin-left:6px}
+#scroller{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 14px}
+#scroller::-webkit-scrollbar{display:none}
+.lead{color:var(--grey);font-size:12.5px;padding:10px 4px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lead button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.tailpad{height:44vh}
+#sheet{display:grid;grid-template-columns:1fr;gap:8px}
+.bar{border:1px solid transparent;border-radius:14px;padding:8px 6px 2px;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.bar.on{background:var(--hi);border-color:#efe1c4}
+.bh{display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--grey);padding:0 4px 1px}
+.bh .bn{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bh .btime{margin-left:auto;font-variant-numeric:tabular-nums}
+.bnote{font-size:11.5px;color:var(--grey);padding:0 4px 2px}
+svg.staff{display:block;width:100%;height:auto;overflow:visible}
+svg.staff .stl{stroke:#ddd6c8;stroke-width:1}
+svg.staff .inkf{fill:var(--ink)}
+svg.staff .bl{stroke:#bdb5a6;stroke-width:1.2}
+svg.staff .ts{font:700 15px Georgia,"Times New Roman",serif;fill:var(--ink);text-anchor:middle}
+svg.staff .bt{font:500 10.5px -apple-system,"PingFang SC",sans-serif;fill:var(--rest);text-anchor:middle}
+svg.staff .bt.on{fill:var(--ink);font-weight:700}
+svg.staff .ttag{font:600 8px -apple-system,"PingFang SC",sans-serif;text-anchor:middle}
+svg.staff .stem{stroke:#8f897e;stroke-width:1.3;stroke-linecap:round}
+svg.staff .beam{fill:#6f6a61}
+svg.staff .rst{fill:#c9c1b2;stroke:#c9c1b2}
+svg.staff .ph{stroke:var(--snare);stroke-width:1.6;opacity:.55}
+.lg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:11.5px;color:var(--grey);padding:4px 4px 0;letter-spacing:.02em}
+.lg i{font-style:normal;margin-right:3px}
+.lg .k{color:var(--kick)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)} .lg .f{color:var(--tom2)}
+.bar.seg{border-color:#e0d1a8;background:#fffdf5}
+.bar.seg .bn::after{content:"　循环段";font-weight:400;font-size:11px;color:#a08a5c}
+#loop.on{background:#8a6d1f;border-color:#8a6d1f;color:#fff;font-weight:600}
+#follow{position:absolute;top:42px;left:50%;transform:translateX(-50%);z-index:6;appearance:none;border:1px solid #e6dcc6;background:#fffdf6;color:var(--ink);font:inherit;font-size:12.5px;padding:6px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(60,50,30,.10);display:none}
+footer{flex:none;padding-top:8px}
+#seek{width:100%;accent-color:var(--ink);height:20px;margin:0 0 6px}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#play{appearance:none;border:0;background:var(--ink);color:var(--paper);width:54px;height:54px;border-radius:50%;font-size:19px;line-height:1;cursor:pointer}
+#back{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);width:42px;height:42px;border-radius:50%;font-size:16px;cursor:pointer}
+.spd{display:flex;gap:6px}
+.spd button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.spd button.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.chips{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
+.chips button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
+#metro.on{background:var(--tom);border-color:var(--tom);color:#fff;font-weight:600}
+#orig.on{background:var(--snare);border-color:var(--snare);color:#fff;font-weight:600}
+@media (max-width:400px){.spd{gap:4px}.spd button{padding:6px 8px;font-size:12px}}
+@media (min-width:700px){.app{max-width:1020px;padding-top:20px}#sheet{grid-template-columns:1fr 1fr;gap:10px}}
+@media (min-width:1120px){.app{max-width:1400px}#sheet{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <b>Michael Jackson《Billie Jean》<i>滑动鼓谱</i></b>
+    <span id="clock">0:00 / 4:54</span>
+  </header>
+
+  <button id="follow">回到当前小节</button>
+
+  <main id="scroller">
+    <div class="lead">
+      <span id="leadtext">原版录音，4 分 54 秒，约 117 拍、142 小节。鼓 0:01 就进来，之后一个型走到底：底鼓 1、3 拍，军鼓 2、4 拍，踩镲八分。点任意一小节，就从那儿放。</span>
+      <button id="jump">从进鼓前两小节起</button>
+    </div>
+    <div id="sheet"></div>
+    <div class="tailpad"></div>
+    <div class="lg">
+      <span><i class="h">✕</i>踩镲</span>
+      <span><i class="s">●</i>军鼓</span>
+      <span><i class="k">●</i>底鼓</span>
+    </div>
+  </main>
+
+  <footer>
+    <input id="seek" type="range" min="0" max="294.4" step="0.05" value="0" aria-label="进度">
+    <div class="ctrl">
+      <button id="back" aria-label="回到开头">↺</button>
+      <button id="play" aria-label="播放">▶</button>
+      <div class="spd">
+        <button data-r="0.75">0.75×</button>
+        <button data-r="0.9">0.9×</button>
+        <button data-r="1" class="on">1×</button>
+      </div>
+    </div>
+    <div class="chips">
+      <button id="rw2">↺ 回退两小节</button>
+      <button id="metro" aria-pressed="false">节拍器</button>
+      <button id="orig" aria-pressed="false">原唱</button>
+      <button id="loop">循环选段</button>
+    </div>
+  </footer>
+</div>
+<audio id="au" src="billiejean-nodrums.mp3" preload="metadata"></audio>
+<audio id="au2" src="billiejean-original.mp3" preload="metadata"></audio>
+<script>
+(function(){
+  var BART=[1.065, 3.146, 5.198, 7.242, 9.288, 11.343, 13.383, 15.441, 17.499, 19.557, 21.600, 23.667, 25.719, 27.762, 29.817, 31.855, 33.907, 35.959, 38.026, 40.078, 42.115, 44.176, 46.222, 48.280, 50.323, 52.384, 54.445, 56.491, 58.538, 60.575, 62.647, 64.691, 66.734, 68.807, 70.853, 72.902, 74.948, 76.980, 79.055, 81.116, 83.174, 85.226, 87.258, 89.304, 91.344, 93.385, 95.454, 97.486, 99.550, 101.599, 103.660, 105.694, 107.752, 109.807, 111.856, 113.900, 115.946, 117.995, 120.047, 122.099, 124.151, 126.203, 128.258, 130.302, 132.357, 134.409, 136.443, 138.510, 140.536, 142.585, 144.643, 146.692, 148.733, 150.782, 152.822, 154.874, 156.935, 158.990, 161.033, 163.085, 165.137, 167.169, 169.224, 171.259, 173.299, 175.340, 177.403, 179.429, 181.487, 183.539, 185.588, 187.632, 189.675, 191.713, 193.785, 195.823, 197.863, 199.915, 201.970, 204.008, 206.063, 208.118, 210.158, 212.216, 214.259, 216.308, 218.363, 220.404, 222.450, 224.502, 226.554, 228.583, 230.623, 232.684, 234.739, 236.765, 238.811, 240.861, 242.916, 244.953, 247.011, 249.060, 251.103, 253.138, 255.179, 257.245, 259.303, 261.343, 263.393, 265.427, 267.471, 269.517, 271.569, 273.621, 275.650, 277.708, 279.751, 281.794, 283.838, 285.881, 287.924, 289.968, 292.010], FIRST=1, NBAR=BART.length-1, T0=BART[0];
+  function barLen(i){ return BART[i+1]-BART[i]; }
+  function barAt(t){ if(t<T0) return -1; var lo=0,hi=NBAR; while(hi-lo>1){ var m=(lo+hi)>>1; if(BART[m]<=t) lo=m; else hi=m; } return lo; }
+  function beatTime(k){ var i=Math.min(NBAR-1,Math.floor(k/4)); return BART[i]+(k-i*4)*barLen(i)/4; }
+  function beatAt(t){ var i=barAt(t); if(i<0) return 0; if(i>=NBAR) return NBAR*4; return i*4+Math.floor((t-BART[i])/(barLen(i)/4)); }
+  var BARS=[
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|H|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|·|KH|·|H|·|SH|·|H|·",
+  ];
+  var NOTES={1:"鼓一上来就是全套：底鼓 1、3 拍，军鼓 2、4 拍，踩镲八分。整首都是这一个型，没变过，也没有加花", 15:"「She was more like a beauty queen from a movie scene」（0:30）", 27:"「She told me her name was Billie Jean」（0:54）", 35:"「People always told me be careful of what you do」（1:10）", 43:"副歌「Billie Jean is not my lover」（1:27）", 47:"「But the kid is not my son」（1:36）", 55:"「For forty days and forty nights」（1:52）", 67:"「She told my baby we'd danced till three」（2:16）", 75:"「People always told me…」第二遍（2:32）", 83:"「Billie Jean is not my lover」（2:49）", 91:"「Billie Jean is not my lover」（3:05）", 110:"「She says I am the one…」（3:44）", 115:"「Billie Jean is not my lover」（3:54）", 131:"「Billie Jean is not my lover」（4:27）", 138:"鼓一直没停，从这里开始淡出"};
+  // ---- 谱面几何 ----
+  var SP=8, TOP=32, XR=332, NX0=52, DX=18;
+  var VY={H:TOP, T:TOP+SP*0.5, S:TOP+SP*1.5, F:TOP+SP*2.5, K:TOP+SP*3.5};
+  var VO={K:"H", S:"S", H:"H", T:"T", F:"F"};
+  var COL={K:"#22201d", S:"#b45309", H:"#a8a29a", T:"#2f6b64", F:"#5b6b2f"};
+  var VNUM={K:60, S:44, H:32, T:36, F:52};
+
+  function xs(slot){ return NX0 + slot*DX; }
+
+  // 画一个小节。o: {ts:是否印拍号, lyric:[slot,text], live:是否画游标}
+  function barSVG(bi, o){
+    o=o||{};
+    var f=(BARS[bi]||"").split("|");
+    var has=function(i){ return f[i] && f[i]!=="·"; };
+    var s=[];
+    for(var L=0;L<5;L++){
+      s.push('<line class="stl" x1="10" y1="'+(TOP+L*SP)+'" x2="'+XR+'" y2="'+(TOP+L*SP)+'"/>');
+    }
+    s.push('<rect class="inkf" x="13" y="'+TOP+'" width="2.6" height="'+(4*SP)+'" rx="1.3"/>');
+    s.push('<rect class="inkf" x="18.6" y="'+TOP+'" width="2.6" height="'+(4*SP)+'" rx="1.3"/>');
+    if(o.ts){
+      s.push('<text class="ts" x="30" y="'+(TOP+2*SP-3.5)+'">4</text>');
+      s.push('<text class="ts" x="30" y="'+(TOP+4*SP-2)+'">4</text>');
+    }
+    s.push('<line class="bl" x1="'+XR+'" y1="'+TOP+'" x2="'+XR+'" y2="'+(TOP+4*SP)+'"/>');
+
+    var notes=[], rests=[];
+    for(var b=0;b<4;b++){
+      var hs=[];
+      for(var k=0;k<4;k++){ if(has(b*4+k)) hs.push(k); }
+      if(!hs.length){ rests.push({slot:b*4, len:4}); continue; }
+      var g0=hs[0];
+      if(g0===1){ rests.push({slot:b*4, len:1}); }
+      else if(g0===2){ rests.push({slot:b*4, len:2}); }
+      else if(g0===3){ rests.push({slot:b*4, len:2}); rests.push({slot:b*4+2, len:1}); }
+      for(var n=0;n<hs.length;n++){
+        var pos=hs[n], nxt=(n+1<hs.length)?hs[n+1]:4, dur=nxt-pos;
+        notes.push({slot:b*4+pos, beat:b, dur:dur, level:(dur===1?2:(dur<=3?1:0))});
+      }
+    }
+
+    var svg=[];
+    // 当前格子的底色 + 游标（放在最底下一层）
+    if(o.live){
+      svg.push('<rect class="band" x="0" y="'+(TOP-9)+'" width="'+(DX-2)+'" height="'+(4*SP+18)+'" rx="6"/>');
+      svg.push('<line class="ph" x1="'+(NX0-DX/2)+'" y1="'+(TOP-8)+'" x2="'+(NX0-DX/2)+'" y2="'+(TOP+4*SP+8)+'"/>');
+    }
+
+    // 休止符
+    var RY=TOP+2*SP+3;
+    rests.forEach(function(r){
+      var x=xs(r.slot)+DX*0.5;
+      if(r.len===4){
+        svg.push('<g class="rst" transform="translate('+(x-78).toFixed(1)+','+(RY-21.5).toFixed(1)+')"><path fill="none" stroke-width="2" stroke-linecap="round" d="M78,11 c2.6,1.6 2.6,3.4 0,4.6 c-3.4,1.5 -3.6,4.4 0.6,6 c3,1.2 2.8,3.6 -0.6,5.6 c-1.4,0.9 -1.2,2 0.6,2.6"/></g>');
+      }else if(r.len===2){
+        svg.push('<g class="rst"><circle cx="'+(x-3)+'" cy="'+(RY-5)+'" r="1.9"/><path fill="none" stroke-width="2" d="M'+(x+3)+','+(RY-9)+' L'+(x-3)+','+(RY+3)+'"/></g>');
+      }else{
+        svg.push('<g class="rst"><circle cx="'+(x-3)+'" cy="'+(RY-8)+'" r="1.9"/><circle cx="'+(x-3)+'" cy="'+(RY-3)+'" r="1.9"/><path fill="none" stroke-width="2" d="M'+(x+3)+','+(RY-11)+' L'+(x-3)+','+(RY+2)+'"/></g>');
+      }
+    });
+
+    // 音符
+    var st=[];   // 每个音的杆信息
+    notes.forEach(function(n){
+      var v=f[n.slot], x=xs(n.slot);
+      var ys=v.split("").map(function(c){ return VNUM[c]; });
+      var yTop=Math.min.apply(null,ys), yBot=Math.max.apply(null,ys);
+      var sx=x+4.6;
+      st.push({slot:n.slot, beat:n.beat, level:n.level, sx:sx, yTop:yTop, yBot:yBot, x:x});
+    });
+
+    // 杆的高度：同一拍里连桁的，取最高的那根为准
+    for(var b2=0;b2<4;b2++){
+      var grp=st.filter(function(q){ return q.beat===b2 && q.level>0; });
+      var beamY=null;
+      if(grp.length>=2){
+        beamY=Math.min.apply(null, grp.map(function(q){ return q.yTop-3.1*SP; }));
+        grp.forEach(function(q){ q.stemTop=beamY; });
+      }
+      grp.forEach(function(q){
+        if(q.stemTop===undefined){ q.stemTop=q.yTop-3.1*SP; }
+      });
+      st.filter(function(q){ return q.beat===b2 && q.level===0; }).forEach(function(q){
+        q.stemTop=q.yTop-3.1*SP;
+      });
+    }
+
+    // 杆、桁、符尾
+    st.forEach(function(q){
+      svg.push('<line class="stem" x1="'+q.sx.toFixed(1)+'" y1="'+q.stemTop.toFixed(1)+'" x2="'+q.sx.toFixed(1)+'" y2="'+(q.yBot-0.5)+'"/>');
+    });
+    var BT=3.1, BGAP=4.9;
+    for(var b3=0;b3<4;b3++){
+      var grp2=st.filter(function(q){ return q.beat===b3 && q.level>0; });
+      if(grp2.length===1 && grp2[0].level===1){
+        var q1=grp2[0];
+        svg.push('<path d="M'+q1.sx.toFixed(1)+','+q1.stemTop.toFixed(1)+' q6.5,3.4 4.6,10.5" fill="none" stroke="#6f6a61" stroke-width="1.8"/>');
+      }
+      if(grp2.length>=2){
+        var y=grp2[0].stemTop;
+        svg.push('<rect class="beam" x="'+(grp2[0].sx-0.8).toFixed(1)+'" y="'+(y-0.4).toFixed(1)+'" width="'+(grp2[grp2.length-1].sx-grp2[0].sx+1.6).toFixed(1)+'" height="'+BT+'"/>');
+        // 第二道桁（十六分）
+        var run=[];
+        grp2.forEach(function(q,i){
+          if(q.level===2){ run.push(q); }
+          else { flushRun(run); run=[]; }
+          if(i===grp2.length-1){ flushRun(run); }
+        });
+        function flushRun(r){
+          if(!r.length) return;
+          if(r.length>=2){
+            svg.push('<rect class="beam" x="'+(r[0].sx-0.8).toFixed(1)+'" y="'+(y+BGAP-0.4).toFixed(1)+'" width="'+(r[r.length-1].sx-r[0].sx+1.6).toFixed(1)+'" height="'+BT+'"/>');
+          }else{
+            var isFirst = (r[0]===grp2[0]);
+            var w=7.5;
+            var rx= isFirst ? r[0].sx-0.8 : r[0].sx-w+0.8;
+            svg.push('<rect class="beam" x="'+rx.toFixed(1)+'" y="'+(y+BGAP-0.4).toFixed(1)+'" width="'+w+'" height="'+BT+'"/>');
+          }
+        }
+      }
+    }
+
+    // 符头
+    var seenT=false, seenF=false;
+    notes.forEach(function(n){
+      var v=f[n.slot], x=xs(n.slot);
+      v.split("").forEach(function(c){
+        var cy=VNUM[c];
+        if(c==="T" && !seenT){ seenT=true; svg.push('<text class="ttag" x="'+(x-6.5).toFixed(1)+'" y="'+(cy-3).toFixed(1)+'" fill="'+COL.T+'">中</text>'); }
+        if(c==="F" && !seenF){ seenF=true; svg.push('<text class="ttag" x="'+(x-6.5).toFixed(1)+'" y="'+(cy+9).toFixed(1)+'" fill="'+COL.F+'">落</text>'); }
+        if(c==="H"){
+          svg.push('<g stroke="'+COL.H+'" stroke-width="1.7" stroke-linecap="round"><line x1="'+(x-3.4).toFixed(1)+'" y1="'+(cy-3.4).toFixed(1)+'" x2="'+(x+3.4).toFixed(1)+'" y2="'+(cy+3.4).toFixed(1)+'"/><line x1="'+(x-3.4).toFixed(1)+'" y1="'+(cy+3.4).toFixed(1)+'" x2="'+(x+3.4).toFixed(1)+'" y2="'+(cy-3.4).toFixed(1)+'"/></g>');
+        }else{
+          svg.push('<ellipse cx="'+x.toFixed(1)+'" cy="'+cy+'" rx="4.3" ry="3" fill="'+COL[c]+'" transform="rotate(-18 '+x.toFixed(1)+' '+cy+')"/>');
+        }
+      });
+    });
+
+    // 拍号数字 1 2 3 4
+    for(var bb=0;bb<4;bb++){
+      svg.push('<text class="bt" data-bt="'+bb+'" x="'+(xs(bb*4)+1).toFixed(1)+'" y="'+(TOP+4*SP+14)+'">'+(bb+1)+'</text>');
+    }
+    var vbH=TOP+4*SP+20;
+    // 歌词（写在拍子下面，注明从第几拍起）
+    if(o.lyric){
+      var slot=o.lyric[0], txt=o.lyric[1], ty=TOP+4*SP+30;
+      var pre="第 "+(Math.floor(slot/4)+1)+" 拍起";
+      var wpre=0;
+      for(var pi=0;pi<pre.length;pi++){ wpre += pre.charCodeAt(pi)>0x2000 ? 10.2 : 5.6; }
+      svg.push('<text class="sly lbt" x="10" y="'+ty+'">'+pre+'</text>');
+      svg.push('<text class="sly" x="'+(10+wpre+7).toFixed(1)+'" y="'+ty+'">'+txt.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>');
+      vbH=TOP+4*SP+38;
+    }
+    return '<svg class="staff" viewBox="0 0 '+(XR+10)+' '+vbH+'" preserveAspectRatio="xMidYMid meet">'+svg.join("")+s.join("")+'</svg>';
+  }
+
+
+
+  var $=function(id){return document.getElementById(id);};
+  function fmt(t){ t=Math.max(0,t); var m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+s.toFixed(1); }
+
+  var AUD={drum:$("au"), orig:$("au2")};
+  var au=AUD.drum, elClock=$("clock"), elSeek=$("seek"), elPlay=$("play"), elBack=$("back");
+  var sc=$("scroller"), sheet=$("sheet"), followBtn=$("follow");
+  var total=294.4, curBar=-1, curBeat=-1, curRate=1, nextBeat=-1,
+      origOn=false, pendingSeek=-1, pendingPlay=false, dragging=false, raf=0,
+      following=true, lastProg=0, ph=null, refs=[], moved=false;
+
+  // ---- 所有小节一次画出来 ----
+  for(var i=0;i<BARS.length;i++){
+    var num=i+FIRST, w=document.createElement("div"), note=NOTES[num]||"";
+    w.className="bar"; w.id="b"+i;
+    w.innerHTML='<div class="bh"><span class="bn">第 '+num+' 小节</span><span class="btime">'+fmt(BART[i])+'</span></div>'
+      +(note?'<div class="bnote">'+note+'</div>':'')
+      +barSVG(i,{ts:i===0});
+    sheet.appendChild(w);
+    refs.push({el:w, svg:w.querySelector("svg"), bt:w.querySelectorAll(".bt")});
+  }
+  $("jump").textContent="从头开始";
+
+  var NS="http://www.w3.org/2000/svg";
+  function makePh(){
+    var l=document.createElementNS(NS,"line");
+    l.setAttribute("class","ph");
+    l.setAttribute("y1",TOP-8); l.setAttribute("y2",TOP+4*SP+8);
+    return l;
+  }
+
+  function scrollToCur(smooth){
+    if(curBar<0) return;
+    var r=refs[curBar].el.getBoundingClientRect(), c=sc.getBoundingClientRect();
+    var top=sc.scrollTop+(r.top-c.top)-(c.height-r.height)/2;
+    if(top<0) top=0;
+    lastProg=Date.now();
+    sc.scrollTo({top:top,behavior:smooth===false?"auto":"smooth"});
+  }
+  function showFollow(){
+    followBtn.textContent="回到第 "+(curBar>=0?curBar+FIRST:FIRST)+" 小节";
+    followBtn.style.display="block";
+  }
+  function hideFollow(){ followBtn.style.display="none"; }
+  function markManual(){
+    if(Date.now()-lastProg<800) return;
+    if(following && curBar>=0){ following=false; showFollow(); }
+  }
+  sc.addEventListener("touchstart",markManual,{passive:true});
+  sc.addEventListener("wheel",markManual,{passive:true});
+  sc.addEventListener("mousedown",markManual,{passive:true});
+  followBtn.onclick=function(){ following=true; hideFollow(); scrollToCur(true); };
+
+  function setBar(bi){
+    if(bi===curBar) return;
+    if(curBar>=0){
+      refs[curBar].el.classList.remove("on");
+      var b0=refs[curBar].bt;
+      for(var k=0;k<b0.length;k++) b0[k].setAttribute("class","bt");
+    }
+    curBar=bi; curBeat=-1;
+    if(!ph) ph=makePh();
+    if(bi<0){ if(ph.parentNode) ph.parentNode.removeChild(ph); return; }
+    var r=refs[bi];
+    r.el.classList.add("on");
+    r.svg.appendChild(ph);
+  }
+
+  function update(){
+    var now=au.currentTime||0;
+    elClock.textContent=fmt(now)+" / "+fmt(total);
+    if(!dragging) elSeek.value=now;
+    if(loopA>=0 && loopB>=0 && !au.paused){
+      var ls=BART[loopA], le=BART[loopB+1];
+      if(now>=le-0.02 || now<ls-0.02){ au.currentTime=ls+0.005; now=ls+0.005; nextBeat=-1; }
+    }
+
+    if(now<T0 || now>=BART[NBAR]){ setBar(-1); return; }
+    var bi=barAt(now);
+    if(bi!==curBar){ setBar(bi); if(following){ scrollToCur(moved); moved=true; } }
+
+    var p=(now-BART[bi])/barLen(bi);
+    if(ph){ var x=(NX0-DX*0.5+p*16*DX).toFixed(1); ph.setAttribute("x1",x); ph.setAttribute("x2",x); }
+    var beat=Math.min(3,Math.floor(p*4));
+    if(beat!==curBeat){
+      curBeat=beat;
+      var bts=refs[bi].bt;
+      for(var k=0;k<bts.length;k++) bts[k].setAttribute("class", k===beat?"bt on":"bt");
+    }
+  }
+
+  function playIfPaused(){
+    if(au.paused){ try{ var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+  }
+  function seekBar(i,play){
+    au.currentTime=BART[i]+0.005;   // 落在小节开头，别被浮点误差算成上一小节
+    nextBeat=-1;
+    following=true; hideFollow();
+    update();
+    if(play) playIfPaused();
+    scrollToCur(false);
+  }
+  sheet.addEventListener("click",function(e){
+    var el=e.target;
+    while(el && el!==sheet && !(el.classList && el.classList.contains("bar"))) el=el.parentNode;
+    if(!el || el===sheet) return;
+    var i=+el.id.slice(1);
+    if(picking){ pick(i); return; }
+    if(loopB>=0){ picking=true; loopA=i; loopB=-1; paintLoop(); return; }
+    seekBar(i,true);
+  });
+
+  // ---- 循环选段 ----
+  var loopA=-1, loopB=-1, picking=false,
+      elLoop=$("loop"), leadEl=$("leadtext"), leadOrig=leadEl.textContent;
+  function hint(t){ leadEl.textContent = (t===null||t===undefined) ? leadOrig : t; }
+  function paintLoop(){
+    for(var i=0;i<refs.length;i++){
+      refs[i].el.classList.toggle("seg", loopB>=0 && i>=loopA && i<=loopB);
+    }
+    if(picking){
+      elLoop.classList.add("on");
+      if(loopA<0){ elLoop.textContent="选起点…"; hint("点一个小节，当循环的起点。"); }
+      else{ elLoop.textContent="选终点…"; hint("起点是第 "+(loopA+FIRST)+" 小节，再点一个小节当终点。"); }
+    }else if(loopB>=0){
+      elLoop.classList.add("on");
+      elLoop.textContent="循环 第"+ (loopA+FIRST) +"–"+(loopB+FIRST)+" 小节";
+      hint("现在只在第 "+(loopA+FIRST)+"–"+(loopB+FIRST)+" 小节里循环。点「循环」按钮取消，或点别的小节重新选。");
+    }else{
+      elLoop.classList.remove("on");
+      elLoop.textContent="循环选段";
+      hint(null);
+    }
+  }
+  function pick(i){
+    if(loopA<0){ loopA=i; paintLoop(); return; }
+    if(i<loopA){ loopB=loopA; loopA=i; } else { loopB=i; }
+    picking=false;
+    paintLoop();
+    seekBar(loopA,true);
+  }
+  elLoop.onclick=function(){
+    if(picking || loopB>=0){ picking=false; loopA=-1; loopB=-1; paintLoop(); return; }
+    picking=true; loopA=-1; loopB=-1; paintLoop();
+  };
+
+  $("jump").onclick=function(){
+    au.currentTime=Math.max(0,T0-2*(BART[1]-BART[0]));
+    nextBeat=-1; following=true; hideFollow(); update(); scrollToCur(false);
+    playIfPaused();
+  };
+
+  var actx=null, metroOn=false;
+  function ensureCtx(){
+    if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); }
+    if(actx.state==="suspended"){ actx.resume(); }
+  }
+  function clickAt(t,acc){
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type="square";
+    o.frequency.setValueAtTime(acc?1760:1175, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(acc?0.26:0.16, t+0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.045);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t+0.06);
+  }
+  function metro(now){
+    if(!metroOn || !actx) return;
+    if(now<T0-0.02) return;
+    if(nextBeat<0) nextBeat=Math.max(0, beatAt(now));
+    var rate=au.playbackRate||1;
+    while(beatTime(nextBeat)<=now+0.12*rate){
+      var bt=beatTime(nextBeat);
+      if(bt>=total) break;
+      clickAt(actx.currentTime+Math.max(0,(bt-now)/rate), nextBeat%4===0);
+      nextBeat++;
+    }
+  }
+  function loop(){
+    update();
+    if(metroOn) metro(au.currentTime);
+    if(!au.paused) raf=requestAnimationFrame(loop);
+  }
+
+  elPlay.onclick=function(){ if(au.paused){ au.play(); } else { au.pause(); } };
+  function wire(el){
+    el.onplay=function(){ if(el!==au) return; elPlay.textContent="❚❚"; cancelAnimationFrame(raf); loop(); };
+    el.onpause=function(){ if(el!==au) return; elPlay.textContent="▶"; nextBeat=-1; update(); };
+    el.onended=function(){ if(el!==au) return; elPlay.textContent="▶"; update(); };
+    el.onloadedmetadata=function(){
+      if(el!==au) return;
+      if(isFinite(el.duration)&&el.duration>0){ total=el.duration; elSeek.max=total; }
+      if(pendingSeek>=0){
+        var ps=pendingSeek; pendingSeek=-1;
+        el.currentTime=ps;
+        el.playbackRate=curRate; el.preservesPitch=true; el.webkitPreservesPitch=true;
+        update();
+        if(pendingPlay){ pendingPlay=false; if(el.paused) el.play(); }
+        return;
+      }
+      var mm=location.hash.match(/t=([\d.]+)/);
+      if(mm) el.currentTime=parseFloat(mm[1]);
+      update();
+      if(/play=1/.test(location.hash)) el.play();
+    };
+  }
+  wire(AUD.drum); wire(AUD.orig);
+
+  elSeek.addEventListener("input",function(){ au.currentTime=+elSeek.value; nextBeat=-1; update(); });
+  elSeek.addEventListener("pointerdown",function(){ dragging=true; });
+  window.addEventListener("pointerup",function(){ dragging=false; });
+  elSeek.addEventListener("change",function(){ dragging=false; });
+
+  elBack.onclick=function(){ au.currentTime=0; nextBeat=-1; update(); if(following) sc.scrollTo({top:0,behavior:"auto"}); };
+
+  $("rw2").onclick=function(){
+    var t=au.currentTime||0, i=barAt(t);
+    var target=(i<=0)?Math.max(0,T0-2*(BART[1]-BART[0])):BART[i-2>=0?i-2:0];
+    au.currentTime=target; nextBeat=-1; update();
+  };
+
+  var elOrig=$("orig");
+  elOrig.onclick=function(){
+    var cur=au, t=cur.currentTime||0, was=!cur.paused;
+    origOn=!origOn;
+    elOrig.classList.toggle("on",origOn);
+    elOrig.setAttribute("aria-pressed",origOn?"true":"false");
+    nextBeat=-1;
+    cur.pause();
+    au=origOn?AUD.orig:AUD.drum;
+    au.playbackRate=curRate; au.preservesPitch=true; au.webkitPreservesPitch=true;
+    if(au.readyState>=1){
+      if(isFinite(au.duration)&&au.duration>0){ total=au.duration; elSeek.max=total; }
+      au.currentTime=t; update();
+      if(was) au.play();
+    }else{
+      pendingSeek=t; pendingPlay=was;
+      au.load();
+      if(was){ try{ au.play(); }catch(e){} }
+    }
+  };
+
+  var elMetro=$("metro");
+  elMetro.onclick=function(){
+    metroOn=!metroOn;
+    elMetro.classList.toggle("on",metroOn);
+    elMetro.setAttribute("aria-pressed",metroOn?"true":"false");
+    nextBeat=-1;
+    if(metroOn){ ensureCtx(); if(au.paused) au.play(); }
+  };
+
+  var spd=document.querySelectorAll(".spd button[data-r]");
+  Array.prototype.forEach.call(spd,function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(spd,function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      curRate=parseFloat(b.dataset.r);
+      au.playbackRate=curRate;
+      au.preservesPitch=true; au.webkitPreservesPitch=true;
+    };
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
