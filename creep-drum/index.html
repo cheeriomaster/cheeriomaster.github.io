@@ -4,23 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffdf8">
-<title>Creep · 鼓谱</title>
+<title>Creep · 滑动鼓谱</title>
 <style>
-:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--snare:#b45309;--hat:#a8a29a;--tom:#2f6b64;--tom2:#5b6b2f;--rest:#c9c1b2;--hi:#f4ead6;}
+:root{--paper:#fffdf8;--ink:#22201d;--grey:#8a8680;--line:#e9e4da;--kick:#22201d;--snare:#b45309;--hat:#a8a29a;--tom:#2f6b64;--tom2:#5b6b2f;--rest:#c9c1b2;--hi:#f4ead6;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
-.app{max-width:760px;margin:0 auto;padding:14px 16px 40px}
-header{display:flex;justify-content:space-between;align-items:baseline;color:var(--grey);font-size:12.5px;padding-bottom:6px}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{position:relative;max-width:760px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:14px 16px calc(10px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;color:var(--grey);font-size:12.5px;flex:none;padding-bottom:6px;gap:10px}
 header b{color:var(--ink);font-weight:600;font-size:15px;letter-spacing:.02em}
 header b i{font-style:normal;color:var(--grey);font-weight:400;font-size:12.5px;margin-left:6px}
-.lead{color:var(--grey);font-size:12.5px;line-height:1.7;padding:8px 2px 6px}
+#scroller{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 14px}
+#scroller::-webkit-scrollbar{display:none}
+.lead{color:var(--grey);font-size:12.5px;padding:10px 4px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lead button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.tailpad{height:44vh}
 #sheet{display:grid;grid-template-columns:1fr;gap:8px}
-.bar{border:1px solid transparent;border-radius:14px;padding:8px 6px 2px}
+.bar{border:1px solid transparent;border-radius:14px;padding:8px 6px 2px;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.bar.on{background:var(--hi);border-color:#efe1c4}
 .bh{display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--grey);padding:0 4px 1px}
 .bh .bn{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .bh .btime{margin-left:auto;font-variant-numeric:tabular-nums}
-.bh .bsong{margin-left:8px;color:var(--ink);opacity:.5;font-size:11px}
 .bnote{font-size:11.5px;color:var(--grey);padding:0 4px 2px}
 svg.staff{display:block;width:100%;height:auto;overflow:visible}
 svg.staff .stl{stroke:#ddd6c8;stroke-width:1}
@@ -28,39 +32,182 @@ svg.staff .inkf{fill:var(--ink)}
 svg.staff .bl{stroke:#bdb5a6;stroke-width:1.2}
 svg.staff .ts{font:700 15px Georgia,"Times New Roman",serif;fill:var(--ink);text-anchor:middle}
 svg.staff .bt{font:500 10.5px -apple-system,"PingFang SC",sans-serif;fill:var(--rest);text-anchor:middle}
+svg.staff .bt.on{fill:var(--ink);font-weight:700}
 svg.staff .ttag{font:600 8px -apple-system,"PingFang SC",sans-serif;text-anchor:middle}
 svg.staff .stem{stroke:#8f897e;stroke-width:1.3;stroke-linecap:round}
 svg.staff .beam{fill:#6f6a61}
 svg.staff .rst{fill:#c9c1b2;stroke:#c9c1b2}
-.lg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:11.5px;color:var(--grey);padding:10px 4px 0;letter-spacing:.02em}
+svg.staff .ph{stroke:var(--snare);stroke-width:1.6;opacity:.55}
+.lg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:11.5px;color:var(--grey);padding:4px 4px 0;letter-spacing:.02em}
 .lg i{font-style:normal;margin-right:3px}
-.lg .k{color:var(--ink)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)}
-.lg .foot{flex-basis:100%;margin-top:4px;line-height:1.7}
-@media(min-width:700px){#sheet{grid-template-columns:1fr 1fr}}
+.lg .k{color:var(--kick)} .lg .s{color:var(--snare)} .lg .h{color:var(--hat)} .lg .t{color:var(--tom)} .lg .f{color:var(--tom2)}
+.bar.seg{border-color:#e0d1a8;background:#fffdf5}
+.bar.seg .bn::after{content:"　循环段";font-weight:400;font-size:11px;color:#a08a5c}
+#loop.on{background:#8a6d1f;border-color:#8a6d1f;color:#fff;font-weight:600}
+#follow{position:absolute;top:42px;left:50%;transform:translateX(-50%);z-index:6;appearance:none;border:1px solid #e6dcc6;background:#fffdf6;color:var(--ink);font:inherit;font-size:12.5px;padding:6px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(60,50,30,.10);display:none}
+footer{flex:none;padding-top:8px}
+#seek{width:100%;accent-color:var(--ink);height:20px;margin:0 0 6px}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#play{appearance:none;border:0;background:var(--ink);color:var(--paper);width:54px;height:54px;border-radius:50%;font-size:19px;line-height:1;cursor:pointer}
+#back{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);width:42px;height:42px;border-radius:50%;font-size:16px;cursor:pointer}
+.spd{display:flex;gap:6px}
+.spd button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.spd button.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.chips{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
+.chips button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--grey);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
+#metro.on{background:var(--tom);border-color:var(--tom);color:#fff;font-weight:600}
+#orig.on{background:var(--snare);border-color:var(--snare);color:#fff;font-weight:600}
+@media (max-width:400px){.spd{gap:4px}.spd button{padding:6px 8px;font-size:12px}}
+@media (min-width:700px){.app{max-width:1020px;padding-top:20px}#sheet{grid-template-columns:1fr 1fr;gap:10px}}
+@media (min-width:1120px){.app{max-width:1400px}#sheet{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <b>Creep<i>鼓谱</i></b>
-    <span>约 93 BPM · 4/4 · 88 小节</span>
+    <b>Radiohead《Creep》<i>滑动鼓谱</i></b>
+    <span id="clock">0:00 / 4:01</span>
   </header>
-  <div class="lead">照 Ultimate Guitar 那份鼓 TAB（tabber fuperman）逐小节排的，Drumeo 的谱子对过主段，型是一致的。拍子按 93 BPM 估（每小节约 2.58 秒）。谱面只读出来看难度，没有播放器。</div>
-  <div id="sheet"></div>
-  <div class="lg">
-    <span><i class="h">✕</i>踩镲 / 吊镲 / 叮叮镲</span>
-    <span><i class="s">●</i>军鼓</span>
-    <span><i class="k">●</i>底鼓</span>
-    <span><i class="t">●</i>通鼓</span>
-    <div class="foot">—</div>
-  </div>
+
+  <button id="follow">回到当前小节</button>
+
+  <main id="scroller">
+    <div class="lead">
+      <span id="leadtext">原版录音，4 分 02 秒，约 92 拍、88 小节。鼓 0:03 进来，前面两秒半只有吉他。主律动：底鼓 1 拍、2 拍后半、3 拍、3 拍后半，军鼓 2、4 拍；副歌踩镲变响，底鼓再加 2 拍后面和 4 拍后半。点任意一小节，就从那儿放。</span>
+      <button id="jump">从进鼓前两小节起</button>
+      <a href="chart.html" style="color:var(--grey);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap">照网上 TAB 的谱</a>
+    </div>
+    <div id="sheet"></div>
+    <div class="tailpad"></div>
+    <div class="lg">
+      <span><i class="h">✕</i>踩镲</span>
+      <span><i class="s">●</i>军鼓</span>
+      <span><i class="t">●</i>中通鼓</span>
+      <span><i class="f">●</i>落地通鼓</span>
+      <span><i class="k">●</i>底鼓</span>
+    </div>
+  </main>
+
+  <footer>
+    <input id="seek" type="range" min="0" max="241.8" step="0.05" value="0" aria-label="进度">
+    <div class="ctrl">
+      <button id="back" aria-label="回到开头">↺</button>
+      <button id="play" aria-label="播放">▶</button>
+      <div class="spd">
+        <button data-r="0.75">0.75×</button>
+        <button data-r="0.9">0.9×</button>
+        <button data-r="1" class="on">1×</button>
+      </div>
+    </div>
+    <div class="chips">
+      <button id="rw2">↺ 回退两小节</button>
+      <button id="metro" aria-pressed="false">节拍器</button>
+      <button id="orig" aria-pressed="false">原唱</button>
+      <button id="loop">循环选段</button>
+    </div>
+  </footer>
 </div>
+<audio id="au" src="creep-nodrums.mp3" preload="metadata"></audio>
+<audio id="au2" src="creep-original.mp3" preload="metadata"></audio>
 <script>
 (function(){
-  var BARS=["KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|H|H|H|H|H|H|H|H|H|H|H|H|H|H|H", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "H|S|H|K|SH|·|KH|S|H|K|SH|·|KH|·|SH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|KH|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|SH|·|SH|·|KH|·|KH|·|SH|·|SH|·|H|·", "S|T|·|H|S|·|T|·|S|S|S|S|T|T|F|F", "KH|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|K|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·", "KH|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|H|H|H|H|H|H|H|H|H|H|H|H|H|H|H", "KH|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|KH|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|H|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|KH|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|H|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|KH|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|H|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|KH|·", "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|H|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·", "KH|H|H|H|H|H|H|H|H|H|H|H|H|H|H|H", "KH|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·"];
-  var TIMES=[0.0, 2.58, 5.16, 7.74, 10.32, 12.9, 15.48, 18.06, 20.65, 23.23, 25.81, 28.39, 30.97, 33.55, 36.13, 38.71, 41.29, 43.87, 46.45, 49.03, 51.61, 54.19, 56.77, 59.35, 61.94, 64.52, 67.1, 69.68, 72.26, 74.84, 77.42, 80.0, 82.58, 85.16, 87.74, 90.32, 92.9, 95.48, 98.06, 100.65, 103.23, 105.81, 108.39, 110.97, 113.55, 116.13, 118.71, 121.29, 123.87, 126.45, 129.03, 131.61, 134.19, 136.77, 139.35, 141.94, 144.52, 147.1, 149.68, 152.26, 154.84, 157.42, 160.0, 162.58, 165.16, 167.74, 170.32, 172.9, 175.48, 178.06, 180.65, 183.23, 185.81, 188.39, 190.97, 193.55, 196.13, 198.71, 201.29, 203.87, 206.45, 209.03, 211.61, 214.19, 216.77, 219.35, 221.94, 224.52];
-  var BN={"1": "鼓一上来就在。主律动：踩镲八分铺满，军鼓 2、4 拍，底鼓在 1 拍、3 拍，2 拍末尾和 3、4 拍后半各补一下", "5": "「When you were here before」（0:18）", "9": "「Couldn't look you in the eye」（0:24）", "13": "「Your skin makes me cry」（0:34）", "17": "「You float like a feather」（0:39）", "25": "副歌「But I'm a creep, I'm a weirdo」（1:01）：改打叮叮镲（谱上还画在最上面那行），底鼓多了一下", "32": "副歌收尾：叮叮镲滚一下（真打是 32 分，谱上按十六分格排）", "33": "回到主歌，换回踩镲", "49": "第二遍副歌（2:05）", "56": "「Oh, oh…」这一段军鼓和底鼓是一替一下", "57": "「She's running out again」（2:27）", "64": "加花：军鼓一路滚下来，接小通鼓，最后两下落地通鼓", "65": "「Run, run, run…」（2:42）", "71": "叮叮镲滚一下；下一小节只留头尾两下", "73": "「Whatever makes you happy」（3:07）：这一段只有叮叮镲和底鼓，没有军鼓", "81": "最后一轮副歌「But I'm a creep」（3:28）。这份 TAB 把军鼓记成边击（SR，鼓边）", "87": "再来一遍叮叮镲滚奏", "88": "一记收尾"};
-    // ---- 谱面几何 ----
+  var BART=[2.946, 5.474, 7.950, 10.458, 12.922, 15.430, 17.958, 20.503, 23.057, 25.620, 28.180, 30.740, 33.300, 35.846, 38.426, 41.001, 43.581, 46.155, 48.736, 51.328, 53.928, 56.549, 59.150, 61.742, 64.316, 66.949, 69.573, 72.182, 74.794, 77.412, 80.016, 82.602, 85.235, 87.821, 90.427, 93.060, 95.660, 98.290, 100.899, 103.538, 106.141, 108.780, 111.433, 114.062, 116.637, 119.284, 121.887, 124.476, 127.077, 129.730, 132.386, 135.044, 137.686, 140.318, 142.968, 145.583, 148.100, 150.712, 153.298, 155.928, 158.491, 161.123, 163.733, 166.232, 168.644, 171.221, 173.769, 176.332, 178.892, 181.481, 184.036, 186.691, 189.324, 191.904, 194.464, 197.039, 199.613, 202.144, 204.678, 207.270, 209.868, 212.465, 215.086, 217.716, 220.311, 222.935, 225.500, 228.190, 230.780], FIRST=1, NBAR=BART.length-1, T0=BART[0];
+  function barLen(i){ return BART[i+1]-BART[i]; }
+  function barAt(t){ if(t<T0) return -1; var lo=0,hi=NBAR; while(hi-lo>1){ var m=(lo+hi)>>1; if(BART[m]<=t) lo=m; else hi=m; } return lo; }
+  function beatTime(k){ var i=Math.min(NBAR-1,Math.floor(k/4)); return BART[i]+(k-i*4)*barLen(i)/4; }
+  function beatAt(t){ var i=barAt(t); if(i<0) return 0; if(i>=NBAR) return NBAR*4; return i*4+Math.floor((t-BART[i])/(barLen(i)/4)); }
+  var BARS=[
+    "K|·|·|·|H|·|H|K|KH|·|K|·|H|·|K|·",
+    "K|·|H|·|SH|·|H|K|KH|·|K|·|H|·|H|·",
+    "K|·|·|·|SH|·|·|K|KH|·|K|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "K|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "K|·|·|·|SH|·|H|K|KH|·|K|·|H|·|H|·",
+    "K|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "K|·|·|·|SH|·|·|K|KH|·|K|·|SH|·|·|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "K|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "K|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "K|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|K|·|KH|·|SH|·|H|·",
+    "KH|·|K|·|SH|·|H|K|K|·|K|·|SH|·|K|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|·|·|·|·|·|·|·|·|·|·|·|·",
+    "K|·|·|·|SH|·|·|K|KH|·|K|·|SH|·|KH|·",
+    "KH|·|·|·|SH|·|·|K|KH|·|K|·|SH|·|K|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "K|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|K|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|·|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|K|·|KH|·|S|·|·|·",
+    "KH|·|KH|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|H",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|S|H|K|SH|·|KH|S|H|K|SH|H|KH|·|SH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|H|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|H",
+    "KH|H|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "K|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|·|KH|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|SH|·|SH|·|KH|·|KH|·|SH|·|SH|·|H|·",
+    "SH|T|H|·|SH|·|H|·|SH|S|H|S|H|T|·|S",
+    "KSH|H|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|H|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|H|·",
+    "KH|H|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|SH|·|H|K|KH|·|KH|·|SH|·|KH|·",
+    "KH|·|H|·|·|·|·|·|·|·|·|·|·|·|·|·",
+    "K|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·",
+    "·|·|·|·|·|·|·|·|·|·|·|·|·|·|KH|·",
+    "KH|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·",
+    "·|·|·|·|·|·|·|·|·|·|·|·|H|·|KH|·",
+    "KH|·|H|·|H|·|·|·|H|·|·|·|H|·|H|·",
+    "KH|·|H|·|H|·|·|·|H|·|H|·|H|·|KH|·",
+    "KH|·|H|·|H|·|H|·|H|·|·|·|H|·|H|·",
+    "KH|·|·|·|H|·|·|·|H|·|H|·|H|·|KH|·",
+    "KH|·|H|·|H|·|H|·|H|·|H|·|H|·|H|·",
+    "K|·|·|·|H|·|H|K|H|·|H|·|H|·|KH|·",
+    "KH|·|H|·|H|·|H|K|KH|·|KH|·|H|·|KH|·",
+    "KH|·|H|·|H|·|H|K|H|·|KH|·|H|·|KH|·",
+    "KH|·|H|·|H|·|H|K|H|·|KH|·|H|·|KH|·",
+    "KH|·|H|·|H|·|H|K|KH|·|KH|·|H|·|KH|·",
+    "KH|·|H|·|H|·|H|·|KH|·|KH|·|H|·|KH|·",
+    "K|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·",
+    "K|·|·|·|·|·|·|·|·|·|·|·|·|·|·|·",
+  ];
+  var NOTES={1:"鼓从这儿进来（0:03），前面两秒半是吉他。主歌的踩镲很轻，几乎是气声", 8:"「When you were here before」大约从这一带进来（0:20）", 17:"第 4 拍后半的底鼓从这儿陆续多出来", 23:"副歌「But I'm a creep, I'm a weirdo」（约 1:01）。踩镲一下变响，底鼓加了 2 拍后面和 4 拍后半", 32:"鼓停：只一下就空掉", 33:"第二段主歌进来", 47:"过渡一小节，第 4 拍之后空着", 48:"第二遍副歌（约 2:04）", 56:"「She's running out again」（约 2:27）。这一小节切分：军鼓在 1 拍后半、2 拍、2 拍后半、3 拍后半、4 拍后半", 63:"变了型：军鼓落在 1 拍后半、2 拍、3 拍后半、4 拍", 64:"加花一小节，里面两下通鼓是估的", 65:"回到正常律动", 71:"鼓收掉，只留一下底鼓", 72:"这一段基本没鼓", 73:"轻段：很轻的踩镲，底鼓在 1 拍（有的小节在 4 拍后半先垫一下）", 81:"最后一段：底鼓照旧、踩镲八分，军鼓没了", 87:"最后一下底鼓（3:45.5），之后只剩吉他", 88:"又一下底鼓（3:48.2），收"};
+  // ---- 谱面几何 ----
   var SP=8, TOP=32, XR=332, NX0=52, DX=18;
   var VY={H:TOP, T:TOP+SP*0.5, S:TOP+SP*1.5, F:TOP+SP*2.5, K:TOP+SP*3.5};
   var VO={K:"H", S:"S", H:"H", T:"T", F:"F"};
@@ -217,20 +364,270 @@ svg.staff .rst{fill:#c9c1b2;stroke:#c9c1b2}
   }
 
 
-  var LYR=[];
-  var NOTES={};
-  var LYRIN={};
 
+  var $=function(id){return document.getElementById(id);};
+  function fmt(t){ t=Math.max(0,t); var m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+s.toFixed(1); }
 
-  function fmt(t){ var m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+Math.floor(s)+"."+Math.floor((s-Math.floor(s))*10); }
-  var sheet=document.getElementById("sheet"); var html="";
+  var AUD={drum:$("au"), orig:$("au2")};
+  var au=AUD.drum, elClock=$("clock"), elSeek=$("seek"), elPlay=$("play"), elBack=$("back");
+  var sc=$("scroller"), sheet=$("sheet"), followBtn=$("follow");
+  var total=241.8, curBar=-1, curBeat=-1, curRate=1, nextBeat=-1,
+      origOn=false, pendingSeek=-1, pendingPlay=false, dragging=false, raf=0,
+      following=true, lastProg=0, ph=null, refs=[], moved=false;
+
+  // ---- 所有小节一次画出来 ----
   for(var i=0;i<BARS.length;i++){
-    var num=i+1, note=BN[num]||"";
-    html+='<div class="bar"><div class="bh"><span class="bn">第 '+num+' 小节</span><span class="btime">'+fmt(TIMES[i])+'</span></div>'
+    var num=i+FIRST, w=document.createElement("div"), note=NOTES[num]||"";
+    w.className="bar"; w.id="b"+i;
+    w.innerHTML='<div class="bh"><span class="bn">第 '+num+' 小节</span><span class="btime">'+fmt(BART[i])+'</span></div>'
       +(note?'<div class="bnote">'+note+'</div>':'')
-      +barSVG(i,{ts:i===0})+'</div>';
+      +barSVG(i,{ts:i===0});
+    sheet.appendChild(w);
+    refs.push({el:w, svg:w.querySelector("svg"), bt:w.querySelectorAll(".bt")});
   }
-  sheet.innerHTML=html;
+  $("jump").textContent="从 "+fmt(Math.max(0,T0-2*(BART[1]-BART[0])))+" 起（进鼓前两小节）";
+
+  var NS="http://www.w3.org/2000/svg";
+  function makePh(){
+    var l=document.createElementNS(NS,"line");
+    l.setAttribute("class","ph");
+    l.setAttribute("y1",TOP-8); l.setAttribute("y2",TOP+4*SP+8);
+    return l;
+  }
+
+  function scrollToCur(smooth){
+    if(curBar<0) return;
+    var r=refs[curBar].el.getBoundingClientRect(), c=sc.getBoundingClientRect();
+    var top=sc.scrollTop+(r.top-c.top)-(c.height-r.height)/2;
+    if(top<0) top=0;
+    lastProg=Date.now();
+    sc.scrollTo({top:top,behavior:smooth===false?"auto":"smooth"});
+  }
+  function showFollow(){
+    followBtn.textContent="回到第 "+(curBar>=0?curBar+FIRST:FIRST)+" 小节";
+    followBtn.style.display="block";
+  }
+  function hideFollow(){ followBtn.style.display="none"; }
+  function markManual(){
+    if(Date.now()-lastProg<800) return;
+    if(following && curBar>=0){ following=false; showFollow(); }
+  }
+  sc.addEventListener("touchstart",markManual,{passive:true});
+  sc.addEventListener("wheel",markManual,{passive:true});
+  sc.addEventListener("mousedown",markManual,{passive:true});
+  followBtn.onclick=function(){ following=true; hideFollow(); scrollToCur(true); };
+
+  function setBar(bi){
+    if(bi===curBar) return;
+    if(curBar>=0){
+      refs[curBar].el.classList.remove("on");
+      var b0=refs[curBar].bt;
+      for(var k=0;k<b0.length;k++) b0[k].setAttribute("class","bt");
+    }
+    curBar=bi; curBeat=-1;
+    if(!ph) ph=makePh();
+    if(bi<0){ if(ph.parentNode) ph.parentNode.removeChild(ph); return; }
+    var r=refs[bi];
+    r.el.classList.add("on");
+    r.svg.appendChild(ph);
+  }
+
+  function update(){
+    var now=au.currentTime||0;
+    elClock.textContent=fmt(now)+" / "+fmt(total);
+    if(!dragging) elSeek.value=now;
+    if(loopA>=0 && loopB>=0 && !au.paused){
+      var ls=BART[loopA], le=BART[loopB+1];
+      if(now>=le-0.02 || now<ls-0.02){ au.currentTime=ls+0.005; now=ls+0.005; nextBeat=-1; }
+    }
+
+    if(now<T0 || now>=BART[NBAR]){ setBar(-1); return; }
+    var bi=barAt(now);
+    if(bi!==curBar){ setBar(bi); if(following){ scrollToCur(moved); moved=true; } }
+
+    var p=(now-BART[bi])/barLen(bi);
+    if(ph){ var x=(NX0-DX*0.5+p*16*DX).toFixed(1); ph.setAttribute("x1",x); ph.setAttribute("x2",x); }
+    var beat=Math.min(3,Math.floor(p*4));
+    if(beat!==curBeat){
+      curBeat=beat;
+      var bts=refs[bi].bt;
+      for(var k=0;k<bts.length;k++) bts[k].setAttribute("class", k===beat?"bt on":"bt");
+    }
+  }
+
+  function playIfPaused(){
+    if(au.paused){ try{ var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+  }
+  function seekBar(i,play){
+    au.currentTime=BART[i]+0.005;   // 落在小节开头，别被浮点误差算成上一小节
+    nextBeat=-1;
+    following=true; hideFollow();
+    update();
+    if(play) playIfPaused();
+    scrollToCur(false);
+  }
+  sheet.addEventListener("click",function(e){
+    var el=e.target;
+    while(el && el!==sheet && !(el.classList && el.classList.contains("bar"))) el=el.parentNode;
+    if(!el || el===sheet) return;
+    var i=+el.id.slice(1);
+    if(picking){ pick(i); return; }
+    if(loopB>=0){ picking=true; loopA=i; loopB=-1; paintLoop(); return; }
+    seekBar(i,true);
+  });
+
+  // ---- 循环选段 ----
+  var loopA=-1, loopB=-1, picking=false,
+      elLoop=$("loop"), leadEl=$("leadtext"), leadOrig=leadEl.textContent;
+  function hint(t){ leadEl.textContent = (t===null||t===undefined) ? leadOrig : t; }
+  function paintLoop(){
+    for(var i=0;i<refs.length;i++){
+      refs[i].el.classList.toggle("seg", loopB>=0 && i>=loopA && i<=loopB);
+    }
+    if(picking){
+      elLoop.classList.add("on");
+      if(loopA<0){ elLoop.textContent="选起点…"; hint("点一个小节，当循环的起点。"); }
+      else{ elLoop.textContent="选终点…"; hint("起点是第 "+(loopA+FIRST)+" 小节，再点一个小节当终点。"); }
+    }else if(loopB>=0){
+      elLoop.classList.add("on");
+      elLoop.textContent="循环 第"+ (loopA+FIRST) +"–"+(loopB+FIRST)+" 小节";
+      hint("现在只在第 "+(loopA+FIRST)+"–"+(loopB+FIRST)+" 小节里循环。点「循环」按钮取消，或点别的小节重新选。");
+    }else{
+      elLoop.classList.remove("on");
+      elLoop.textContent="循环选段";
+      hint(null);
+    }
+  }
+  function pick(i){
+    if(loopA<0){ loopA=i; paintLoop(); return; }
+    if(i<loopA){ loopB=loopA; loopA=i; } else { loopB=i; }
+    picking=false;
+    paintLoop();
+    seekBar(loopA,true);
+  }
+  elLoop.onclick=function(){
+    if(picking || loopB>=0){ picking=false; loopA=-1; loopB=-1; paintLoop(); return; }
+    picking=true; loopA=-1; loopB=-1; paintLoop();
+  };
+
+  $("jump").onclick=function(){
+    au.currentTime=Math.max(0,T0-2*(BART[1]-BART[0]));
+    nextBeat=-1; following=true; hideFollow(); update(); scrollToCur(false);
+    playIfPaused();
+  };
+
+  var actx=null, metroOn=false;
+  function ensureCtx(){
+    if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); }
+    if(actx.state==="suspended"){ actx.resume(); }
+  }
+  function clickAt(t,acc){
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type="square";
+    o.frequency.setValueAtTime(acc?1760:1175, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(acc?0.26:0.16, t+0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.045);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t+0.06);
+  }
+  function metro(now){
+    if(!metroOn || !actx) return;
+    if(now<T0-0.02) return;
+    if(nextBeat<0) nextBeat=Math.max(0, beatAt(now));
+    var rate=au.playbackRate||1;
+    while(beatTime(nextBeat)<=now+0.12*rate){
+      var bt=beatTime(nextBeat);
+      if(bt>=total) break;
+      clickAt(actx.currentTime+Math.max(0,(bt-now)/rate), nextBeat%4===0);
+      nextBeat++;
+    }
+  }
+  function loop(){
+    update();
+    if(metroOn) metro(au.currentTime);
+    if(!au.paused) raf=requestAnimationFrame(loop);
+  }
+
+  elPlay.onclick=function(){ if(au.paused){ au.play(); } else { au.pause(); } };
+  function wire(el){
+    el.onplay=function(){ if(el!==au) return; elPlay.textContent="❚❚"; cancelAnimationFrame(raf); loop(); };
+    el.onpause=function(){ if(el!==au) return; elPlay.textContent="▶"; nextBeat=-1; update(); };
+    el.onended=function(){ if(el!==au) return; elPlay.textContent="▶"; update(); };
+    el.onloadedmetadata=function(){
+      if(el!==au) return;
+      if(isFinite(el.duration)&&el.duration>0){ total=el.duration; elSeek.max=total; }
+      if(pendingSeek>=0){
+        var ps=pendingSeek; pendingSeek=-1;
+        el.currentTime=ps;
+        el.playbackRate=curRate; el.preservesPitch=true; el.webkitPreservesPitch=true;
+        update();
+        if(pendingPlay){ pendingPlay=false; if(el.paused) el.play(); }
+        return;
+      }
+      var mm=location.hash.match(/t=([\d.]+)/);
+      if(mm) el.currentTime=parseFloat(mm[1]);
+      update();
+      if(/play=1/.test(location.hash)) el.play();
+    };
+  }
+  wire(AUD.drum); wire(AUD.orig);
+
+  elSeek.addEventListener("input",function(){ au.currentTime=+elSeek.value; nextBeat=-1; update(); });
+  elSeek.addEventListener("pointerdown",function(){ dragging=true; });
+  window.addEventListener("pointerup",function(){ dragging=false; });
+  elSeek.addEventListener("change",function(){ dragging=false; });
+
+  elBack.onclick=function(){ au.currentTime=0; nextBeat=-1; update(); if(following) sc.scrollTo({top:0,behavior:"auto"}); };
+
+  $("rw2").onclick=function(){
+    var t=au.currentTime||0, i=barAt(t);
+    var target=(i<=0)?Math.max(0,T0-2*(BART[1]-BART[0])):BART[i-2>=0?i-2:0];
+    au.currentTime=target; nextBeat=-1; update();
+  };
+
+  var elOrig=$("orig");
+  elOrig.onclick=function(){
+    var cur=au, t=cur.currentTime||0, was=!cur.paused;
+    origOn=!origOn;
+    elOrig.classList.toggle("on",origOn);
+    elOrig.setAttribute("aria-pressed",origOn?"true":"false");
+    nextBeat=-1;
+    cur.pause();
+    au=origOn?AUD.orig:AUD.drum;
+    au.playbackRate=curRate; au.preservesPitch=true; au.webkitPreservesPitch=true;
+    if(au.readyState>=1){
+      if(isFinite(au.duration)&&au.duration>0){ total=au.duration; elSeek.max=total; }
+      au.currentTime=t; update();
+      if(was) au.play();
+    }else{
+      pendingSeek=t; pendingPlay=was;
+      au.load();
+      if(was){ try{ au.play(); }catch(e){} }
+    }
+  };
+
+  var elMetro=$("metro");
+  elMetro.onclick=function(){
+    metroOn=!metroOn;
+    elMetro.classList.toggle("on",metroOn);
+    elMetro.setAttribute("aria-pressed",metroOn?"true":"false");
+    nextBeat=-1;
+    if(metroOn){ ensureCtx(); if(au.paused) au.play(); }
+  };
+
+  var spd=document.querySelectorAll(".spd button[data-r]");
+  Array.prototype.forEach.call(spd,function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(spd,function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      curRate=parseFloat(b.dataset.r);
+      au.playbackRate=curRate;
+      au.preservesPitch=true; au.webkitPreservesPitch=true;
+    };
+  });
+
+  update();
 })();
 </script>
 </body>
